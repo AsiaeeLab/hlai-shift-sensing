@@ -9,9 +9,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips, and Simon A. Mallal" />
+<meta name="author" content="Amir Asiaee, Simon A. Mallal, and Nebojša Jojić" />
 
-<meta name="date" content="2026-11-22" />
+<meta name="date" content="2026-11-29" />
 
 <title>Report 02: Core Presentation-State Model — Static Decoupling &amp; Simplex Geometry</title>
 
@@ -1821,7 +1821,7 @@ Static Decoupling &amp; Simplex Geometry</h1>
 9-mer simplex representations and Proposition 1 rank-66 proof</h3>
 <h4 class="author">Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips,
 and Simon A. Mallal</h4>
-<h4 class="date">November 22, 2026</h4>
+<h4 class="date">November 29, 2026</h4>
 
 </div>
 
@@ -1831,19 +1831,22 @@ Cross-Lineage &amp; Six-Omic Cohorts</a></p>
 <div id="pointwise-proteomepeptidome-decoupling-and-replicate-noise-nulls" class="section level1" number="1">
 <h1><span class="header-section-number">1</span> Pointwise
 Proteome–Peptidome Decoupling and Replicate Noise Nulls</h1>
-<div id="rationale" class="section level3" number="1.0.1">
-<h3><span class="header-section-number">1.0.1</span> Rationale</h3>
+<div id="rationale-thought" class="section level3" number="1.0.1">
+<h3><span class="header-section-number">1.0.1</span> Rationale /
+Thought</h3>
 <p>Under a naive concentration-readout model (<span class="math inline">\(y_{sp} \approx C \cdot x_{sg(p)}\)</span>),
 shifting parent-protein abundance should drive proportional shifts in
 derived HLA-I peptides, and sibling peptides from the same gene should
-move together. I evaluate the pointwise regression <span class="math inline">\(\Delta\log_2 \mathrm{Pep}_p = \alpha +
-\beta_{\mathrm{Prot}}\,\Delta\log_2 \mathrm{Prot}_{g(p)} +
-\varepsilon_p\)</span> across all eight proteome-matched contrasts (five
-<code>Bathini</code>/<code>Chong</code> label-free/DIA backgrounds,
-<code>Stopfer 2022</code> <code>SKMEL5</code> TMT MEKi, and
-<code>Bernhardt 2025</code> <code>Ma-Mel-63a</code> pulsed-SILAC
-IFN-<span class="math inline">\(\gamma\)</span> at 24 h and 72 h). I
-then test two diagnostics: (1) errors-in-variables disattenuated <span class="math inline">\(R^2\)</span> using empirical within-condition
+move together. Building directly on the standardized QC cohort rules
+saved in Report 01 (<code>step01_qc_rules.json</code>), we evaluate the
+pointwise regression <span class="math inline">\(\Delta\log_2
+\mathrm{Pep}_p = \alpha + \beta_{\mathrm{Prot}}\,\Delta\log_2
+\mathrm{Prot}_{g(p)} + \varepsilon_p\)</span> across all eight
+proteome-matched contrasts (five <code>Bathini</code>/<code>Chong</code>
+label-free/DIA backgrounds, <code>Stopfer 2022</code>
+<code>SKMEL5</code> TMT MEKi, and <code>Bernhardt 2025</code>
+<code>Ma-Mel-63a</code> pulsed-SILAC IFN-<span class="math inline">\(\gamma\)</span> at 24 h and 72 h). We then test
+two diagnostics: (1) errors-in-variables disattenuated <span class="math inline">\(R^2\)</span> using empirical within-condition
 replicate reliabilities <span class="math inline">\(\hat{\rho}_{\mathrm{Pep}}\)</span> and <span class="math inline">\(\hat{\rho}_{\mathrm{Prot}}\)</span>; and (2)
 500-draw Monte Carlo nulls simulating sibling noise <span class="math inline">\(\mathcal{N}(0, s_{\Delta,i}^2)\)</span> under
 identical true gene fold changes.</p>
@@ -1867,8 +1870,6 @@ cohorts).
 </caption>
 <thead>
 <tr>
-<th style="text-align:left;">
-</th>
 <th style="text-align:left;">
 background
 </th>
@@ -1907,9 +1908,6 @@ fold_over_noise_null
 <tbody>
 <tr>
 <td style="text-align:left;">
-0
-</td>
-<td style="text-align:left;">
 ITO57T
 </td>
 <td style="text-align:left;">
@@ -1944,9 +1942,6 @@ IFNG
 </td>
 </tr>
 <tr>
-<td style="text-align:left;">
-1
-</td>
 <td style="text-align:left;">
 ITO58M
 </td>
@@ -1983,9 +1978,6 @@ IFNG
 </tr>
 <tr>
 <td style="text-align:left;">
-2
-</td>
-<td style="text-align:left;">
 ITO66T
 </td>
 <td style="text-align:left;">
@@ -2021,9 +2013,6 @@ IFNG
 </tr>
 <tr>
 <td style="text-align:left;">
-3
-</td>
-<td style="text-align:left;">
 UWB1.289
 </td>
 <td style="text-align:left;">
@@ -2058,9 +2047,6 @@ IFNG
 </td>
 </tr>
 <tr>
-<td style="text-align:left;">
-4
-</td>
 <td style="text-align:left;">
 A375
 </td>
@@ -2276,14 +2262,23 @@ splitting, whereas non-inflammatory <code>A375 TGF-beta</code>
 <code>SKMEL5 MEKi</code> (<code>3.7%</code>) exhibit minimal sibling
 divergence.</li>
 </ol>
+<p><strong>Decision point:</strong></p>
+<p>Pointwise parent-protein abundance fails to explain individual HLA-I
+peptide shifts even after full reliability disattenuation, and sibling
+peptides from the exact same protein split apart under IFN-<span class="math inline">\(\gamma\)</span>. We therefore abandon
+single-peptide passive-stock modeling and test whether
+<strong>collective repertoire-level summaries</strong> can decode
+intracellular state—starting with single-snapshot biopsies vs. paired
+within-donor shifts.</p>
 <hr />
 </div>
 </div>
 <div id="why-unpaired-single-biopsies-fail-donor-polymorphism-and-stromal-collinearity" class="section level1" number="2">
 <h1><span class="header-section-number">2</span> Why Unpaired Single
 Biopsies Fail: Donor Polymorphism and Stromal Collinearity</h1>
-<div id="rationale-1" class="section level3" number="2.0.1">
-<h3><span class="header-section-number">2.0.1</span> Rationale</h3>
+<div id="rationale-thought-1" class="section level3" number="2.0.1">
+<h3><span class="header-section-number">2.0.1</span> Rationale /
+Thought</h3>
 <p>Even if individual peptides decouple from parent proteins, could a
 static cross-sectional peptide profile still separate tumor states or
 perturbations across donors? I evaluate both unpaired and within-donor
@@ -3602,6 +3597,14 @@ partial <span class="math inline">\(r = 0.7928\)</span>),
 0.6880\)</span>), and endothelial transcripts (<span class="math inline">\(r = 0.6847\)</span>), confirming that
 stromal/endothelial admixture drives single-tumor HLA-I variation.</li>
 </ul>
+<p><strong>Decision point:</strong></p>
+<p>Unpaired single-biopsy HLA-I profiles are fundamentally confounded by
+inherited HLA alleles and stromal/microvascular admixture, whereas
+taking within-donor paired differences (<code>Newey</code> 2018) lifts
+concordance from <code>0.500</code> to <code>0.9844–1.000</code>. Next,
+we characterize the exact linear-algebraic geometry of anchor-blind
+<code>Coarse96</code> vs. anchor-aware <code>PosAA180</code> on the
+9-mer simplex and save our stage-2 derived summary for Report 03.</p>
 <hr />
 </div>
 </div>
@@ -3609,8 +3612,9 @@ stromal/endothelial admixture drives single-tumor HLA-I variation.</li>
 <h1><span class="header-section-number">3</span> Algebraic Geometry of
 <code>Coarse96</code> (Proposition 1) and the Representation
 Hierarchy</h1>
-<div id="rationale-2" class="section level3" number="3.0.1">
-<h3><span class="header-section-number">3.0.1</span> Rationale</h3>
+<div id="rationale-thought-2" class="section level3" number="3.0.1">
+<h3><span class="header-section-number">3.0.1</span> Rationale /
+Thought</h3>
 <p>Why does central P4–P7 pairwise chemistry (<code>Coarse96</code>)
 span exactly <code>66</code> affine dimensions out of <code>96</code>
 coordinates, and how does compressing 9-mers onto P4–P7 compare
@@ -3646,7 +3650,20 @@ tiers_tbl = pd.DataFrame([
     {&quot;Tier&quot;: &quot;R2c: Anchor40&quot;, &quot;Dimension&quot;: &quot;40&quot;, &quot;Definition&quot;: &quot;Marginal 20-AA frequencies at HLA-pocket anchor positions P2 and P9&quot;},
     {&quot;Tier&quot;: &quot;R2: PosAA180&quot;, &quot;Dimension&quot;: &quot;180 (9x20)&quot;, &quot;Definition&quot;: &quot;Full 9-position x 20-amino-acid marginal tensor on the 9-mer simplex&quot;},
     {&quot;Tier&quot;: &quot;R4 / R5 / R5b&quot;, &quot;Dimension&quot;: &quot;Peptide / Gene / 8&quot;, &quot;Definition&quot;: &quot;Exact 9-mer identity pi_s, source-gene shares, and fixed 8-gene MDA share&quot;},
-])</code></pre>
+])
+
+# Save Stage-2 derived summary for Report 03 -&gt; Report 05 chaining
+step02_summary = {
+    &quot;proteome_r2_min&quot;: float(elast_t[&quot;r_squared&quot;].min()),
+    &quot;proteome_r2_max&quot;: float(elast_t[&quot;r_squared&quot;].max()),
+    &quot;disattenuated_r2_min&quot;: float(disatt_t[&quot;r2_fully_disattenuated&quot;].min()),
+    &quot;disattenuated_r2_max&quot;: float(disatt_t[&quot;r2_fully_disattenuated&quot;].max()),
+    &quot;velz_hlai_angiogenesis_r&quot;: float(velz_col.loc[velz_col[&quot;covariate&quot;] == &quot;hla_i_b2m_mrna&quot;, &quot;pearson_r_target&quot;].iloc[0]),
+    &quot;coarse96_linear_rank&quot;: int(rank_phi),
+    &quot;coarse96_affine_dim&quot;: int(affine_dim),
+}
+(DERIVED_DIR / &quot;step02_decoupling_and_geometry.json&quot;).write_text(json.dumps(step02_summary, indent=2) + &quot;\n&quot;)</code></pre>
+<pre><code>## 285</code></pre>
 <pre class="r"><code>show_tbl(py$prop_checks, caption = &quot;Table 2.7: Numerical singular-value verification of Proposition 1 (Coarse96 rank 67 / affine simplex dimension 66).&quot;)</code></pre>
 <table class="table table-striped table-hover table-condensed" style="width: auto !important; ">
 <caption>

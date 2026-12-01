@@ -1,7 +1,7 @@
 ---
 title: "Paired Shifts in Human HLA-I Presentation Sense Intracellular Signaling and Antigen-Processing Perturbations Across Genotypes"
 subtitle: "Two-pass exploratory audit, statistical modeling, and robustness synthesis across nine human multimodal cohorts"
-author: "Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips, and Simon A. Mallal"
+author: "Amir Asiaee, Simon A. Mallal, and Nebojša Jojić"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 output:
   html_document:

@@ -1,7 +1,7 @@
 ---
 title: "Report 02: Core Presentation-State Model — Static Decoupling & Simplex Geometry"
 subtitle: "Testing pointwise protein readout vs. within-donor 9-mer simplex representations and Proposition 1 rank-66 proof"
-author: "Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips, and Simon A. Mallal"
+author: "Amir Asiaee, Simon A. Mallal, and Nebojša Jojić"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 output:
   html_document:
@@ -100,6 +100,13 @@ import pandas as pd
 
 RES_ROOT  = Path(r.RES_DIR)
 REPO_ROOT = Path(r.REPO_DIR)
+DERIVED_DIR = RES_ROOT / "derived"
+DERIVED_DIR.mkdir(parents=True, exist_ok=True)
+step01_rules_p = DERIVED_DIR / "step01_qc_rules.json"
+step01_rules = json.loads(step01_rules_p.read_text()) if step01_rules_p.exists() else {}
+if step01_rules:
+    assert step01_rules["n_cohorts_total"] == 11, "Expected 11 cohorts from Report 01"
+    assert step01_rules["velz_exact_matched_n"] == 28, "Expected Velz N=28 from Report 01"
 
 if (REPO_ROOT / "src").exists():
     sys.path.insert(0, str(REPO_ROOT / "src"))
@@ -137,9 +144,9 @@ def res_path(*parts):
 
 # Pointwise Proteome--Peptidome Decoupling and Replicate Noise Nulls
 
-### Rationale
+### Rationale / Thought
 
-Under a naive concentration-readout model ($y_{sp} \approx C \cdot x_{sg(p)}$), shifting parent-protein abundance should drive proportional shifts in derived HLA-I peptides, and sibling peptides from the same gene should move together. I evaluate the pointwise regression $\Delta\log_2 \mathrm{Pep}_p = \alpha + \beta_{\mathrm{Prot}}\,\Delta\log_2 \mathrm{Prot}_{g(p)} + \varepsilon_p$ across all eight proteome-matched contrasts (five `Bathini`/`Chong` label-free/DIA backgrounds, `Stopfer 2022` `SKMEL5` TMT MEKi, and `Bernhardt 2025` `Ma-Mel-63a` pulsed-SILAC IFN-$\gamma$ at 24 h and 72 h). I then test two diagnostics: (1) errors-in-variables disattenuated $R^2$ using empirical within-condition replicate reliabilities $\hat{\rho}_{\mathrm{Pep}}$ and $\hat{\rho}_{\mathrm{Prot}}$; and (2) 500-draw Monte Carlo nulls simulating sibling noise $\mathcal{N}(0, s_{\Delta,i}^2)$ under identical true gene fold changes.
+Under a naive concentration-readout model ($y_{sp} \approx C \cdot x_{sg(p)}$), shifting parent-protein abundance should drive proportional shifts in derived HLA-I peptides, and sibling peptides from the same gene should move together. Building directly on the standardized QC cohort rules saved in Report 01 (`step01_qc_rules.json`), we evaluate the pointwise regression $\Delta\log_2 \mathrm{Pep}_p = \alpha + \beta_{\mathrm{Prot}}\,\Delta\log_2 \mathrm{Prot}_{g(p)} + \varepsilon_p$ across all eight proteome-matched contrasts (five `Bathini`/`Chong` label-free/DIA backgrounds, `Stopfer 2022` `SKMEL5` TMT MEKi, and `Bernhardt 2025` `Ma-Mel-63a` pulsed-SILAC IFN-$\gamma$ at 24 h and 72 h). We then test two diagnostics: (1) errors-in-variables disattenuated $R^2$ using empirical within-condition replicate reliabilities $\hat{\rho}_{\mathrm{Pep}}$ and $\hat{\rho}_{\mathrm{Prot}}$; and (2) 500-draw Monte Carlo nulls simulating sibling noise $\mathcal{N}(0, s_{\Delta,i}^2)$ under identical true gene fold changes.
 
 ```{python exp1-decoupling}
 elast_t = pd.read_csv(res_path("exp1_concentration_decoupling", "perturbation_elasticity_summary.tsv"), sep="\t")
@@ -192,11 +199,15 @@ Across all eight proteome-matched backgrounds (Tables 2.1–2.2 and Figure 2.1),
 1. **Weak pointwise tracking before and after error disattenuation:** Raw OLS $R^2$ ranges from `1.1%` in `UWB1.289` (`n = 1,566`, `beta = 0.361`) and `2.5%` in `ITO57T` (`n = 1,281`, `beta = 0.557`) to `9.6%` in `ITO66T` (`n = 1,612`, `beta = 0.746`) and `15.6%` in `ITO58M` (`n = 1,339`, `beta = 1.058`), while `A375` TGF-$\beta$ reaches `5.7%` (`n = 1,580`). Follow-up TMT (`Stopfer 2022 SKMEL5`, `n = 1,487`, `R^2 = 3.1%` proteome / `6.2%` RNA-seq) and pSILAC (`Bernhardt Ma-Mel-63a` IFN-$\gamma$, `0.4%` at 24 h / `1.7%` at 72 h) show even weaker pointwise coupling. Crucially, `dPep` replicate reliability ceilings stand high at `74.3%–98.7%` (`dProt` reliability `82.6%–95.9%`), so full errors-in-variables disattenuation raises $R^2_{\mathrm{disatt}}$ only slightly to `1.2%–17.8%` (`3.8%` in `SKMEL5`). Measurement error therefore cannot rescue the concentration-readout model.
 2. **Pervasive same-gene sibling splitting:** Across the four replicate-level IFN-$\gamma$ backgrounds, `26.7%` (`ITO66T`), `45.8%` (`ITO58M`), `51.8%` (`ITO57T`), and `60.8%` (`UWB1.289`) of multi-ligand parent proteins display $>2$-fold divergence between co-derived peptides, exceeding multiplicity-matched Gaussian noise nulls (`4.6%–18.6%`) by **`2.45x` to `13.19x`**. `Ma-Mel-63a` pulsed-SILAC shows `60.4%` (24 h) and `66.7%` (72 h) multi-ligand splitting, whereas non-inflammatory `A375 TGF-beta` (`18.1%`, `1.29x` null) and `SKMEL5 MEKi` (`3.7%`) exhibit minimal sibling divergence.
 
+**Decision point:**
+
+Pointwise parent-protein abundance fails to explain individual HLA-I peptide shifts even after full reliability disattenuation, and sibling peptides from the exact same protein split apart under IFN-$\gamma$. We therefore abandon single-peptide passive-stock modeling and test whether **collective repertoire-level summaries** can decode intracellular state—starting with single-snapshot biopsies vs. paired within-donor shifts.
+
 ---
 
 # Why Unpaired Single Biopsies Fail: Donor Polymorphism and Stromal Collinearity
 
-### Rationale
+### Rationale / Thought
 
 Even if individual peptides decouple from parent proteins, could a static cross-sectional peptide profile still separate tumor states or perturbations across donors? I evaluate both unpaired and within-donor paired classification on same-era 2018 `Newey` colorectal organoids (`n=34` observations comparing IFN-$\gamma$ vs. trametinib), and audit cross-patient clustering (`ARI` against DNA methylation and RNA), the 6-rung representation ladder, and `Hallmark Angiogenesis` microvascular/HLA-I collinearity across `N=28` primary `Velz` medulloblastomas.
 
@@ -245,11 +256,15 @@ Unpaired cross-sectional profiles collapse across human donors because genetic H
 - **Paired vs. unpaired decoding in `Newey` CRC organoids (`n = 34`):** Unpaired leave-one-organoid-out classification across same-era 2018 runs sits at exact chance (`0.500` balanced accuracy for fixed `Coarse96` and `0.403–0.719` across nested representation tiers; `R2_PosAA180 = 0.594`). Taking paired same-background differences restores pair ordering concordance to **`0.9844`** (`Coarse96`) and **`1.000`** (`AA20`; `0.938` `PosAA180`), with worst-organoid concordance jumping from near chance to `0.938` (`Coarse96`) and `1.000` (`AA20`).
 - **Single-biopsy ceiling in `Velz N = 28` primary medulloblastomas:** While bulk RNA-seq and 850k DNA methylation agree on `k = 4` molecular subgroups (`ARI = 0.6538`, `BH q = 0.0130`), baseline-free HLA-I representations yield weak cluster agreement against both RNA-seq (`Coarse96 ARI = 0.0301`, range `-0.0761` to `0.0677`, `q >= 0.51`) and DNA methylation (`Coarse96 ARI = 0.1052`, `q = 0.3442`; range `-0.0640` to `0.1052`, Table 2.3b). Across the 6-rung single-biopsy ladder (Table 2.5), cross-patient `Proliferation` and `IFN-gamma` prediction stays at relative MSE `0.991–1.008` and `0.899–1.152` relative to subgroup means, with `k = 4` balanced accuracy capped at `0.212–0.398`. Moreover, `Hallmark Angiogenesis` tracks `HLA-I/B2M` mRNA ($r = 0.7875$, within-subgroup partial $r = 0.7928$), `APPM` core mRNA ($r = 0.7477$), myeloid transcripts ($r = 0.6880$), and endothelial transcripts ($r = 0.6847$), confirming that stromal/endothelial admixture drives single-tumor HLA-I variation.
 
+**Decision point:**
+
+Unpaired single-biopsy HLA-I profiles are fundamentally confounded by inherited HLA alleles and stromal/microvascular admixture, whereas taking within-donor paired differences (`Newey` 2018) lifts concordance from `0.500` to `0.9844–1.000`. Next, we characterize the exact linear-algebraic geometry of anchor-blind `Coarse96` vs. anchor-aware `PosAA180` on the 9-mer simplex and save our stage-2 derived summary for Report 03.
+
 ---
 
 # Algebraic Geometry of `Coarse96` (Proposition 1) and the Representation Hierarchy
 
-### Rationale
+### Rationale / Thought
 
 Why does central P4--P7 pairwise chemistry (`Coarse96`) span exactly `66` affine dimensions out of `96` coordinates, and how does compressing 9-mers onto P4--P7 compare mathematically against full `PosAA180` ($9 \times 20$) and `Anchor40` (P2 + P9)? Below I compute the exact singular-value spectrum of the `256 x 96` word-to-pair map $\Phi$ in Python to verify Proposition 1 (`1 + 12 + 54 = 67` linear rank; `66` affine simplex dimension) and summarize the six representation tiers tested across the study.
 
@@ -281,6 +296,18 @@ tiers_tbl = pd.DataFrame([
     {"Tier": "R2: PosAA180", "Dimension": "180 (9x20)", "Definition": "Full 9-position x 20-amino-acid marginal tensor on the 9-mer simplex"},
     {"Tier": "R4 / R5 / R5b", "Dimension": "Peptide / Gene / 8", "Definition": "Exact 9-mer identity pi_s, source-gene shares, and fixed 8-gene MDA share"},
 ])
+
+# Save Stage-2 derived summary for Report 03 -> Report 05 chaining
+step02_summary = {
+    "proteome_r2_min": float(elast_t["r_squared"].min()),
+    "proteome_r2_max": float(elast_t["r_squared"].max()),
+    "disattenuated_r2_min": float(disatt_t["r2_fully_disattenuated"].min()),
+    "disattenuated_r2_max": float(disatt_t["r2_fully_disattenuated"].max()),
+    "velz_hlai_angiogenesis_r": float(velz_col.loc[velz_col["covariate"] == "hla_i_b2m_mrna", "pearson_r_target"].iloc[0]),
+    "coarse96_linear_rank": int(rank_phi),
+    "coarse96_affine_dim": int(affine_dim),
+}
+(DERIVED_DIR / "step02_decoupling_and_geometry.json").write_text(json.dumps(step02_summary, indent=2) + "\n")
 ```
 
 ```{r show-prop1-tiers}

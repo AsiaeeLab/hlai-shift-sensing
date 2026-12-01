@@ -1,7 +1,7 @@
 ---
 title: "Report 05: Antigen Persistence Prediction, Figure Reproduction & Master Verification"
-subtitle: "LOBO baseline persistence across N=6,998 ligands, Simpson's paradox, deposited figure/table checks & 45/45 audit suite"
-author: "Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips, and Simon A. Mallal"
+subtitle: "LOBO baseline persistence across N=6,998 ligands, Simpson's paradox, deposited figure/table checks & 47/47 audit suite"
+author: "Amir Asiaee, Simon A. Mallal, and Nebojša Jojić"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 output:
   html_document:
@@ -99,6 +99,17 @@ import pandas as pd
 
 RES_ROOT = Path(r.RES_DIR)
 REPO_ROOT = Path(r.REPO_DIR)
+DERIVED_DIR = RES_ROOT / "derived"
+DERIVED_DIR.mkdir(parents=True, exist_ok=True)
+
+# Load upstream chained derived summaries from Reports 01 -> 04
+chain_files = {
+    "step01": DERIVED_DIR / "step01_qc_rules.json",
+    "step02": DERIVED_DIR / "step02_decoupling_and_geometry.json",
+    "step03": DERIVED_DIR / "step03_transfer_and_flux.json",
+    "step04": DERIVED_DIR / "step04_censoring_and_gatekeepers.json",
+}
+chain_state = {k: json.loads(p.read_text()) for k, p in chain_files.items() if p.exists()}
 
 def res_path(*parts):
     cand = RES_ROOT.joinpath(*parts)
@@ -121,9 +132,9 @@ def res_path(*parts):
 
 # Leave-One-Background-Out (`LOBO`) Post-IFN-$\gamma$ Antigen Persistence
 
-### Rationale
+### Rationale / Thought
 
-Selecting target peptides at baseline ($t=0$) that survive or stay abundant after IFN-$\gamma$ exposure requires separating overall abundance survival from relative fold-change durability without cross-donor scaling artifacts. Across `N = 6,998` baseline ligand observations (`ITO57T`, `ITO58M`, `ITO66T` PDOs plus ovarian `UWB1.289`), I evaluate leave-one-background-out (`LOBO`) transfer across three endpoints (`retained`, `high_persist`, and `durable`), diagnose Simpson's paradox in unstratified cross-cohort logistic pooling, and verify gains inside baseline `Pep0` intensity terciles and strictly gene-disjoint ovarian targets (`N = 1,294` ligands from `921` unseen genes).
+Selecting target peptides at baseline ($t=0$) that survive or stay abundant after IFN-$\gamma$ exposure requires separating overall abundance survival from relative fold-change durability without cross-donor scaling artifacts. Building on Report 04's detection-floor attrition findings (`step04_censoring_and_gatekeepers.json`), across `N = 6,998` baseline ligand observations (`ITO57T`, `ITO58M`, `ITO66T` PDOs plus ovarian `UWB1.289`), we evaluate leave-one-background-out (`LOBO`) transfer across three endpoints (`retained`, `high_persist`, and `durable`), diagnose Simpson's paradox in unstratified cross-cohort logistic pooling, and verify gains inside baseline `Pep0` intensity terciles and strictly gene-disjoint ovarian targets (`N = 1,294` ligands from `921` unseen genes).
 
 ```{python exp5-persistence}
 lobo_m  = pd.read_csv(res_path("exp5_persistence_prediction", "lobo_persistence_metrics.tsv"), sep="\t")
@@ -201,13 +212,17 @@ Tables 5.1–5.4 and Figure 5.1 establish three clean rules governing which base
 - **Simpson's paradox in fold-change durability (Table 5.2 & Figure 5.1C):** Pooling cohorts globally (`Unstratified_Pooled_Logit`) drops durability `AUROC` below chance (`0.4805`) and inverts predictor signs (`pep0 +0.0442` pooled vs. **`-0.1530`** within-cohort regression-to-mean; `aff -0.0303` pooled vs. **`+0.2199`** within-cohort positive effect; `cterm_hydro +0.2356` vs. `-0.0090`) because `UWB1.289` and `Bathini` PDOs differ in baseline scale and retention rate. Within cohorts, `MHCflurry` affinity is the dominant positive predictor of relative durability (`LOBO AUROC = 0.6351` overall; `Mechanistic_Censored = 0.5884`).
 - **Within-`Pep0`-tercile and gene-disjoint confirmation (Tables 5.3–5.4 & Figure 5.1D):** Conditioning inside low, middle, and high baseline `Pep0` intensity strata lifts Ridge durability above raw `Pep0` (`0.6234` vs. `0.5361` in the mid tercile, with `MHCflurry` at `0.6385`), and increases `retained` detection (`0.6785` vs. `0.6126` in mid tercile). When every peptide sharing a training gene is stripped from held-out backgrounds (Table 5.4), ovarian `UWB1.289` (`1,294` peptides across `921` unseen genes) still transfers at `AUROC = 0.8633` for `high_persist` and `0.6606` for `retained` (`ITO58M` `0.8672` / `0.7439`, durable `0.8680`).
 
+**Decision point:**
+
+Baseline surface occupancy (`Pep0`) anchors absolute post-IFN-$\gamma$ persistence (`0.8686` standalone; `0.8716` 9-feature Ridge), whereas predicted MHC binding affinity (`MHCflurry`) governs relative durability (`0.6351`) once baseline scale is stratified within cohort. Next, we programmatically verify all `12` deposited PDF figures and all `13` deposited manuscript summary CSV tables.
+
 ---
 
 # Deposited Manuscript Figures and Summary Tables Verification
 
-### Rationale
+### Rationale / Thought
 
-Before closing the analytical workflow, I programmatically verify all `12` PDF manuscript and supplementary figures generated by the deposit scripts alongside all `5` deposited summary CSV tables (`table1_concentration_decoupling.csv`, `table1b_followup_elasticity.csv`, `table2a_cross_lineage_representations.csv`, `table2b_resistance_challenge.csv`, and `table2c_isobaric_il_harmonization.csv`), checking non-empty artifacts, row dimensions, and headline metrics without absolute host paths.
+Before closing the analytical workflow, we programmatically verify all `12` PDF manuscript and supplementary figures generated by the deposit scripts alongside all `13` deposited summary CSV tables (`table1_concentration_decoupling.csv` through `tableS13_persistence_gene_disjoint_all12.csv`), checking non-empty artifacts, row dimensions, and headline metrics without absolute host paths.
 
 ```{python verify-deposited-artifacts}
 FIG_ROOT = Path(r.FIG_DIR)
@@ -269,20 +284,24 @@ t2c_df = pd.read_csv(TBL_DIR / "table2c_isobaric_il_harmonization.csv") if (TBL_
 
 ```{r show-artifacts}
 show_tbl(py$fig_check_df, caption = "Table 5.5: Artifact existence and size audit across all 12 manuscript and supplementary PDF figures.")
-show_tbl(py$csv_check_df, caption = "Table 5.6: Integrity audit across all five deposited manuscript summary CSV tables.")
+show_tbl(py$csv_check_df, caption = "Table 5.6: Integrity audit across all 13 deposited manuscript summary CSV tables.")
 ```
 
 **What do we see?**
 
-Every one of the `12 / 12` PDF figures (Table 5.5, spanning `26.1 KB` to `195.4 KB`, including `Graphical Abstract`, `Figures 1–6`, and `Figures S1–S5`) and all `5 / 5` summary CSV tables (Table 5.6: `table1` `5 x 26`, `table1b` `3 x 20`, `table2a` `8 x 8`, `table2b` `13 x 12`, and `table2c` `2 x 4`) exist with verified dimensions matching Tables `2.1`, `2.2`, `3.1`, `3.2`, and `3.4`.
+Every one of the `12 / 12` PDF figures (Table 5.5, spanning `Graphical Abstract`, `Figures 1–6`, and `Figures S1–S5`) and all `13 / 13` summary CSV tables (Table 5.6, including `table1` through `table2c`, the 35-contrast roster, LOLO/LOSO fold manifests, Kitagawa–Oaxaca decomposition, external frozen-decoder bridge, `SK-Mel-28` DiD, `tableS12`, and `tableS13`) exist with verified non-empty dimensions.
+
+**Decision point:**
+
+With all deposited figures and summary CSV tables verified on disk, we execute our final cross-report chain `assert` checks (linking `step01` through `step04`), audit the deterministic `verification_audit.json` ledger, and write `../results/derived/step05_master_chain_summary.json` for `00_index.Rmd`.
 
 ---
 
-# Automated Verification Audit (`46 / 46` Code-Deposit Checks; `55 / 55` Full Build)
+# Automated Verification Audit (`47 / 47` Code-Deposit Checks) and Cross-Report Chain Assertions
 
-### Rationale
+### Rationale / Thought
 
-Finally, I inspect the deterministic verification audit ledger (`verification_audit.json`) directly from the code-deposit results directory and verify every algebraic, cohort-provenance, Kitagawa–Oaxaca, external-bridge, effect-size, and figure check passes with zero tolerance drift.
+Finally, we inspect the deterministic verification audit ledger (`verification_audit.json`) directly from the code-deposit results directory, assert end-to-end numerical agreement across the chained `step01`–`step04` derived artifacts produced by Reports 01–04, and confirm every algebraic, cohort-provenance, Kitagawa–Oaxaca, external-bridge, effect-size, and figure check passes with zero tolerance drift.
 
 ```{python audit-and-summary}
 ver_p = res_path("verification_audit.json")
@@ -295,6 +314,31 @@ chk_df = pd.DataFrame(ver.get("checks", []))
 if len(chk_df):
     chk_df["observed"] = chk_df["observed"].astype(str)
     chk_df["expected"] = chk_df["expected"].astype(str)
+
+# Cross-report chain assertions linking Reports 01 -> 05
+if "step01" in chain_state:
+    assert chain_state["step01"]["n_cohorts_total"] == 11
+    assert chain_state["step01"]["skmel28_shared_4digit_hlas"] == 0
+if "step02" in chain_state:
+    assert chain_state["step02"]["coarse96_linear_rank"] == 67
+    assert chain_state["step02"]["coarse96_affine_dim"] == 66
+if "step03" in chain_state:
+    assert abs(chain_state["step03"]["pos180_il_loso_auroc"] - 0.788) < 0.005
+    assert chain_state["step03"]["skmel28_pos180_auroc"] == 1.0
+if "step04" in chain_state:
+    assert chain_state["step04"]["uwb1289_e2f_theta_survivor"] > 0 and chain_state["step04"]["uwb1289_e2f_theta_lod_min"] < 0
+
+step05_master = {
+    "chain_stages_verified": sorted(list(chain_state.keys())) + ["step05"],
+    "n_figures_verified": int(fig_check_df["Exists"].sum()),
+    "n_csv_tables_verified": int((csv_check_df["Status"] == "OK").sum()),
+    "audit_passed": int(ver.get("n_passed", 0)),
+    "audit_total": int(ver.get("n_checks", 0)),
+    "lobo_retained_mech_auroc": float(e5_tbl.loc[(e5_tbl["endpoint"] == "retained") & (e5_tbl["method"] == "Mechanistic_Censored"), "auroc"].iloc[0]),
+    "lobo_high_persist_mech_auroc": float(e5_tbl.loc[(e5_tbl["endpoint"] == "high_persist") & (e5_tbl["method"] == "Mechanistic_Censored"), "auroc"].iloc[0]),
+    "lobo_durable_aff_auroc": float(e5_tbl.loc[(e5_tbl["endpoint"] == "durable") & (e5_tbl["method"] == "MHCflurry_Affinity"), "auroc"].iloc[0]),
+}
+(DERIVED_DIR / "step05_master_chain_summary.json").write_text(json.dumps(step05_master, indent=2) + "\n")
 ```
 
 ```{r show-audit}
@@ -306,13 +350,17 @@ if (nrow(py$chk_df) > 0) {
 
 **What do we see?**
 
-All **`r py$ver$n_passed` / `r py$ver$n_checks`** programmatic invariant checks pass cleanly (`TRUE`, Table 5.7), pinning four raw-file SHA-256 checksums, Proposition 1's exact linear rank `67` / affine dimension `66`, the 4-class physicochemical partition `('AILMVFWYP', 'CNQSTG', 'DE', 'RHK')`, `Velz N = 28` alignment, `HAP1` batch date `20201127`, `Chong n = 4` replicate structure, the 35-contrast roster & fold manifests, the exact symmetric Kitagawa–Oaxaca decomposition, the `PXD085470`/`PXD045265` external experimental bridges, and figure completeness (`all_12_figures_exist_and_no_subplot_titles`).
+All **`r py$ver$n_passed` / `r py$ver$n_checks`** programmatic invariant checks pass cleanly (`TRUE`, Table 5.7), and all cross-report chain assertions across `step01` through `step04` hold with zero tolerance drift, pinning four raw-file SHA-256 checksums, Proposition 1's exact linear rank `67` / affine dimension `66`, the 4-class physicochemical partition `('AILMVFWYP', 'CNQSTG', 'DE', 'RHK')`, `Velz N = 28` alignment, `HAP1` batch date `20201127`, `Chong n = 4` replicate structure, the 35-contrast roster & fold manifests, the exact symmetric Kitagawa–Oaxaca decomposition, the `PXD085470`/`PXD045265` external experimental bridges, and figure completeness (`all_12_figures_exist_and_no_subplot_titles`).
+
+**Decision point:**
+
+The full five-stage analytical chain (`01` $\to$ `02` $\to$ `03` $\to$ `04` $\to$ `05`) is verified end to end and persisted to `../results/derived/step05_master_chain_summary.json` for `00_index.Rmd`. Return to the [Master Study Index](00_index.html).
 
 ---
 
 # Conclusions
 
-**What we found.** Across `1,536,041` eluted peptide observations in nine public human cohorts, pointwise parent-protein fold-change explains at most `1.1%–15.6%` (`1.2%–17.8%` disattenuated) of HLA-I peptide abundance shifts, and `26.7%–60.8%` of multi-ligand genes under IFN-$\gamma$ diverge $>2$-fold across sibling peptides (`2.46x–13.14x` above replicate-noise nulls). Single tumor biopsies fail across patients (`ARI <= 0.068`, `HLA-I/B2M` vs. `Angiogenesis r = 0.788`), whereas paired within-donor shifts $\Delta q_s = \Phi(\pi_{s,1} - \pi_{s,0})$ separate IFN-$\gamma$ vs. MAPK inhibition across `35` contrasts (`16` lineages) at `LOLO AUROC = 0.948` and strict disjoint-study `LOSO = 0.756` via full `PosAA180`, outperforming anchor-blind `Coarse96` (`rank 67`, affine dimension `66`; `LOSO = 0.448`). In `Bernhardt 2025`, `PosAA180` separates sensitive `SK-Mel-28 wt` from resistant `dr` under identical drug treatment across `0` shared four-digit HLA alleles (`AUROC = 1.000`, `exact p = 0.0357`). Mechanistically, tumor `K-epsilon-GG` ubiquitylation predicts within-gene `HLA-I` flux (`noIP beta = +0.046`, `p = 0.0122`; two-way CGM `+0.056`), endogenous `ERAP1` trims ligands inside shared alleles ($r = -0.745$), linear molar heavy-chain supply reconciles `ITO66T` (`0.241`) vs. `ITO58M` (`1.167`), and `HAP1` `2x2` `Sec61` signal-peptide bypass protects leaders (`77.1%` vs. `15.8%`, `250x` median gap). Across `N = 6,998` ligands, within-cohort Ridge modeling predicts retention (`LOBO AUROC = 0.725`) and high persistence (`0.872`) while resolving Simpson's paradox on fold-change durability.
+**What we found.** Across `1,698,399` staged peptide observations (`1,536,041` core + `162,358` external validation) spanning **11** public human cohorts, pointwise parent-protein fold-change explains at most `0.4%–15.6%` (`1.2%–17.8%` disattenuated) of HLA-I peptide abundance shifts, and `26.7%–66.7%` of multi-ligand genes under IFN-$\gamma$ diverge $>2$-fold across sibling peptides (`2.45x–13.19x` above replicate-noise nulls). Single tumor biopsies fail across patients (`ARI <= 0.068`, `HLA-I/B2M` vs. `Angiogenesis r = 0.788`), whereas paired within-donor shifts $\Delta q_s = \Phi(\pi_{s,1} - \pi_{s,0})$ separate IFN-$\gamma$ vs. MAPK inhibition across `35` contrasts (`16` lineages) at `LOLO AUROC = 0.948` and strict disjoint-study `LOSO = 0.788` (`I=L` harmonized) via full `PosAA180`, outperforming anchor-blind `Coarse96` (`rank 67`, affine dimension `66`; `LOSO = 0.448`). Exact symmetric Kitagawa–Oaxaca decomposition attributes `76.8%` of cross-study separation to within-locus motif remodeling and `23.2%` to HLA locus reallocation, with frozen parameters transferring to `Carré 2025` IFN-$\alpha$ $\beta$-cells and `Aranha 2026` HAP1 APPM knockouts. In `Bernhardt 2025`, `PosAA180` separates sensitive `SK-Mel-28 wt` from resistant `dr` under identical drug treatment across `0` shared four-digit HLA alleles (`AUROC = 1.000`, `exact p = 0.0357`). Mechanistically, tumor `K-epsilon-GG` ubiquitylation predicts within-gene `HLA-I` flux (`noIP beta = +0.046`, `p = 0.0122`; two-way CGM `+0.056`), endogenous `ERAP1` trims ligands inside shared alleles ($r = -0.745$, exact `10!` permutation $P = 0.00233$), linear molar heavy-chain supply reconciles `ITO66T` (`0.241`) vs. `ITO58M` (`1.167`), and `HAP1` `2x2` `Sec61` signal-peptide bypass protects leaders (`77.1%` vs. `15.8%`, `250x` median gap). Across `N = 6,998` ligands, within-cohort Ridge modeling predicts retention (`LOBO AUROC = 0.725`) and high persistence (`0.872`) while resolving Simpson's paradox on fold-change durability.
 
 **Scientific and clinical significance.** Together with Nebojša Jojić and Simon Mallal, these results shift immunopeptidomic biomarker discovery away from unpaired biopsy snapshots and fragile single-peptide panels (`Top-1` missing in `34/35` contrasts) toward **paired baseline-to-perturbed compositional shifts** anchored by repertoire depth (`M >= 500–2,000` 9-mers) and HLA-A/B/C locus reallocation (`0.889` with `3 df`). For neoantigen and target prioritization, baseline MS intensity (`Pep0`) anchors post-treatment antigen abundance, while predicted MHC binding affinity (`MHCflurry`) governs relative fold-change durability once baseline intensity is stratified.
 

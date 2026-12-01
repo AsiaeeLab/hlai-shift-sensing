@@ -1,10 +1,10 @@
 # HLA-I immunopeptidome shifts reveal shared antigen-processing responses across human genotypes
 
-**Authors:** Amir Asiaee<sup>1,*</sup>, Nebojša Jojić<sup>2</sup>, Elizabeth J. Phillips<sup>3,4</sup>, and Simon A. Mallal<sup>3,4,*</sup>  
+**Authors:** Amir Asiaee<sup>1,*</sup>, Simon A. Mallal<sup>2,3</sup>, and Nebojša Jojić<sup>4,*</sup>  
 <sup>1</sup>Department of Biostatistics, Vanderbilt University Medical Center, Nashville, TN, USA  
-<sup>2</sup>Microsoft Research, Redmond, WA, USA  
-<sup>3</sup>Department of Medicine, Vanderbilt University Medical Center, Nashville, TN, USA  
-<sup>4</sup>Institute for Immunology and Infectious Diseases, Murdoch University, Perth, WA, Australia  
+<sup>2</sup>Department of Medicine, Vanderbilt University Medical Center, Nashville, TN, USA  
+<sup>3</sup>Institute for Immunology and Infectious Diseases, Murdoch University, Perth, WA, Australia  
+<sup>4</sup>Microsoft Research, Redmond, WA, USA  
 <sup>*</sup>Co-corresponding authors; Lead contact: `amir.asiaeetaheri@vumc.org`
 
 ---
@@ -50,7 +50,7 @@ hlai-shift-sensing/
 ├── requirements.txt
 ├── Makefile
 ├── run_all.sh
-├── verify_salvage.py                  # Full 56-check manuscript + numerical verifier
+├── verify_salvage.py                  # Full 58-check manuscript + numerical verifier
 ├── src/
 │   └── presentation_state/
 │       ├── __init__.py

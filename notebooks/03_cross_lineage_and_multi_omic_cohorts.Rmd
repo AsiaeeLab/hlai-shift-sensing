@@ -1,7 +1,7 @@
 ---
 title: "Report 03: Cross-Lineage Transfer, Zero-HLA Resistance & Six-Omic Tumor Flux"
 subtitle: "Testing 35 paired contrasts across 16 lineages, SK-Mel-28 wt vs. dr transfer, and Abelin MONTE LUAD routing"
-author: "Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips, and Simon A. Mallal"
+author: "Amir Asiaee, Simon A. Mallal, and Nebojša Jojić"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 output:
   html_document:
@@ -97,6 +97,12 @@ import numpy as np
 import pandas as pd
 
 RES_ROOT = Path(r.RES_DIR)
+DERIVED_DIR = RES_ROOT / "derived"
+DERIVED_DIR.mkdir(parents=True, exist_ok=True)
+step02_p = DERIVED_DIR / "step02_decoupling_and_geometry.json"
+step02_prev = json.loads(step02_p.read_text()) if step02_p.exists() else {}
+if step02_prev:
+    assert step02_prev["coarse96_linear_rank"] == 67 and step02_prev["coarse96_affine_dim"] == 66, "Report 02 geometry invariant mismatch"
 
 def res_path(*parts):
     cand = RES_ROOT.joinpath(*parts)
@@ -131,9 +137,9 @@ def load_fc_summary():
 
 # Cross-Lineage Perturbation Transfer (`35` Contrasts, `16` Lineages) and `I=L` Sensitivity
 
-### Rationale
+### Rationale / Thought
 
-With single-biopsy profiles bounded near chance by inherited HLA polymorphism and stromal confounding, I next test whether paired compositional shifts $\Delta q_s = \Phi(\pi_{s,1} - \pi_{s,0})$ classify IFN-$\gamma$ versus MAPK inhibition across `35` longitudinal perturbation contrasts spanning `16` human lineages and five independent studies. To prevent information leakage, nested regularization penalties are selected strictly inside outer training splits leaving out entire cell lineages (LOLO) or entire studies (LOSO). I also test mass-spectrometric isoleucine/leucine harmonization (`I=L`) because `Bernhardt Table 4` reports `I/L` ambiguities differently from `Tables 7–11`.
+With single-biopsy profiles bounded near chance by inherited HLA polymorphism and stromal confounding (Report 02, `step02_decoupling_and_geometry.json`), we next test whether paired compositional shifts $\Delta q_s = \Phi(\pi_{s,1} - \pi_{s,0})$ classify IFN-$\gamma$ versus MAPK inhibition across `35` longitudinal perturbation contrasts spanning `16` human lineages and five independent studies. To prevent information leakage, nested regularization penalties are selected strictly inside outer training splits leaving out entire cell lineages (LOLO) or entire studies (LOSO). We also test mass-spectrometric isoleucine/leucine harmonization (`I=L`) because `Bernhardt Table 4` reports `I/L` ambiguities differently from `Tables 7–11`.
 
 ```{python cross-lineage-tables}
 cross_t = pd.read_csv(res_path("exp7_distributional_sensing", "exp7c_cross_lineage_study_transfer.tsv"), sep="\t")
@@ -188,11 +194,15 @@ Tables 3.1–3.3 and Figure 3.1 establish both cross-lineage transfer performanc
 - **Isobaric `I=L` harmonization lifts strict cross-study transfer above source-gene shares:** Because `Bernhardt Table 4` (MaxQuant) distinguishes database `I` vs. `L` whereas `Tables 7–11` (Peptide-PRISM) collapse `I -> L`, canonical MS-isobaric `I=L` harmonization eliminates cross-table coding mismatch and raises strict study+lineage-purged `PosAA180 LOSO AUROC` from `0.756` to **`0.788`** (`LOLO = 0.916`, Table 3.2), exceeding `SourceGene_Oracle` (`0.776`) and `Anchor40` (`0.560`).
 - **Exact symmetric Kitagawa–Oaxaca decomposition (`35` donor-genotyped contrasts, Table 3.3):** Projecting the exact algebraic identity $\Delta q = \sum_\ell \Delta w_\ell \bar{\mu}_\ell + \sum_\ell \bar{w}_\ell \Delta\mu_\ell$ (`max residual < 1e-16`, retaining unassigned mass explicitly) onto the frozen outer-fold `PosAA180 (I=L)` decoder shows equal `LOLO` contributions (`51.8%` between-locus / `48.2%` within-locus), whereas under strict cross-study `LOSO`, **`76.8%` (`75.3%` under soft multi-locus assignment) of the frozen linear class gap arises from within-locus motif remodeling** (`AUROC = 0.796` vs. `0.780` between-locus). In parallel standalone refits, assigned coverage alone (`1 df`) has no signal (`LOSO = 0.168`), whereas conditional `HLA-A/B/C` reallocation given assigned (`2 df`) reaches `LOLO = 0.936` and `LOSO = 0.924` (`0.879` / `0.808` on the 20-contrast author subset).
 
+**Decision point:**
+
+Paired `PosAA180 (I=L)` shifts generalize across unseen lineages (`0.916`) and unseen studies (`0.788`), driven by both within-locus motif remodeling (`76.8%`) and between-locus reallocation (`23.2%`). To stress-test whether this transfer survives **zero** shared 4-digit HLA alleles and completely external experimental studies with frozen parameters, we next evaluate `SK-Mel-28 wt vs. dr` and the two external validation cohorts (`Carré 2025` IFN-$\alpha$ $\beta$-cells and `Aranha 2026` HAP1 APPM-KO $\pm$ IFN-$\gamma$).
+
 ---
 
-# Zero-HLA-Overlap Drug Resistance (`SK-Mel-28 wt vs. dr`) and Cross-Platform Transfer
+# Zero-HLA-Overlap Drug Resistance (`SK-Mel-28 wt vs. dr`) and External Frozen-Decoder Bridge
 
-### Rationale
+### Rationale / Thought
 
 To prove that paired 9-mer shifts decode signaling state rather than shared HLA binding motifs or drug presence alone, I evaluate an extreme out-of-genotype challenge in `Bernhardt 2025`: train strictly on `Ma-Mel-63a` and `UKE-Mel-105b` (`7` total 4-digit alleles) and score all eight `SK-Mel-28` runs (sensitive `wt` vs. double-resistant `dr` under identical vemurafenib + cobimetinib exposure vs. Mock DMSO at 24 h and 72 h), where `SK-Mel-28` shares **zero** 4-digit HLA alleles with training. I also evaluate cross-platform transfer from `Stopfer 2022` `TMT` positives plus `pSILAC` Mock controls to unseen `Bernhardt pSILAC` runs.
 
@@ -244,12 +254,17 @@ Tables 3.4–3.5 and Figure 3.2 demonstrate out-of-genotype biological state dec
 - **Zero-HLA-overlap `SK-Mel-28 wt vs. dr` (`exact p = 0.0357`):** Trained strictly on `Ma-Mel-63a + UKE-Mel-105b` (`n = 14`), `PosAA180` scores both sensitive `wt + VemuCobi` runs sharply positive (`+8.676` at 24 h, `+9.624` at 72 h, mean `+9.150`), whereas double-resistant `dr + VemuCobi` under identical drug treatment sits at `-3.332` (24 h) and `+0.912` (72 h, mean `-1.210`, mean gap `+10.360`) and all four DMSO controls stay negative (`-8.568` to `-5.747`). This yields **`AUROC = 1.000`** (`concordance = 1.00`, combinatorial `p = 1/28 = 0.0357`), identical to the prespecified 8-gene melanoma differentiation antigen axis (`R5b`, `+1.870%` / `+4.832%` in `wt` vs. `+0.318%` / `+0.860%` in `dr`).
 - **Disqualified drug-exposure shortcut and anchor-blind `Coarse96`:** A model matching drug presence alone outputs `+5.527` symmetrically for both `wt` and `dr` treated runs (`treated concordance = 0.500`, `p = 0.1786`), while `Coarse96` collapses to `AUROC = 0.250` (`concordance = 0.500`).
 - **Cross-platform `TMT -> pSILAC` boundary:** Whole-repertoire `PosAA180` trained on `Stopfer 2022` `TMT` drops to `0.667` on `SK-Mel-28` (`0.417` across all 14 unseen Bernhardt runs) due to quantitation chemistry shifts, whereas normalized `R5b` gene-share transfers directly across platforms (`1.000` on `SK-Mel-28`, `0.917` across all 14 unseen `pSILAC` runs).
+- **Independent external validation with frozen parameters (Tables 3.5c–3.5d):** Applying the frozen 35-contrast `PosAA180 (I=L)` decoder without refitting to `Carré 2025` human `ECN90` pancreatic $\beta$-cells under Type-I `IFN-alpha` (`PXD045265`) scores strongly positive across replicate-frequency (`+4.857`, `dw_HLA_B = +0.264`), presence (`+4.465`), and precursor-intensity (`+0.963`, `dw_HLA_B = +0.303`) views. On `Aranha 2026` isogenic `HAP1` APPM knockouts $\pm$ IFN-$\gamma$ (`PXD085470`, matched DIA proteome `PXD085506`), all four genotypes (`WT`, `ERAP1`-KO, `TAP1`-KO, `TAP2`-KO) exhibit positive within-locus motif shifts (`+0.514`, `+0.862`, `+1.643`, `+6.407`) alongside strong intracellular `STAT1`/`PSMB9`/`HLA-B` proteome induction (`Hallmark IFN-gamma` mean $\log_2$ FC `+2.02` to `+2.28`).
+
+**Decision point:**
+
+The frozen `PosAA180 (I=L)` decoder transfers cleanly across zero shared 4-digit HLA alleles (`SK-Mel-28 AUROC = 1.000`), Type-I IFN-$\alpha$ in non-malignant $\beta$-cells, and APPM-knockout HAP1 cells. Next, we ground these surface shifts in primary human tumors by dissecting six-omic intracellular degradative flux (`K-epsilon-GG` ubiquitylation and `ERAP1` trimming) in `Abelin MONTE` LUAD (`N = 10`).
 
 ---
 
 # Six-Omic Tumor Degradative Flux and Endogenous ERAP1 Trimming (`Abelin MONTE` LUAD)
 
-### Rationale
+### Rationale / Thought
 
 To establish the in vivo biochemical channels feeding HLA-I surface dynamics inside human tumors, I examine all six paired molecular layers across `N=10` primary lung adenocarcinomas (`Abelin MONTE`): (1) across-gene regressions (`N=7,594` proteins) comparing `HLA-I` vs. `HLA-II` peptide breadth against `K-epsilon-GG` ubiquitylation, phosphorylation, acetylation, and `UniProt` secretory/ER/membrane topology—both before and after adjusting for $\log_2(1 + N_{\mathrm{Lys}})$ lysine residue density; (2) within-gene across-patient regressions comparing independent non-depleted `noIP` vs. serial flow-through `FT` tissue aliquots alongside exact Gauss-Seidel two-way demeaning with Cameron-Gelbach-Miller (2011) two-way clustered standard errors and `2SLS` instrumental-variable (`FT -> noIP`) checks; and (3) patient-level correlations linking tumor `APPM` core proteome to `HLA-I` repertoire breadth (with tumor purity and `ESTIMATE` immune controls + 10-tumor jackknife) and `ERAP1` protein levels to peptide length within all `16` shared four-digit HLA-I alleles.
 
@@ -272,6 +287,21 @@ m2_ctrl_tbl = pd.DataFrame([
     {"Check": f"Within-exact-4-digit-allele ERAP1 length ({mc['within_exact_allele_n_alleles']} alleles, N={mc['within_exact_allele_n_obs']})", "Estimate": round(mc["within_exact_allele_erap1_len_r"], 4), "Detail": f"Exact 10! whole-patient permutation P = {s8_mon['exact_two_sided_patient_permutation_p']:.5f} (3,628,800 perms)"},
     {"Check": "APPM-breadth partial r | Tumor Purity", "Estimate": round(mc["appm_breadth_partial_r_purity"], 4), "Detail": f"p = {mc['appm_breadth_partial_p_purity']:.4f}; ImmuneScore partial r = {mc['appm_breadth_partial_r_immune']:.4f} (p={mc['appm_breadth_partial_p_immune']:.4f})"},
 ])
+
+# Save Stage-3 derived summary for Report 04 -> Report 05 chaining
+il_pos = il_t[il_t["representation"] == "R2_PosAA180_IL"].iloc[0]
+ko_loso = ko_dec[(ko_dec["regime"] == "MHCflurry35_Hard_500nM") & (ko_dec["sequence_coding"] == "Isobaric_IL_Harmonized") & (ko_dec["eval_split"] == "LOSO")].iloc[0]
+step03_summary = {
+    "pos180_lolo_auroc": float(cross_t.loc[cross_t["representation"] == "R2_PosAA180", "lolo_auroc"].iloc[0]),
+    "pos180_il_loso_auroc": float(il_pos["loso_strict_disjoint_lineage_auroc"]),
+    "kitagawa_loso_within_pct": float(ko_loso["pct_linear_gap_from_within_locus"]),
+    "kitagawa_loso_between_pct": float(ko_loso["pct_linear_gap_from_between_locus"]),
+    "skmel28_pos180_auroc": float(res_t.loc[(res_t["training_design"] == "Bernhardt_MaMel63a+UKEMel105b_to_SKMel28_ZeroHLAOverlap") & (res_t["representation"] == "R2_PosAA180"), "auroc_all_skmel28_8runs"].iloc[0]),
+    "monte_within_gene_noip_ub_beta": float(mc["exact_2way_noip_beta_ub"]),
+    "monte_within_allele_erap1_r": float(mc["within_exact_allele_erap1_len_r"]),
+    "monte_erap1_exact_10fact_p": float(s8_mon["exact_two_sided_patient_permutation_p"]),
+}
+(DERIVED_DIR / "step03_transfer_and_flux.json").write_text(json.dumps(step03_summary, indent=2) + "\n")
 ```
 
 ```{r show-monte}

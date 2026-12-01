@@ -9,9 +9,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips, and Simon A. Mallal" />
+<meta name="author" content="Amir Asiaee, Simon A. Mallal, and Nebojša Jojić" />
 
-<meta name="date" content="2026-11-22" />
+<meta name="date" content="2026-11-29" />
 
 <title>Report 04: Detection-Floor Censoring, CRISPR Gatekeepers &amp; Sensitivity Controls</title>
 
@@ -1822,7 +1822,7 @@ stoichiometry, HAP1 11-KO 2x2 Sec61 factorial, and distributed
 redundancy</h3>
 <h4 class="author">Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips,
 and Simon A. Mallal</h4>
-<h4 class="date">November 22, 2026</h4>
+<h4 class="date">November 29, 2026</h4>
 
 </div>
 
@@ -1833,8 +1833,9 @@ and Simon A. Mallal</h4>
 <div id="detection-floor-censoring-and-linear-molar-heavy-chain-stoichiometry-under-ifn-gamma" class="section level1" number="1">
 <h1><span class="header-section-number">1</span> Detection-Floor
 Censoring and Linear Molar Heavy-Chain Stoichiometry Under IFN-<span class="math inline">\(\gamma\)</span></h1>
-<div id="rationale" class="section level3" number="1.0.1">
-<h3><span class="header-section-number">1.0.1</span> Rationale</h3>
+<div id="rationale-thought" class="section level3" number="1.0.1">
+<h3><span class="header-section-number">1.0.1</span> Rationale /
+Thought</h3>
 <p>Under intense IFN-<span class="math inline">\(\gamma\)</span>
 remodeling, down-regulated proliferative proteins
 (<code>Hallmark E2F Targets</code>) can fall below mass-spectrometry
@@ -1842,9 +1843,12 @@ limits of detection, leaving only high-intensity survivors that reverse
 biological sign. Simultaneously, <code>ITO66T</code> colorectal
 organoids exhibit a <code>+0.950</code> <span class="math inline">\(\log_2\)</span> <code>HLA-B - HLA-A</code> protein
 fold-change yet negative sibling-peptide divergence
-(<code>-0.048</code>). I test explicit detection-floor substitutions
-(<code>L1_min</code>, <code>L1_p01</code>, <code>L1_p05</code>),
-evaluate the linear-scale molar heavy-chain gain ratio <span class="math inline">\(\Delta M_B / \Delta M_A =
+(<code>-0.048</code>). Carrying forward the cross-lineage locus
+reallocation results from Report 03
+(<code>step03_transfer_and_flux.json</code>), we test explicit
+detection-floor substitutions (<code>L1_min</code>, <code>L1_p01</code>,
+<code>L1_p05</code>), evaluate the linear-scale molar heavy-chain gain
+ratio <span class="math inline">\(\Delta M_B / \Delta M_A =
 (2^{B_1}-2^{B_0})/(2^{A_1}-2^{A_0})\)</span>, validate
 <code>HLA-B &gt; HLA-A</code> sibling shifts externally in
 <code>Newey 2023</code> (<code>CRC01/04/05</code>, with
@@ -2684,6 +2688,14 @@ Immunoproteasome-favored C-terminal hydrophobic shifts are positive in
 <code>+0.0210</code>, <code>P = 0.808</code>, and <code>ITO66T</code> is
 <code>-0.1077</code>).</li>
 </ol>
+<p><strong>Decision point:</strong></p>
+<p>Detection-floor dropout (<code>46.2%</code> E2F attrition) and linear
+molar heavy-chain stoichiometry (<code>0.241</code>
+vs. <code>1.167</code>) explain why naive survivor-only pathway
+contrasts and log-scale ratios can invert biological sign. To dissect
+the intracellular ER processing checkpoints directly by causal genetic
+perturbation, we next analyze the <code>11</code>-gene isogenic
+<code>HAP1</code> CRISPR knockout atlas.</p>
 <hr />
 </div>
 </div>
@@ -2691,8 +2703,9 @@ Immunoproteasome-favored C-terminal hydrophobic shifts are positive in
 <h1><span class="header-section-number">2</span> Isogenic
 <code>HAP1</code> CRISPR Gatekeepers and <code>2x2</code>
 <code>Sec61</code> Signal-Peptide Bypass</h1>
-<div id="rationale-1" class="section level3" number="2.0.1">
-<h3><span class="header-section-number">2.0.1</span> Rationale</h3>
+<div id="rationale-thought-1" class="section level3" number="2.0.1">
+<h3><span class="header-section-number">2.0.1</span> Rationale /
+Thought</h3>
 <p>To separate ER length editing (<code>ERAP1</code> vs. PLC chaperones
 <code>TAPBP</code>, <code>PDIA3</code>, <code>GANAB</code>) from
 co-translational <code>Sec61</code> signal-peptide translocation across
@@ -4473,14 +4486,23 @@ collapses the apparent <code>EMT</code> gap from <code>+4.241</code> to
 <code>+0.230</code> (<code>+1.303 -&gt; +0.341</code> in
 <code>TAP1</code> KO).</li>
 </ul>
+<p><strong>Decision point:</strong></p>
+<p>Causal CRISPR deletions prove that <code>ERAP1</code> vs. PLC
+chaperones enforce opposing peptide-length rules while
+<code>Sec61</code> signal-peptide bypass confounds naive pathway
+survival unless protein topology is matched. Next, we stress-test the
+collective <code>PosAA180</code> decoder under aggressive source-gene
+ablation, subsampled repertoire depths, and temporal buildup, and save
+stage-4 derived invariants for Report 05.</p>
 <hr />
 </div>
 </div>
 <div id="distributed-mixture-redundancy-subsampled-depth-curves-and-temporal-trajectories" class="section level1" number="3">
 <h1><span class="header-section-number">3</span> Distributed-Mixture
 Redundancy, Subsampled Depth Curves, and Temporal Trajectories</h1>
-<div id="rationale-2" class="section level3" number="3.0.1">
-<h3><span class="header-section-number">3.0.1</span> Rationale</h3>
+<div id="rationale-thought-2" class="section level3" number="3.0.1">
+<h3><span class="header-section-number">3.0.1</span> Rationale /
+Thought</h3>
 <p>Finally, I stress-test three properties of the cross-lineage
 <code>PosAA180</code> decoder: (1) removing up to <code>50%</code> of
 the most discriminating source genes before renormalizing versus sparse
@@ -4497,7 +4519,24 @@ alongside the negative limit on continuous mixed RNA/proteome
 bud_t  = pd.read_csv(res_path(&quot;exp7_distributional_sensing&quot;, &quot;exp7d_peptide_budget_curve.tsv&quot;), sep=&quot;\t&quot;)
 cont_t = pd.read_csv(res_path(&quot;exp7_distributional_sensing&quot;, &quot;exp7c_continuous_program_shift_recovery.tsv&quot;), sep=&quot;\t&quot;)
 traj_t = pd.read_csv(res_path(&quot;exp7_distributional_sensing&quot;, &quot;exp7e_temporal_trajectories.tsv&quot;), sep=&quot;\t&quot;)
-traj_sum = traj_t.groupby([&quot;cohort&quot;, &quot;bio_state&quot;, &quot;time_h&quot;], as_index=False)[[&quot;l2_shift_pos180&quot;, &quot;l2_shift_coarse96&quot;, &quot;d_mda_share_pct&quot;]].mean()</code></pre>
+traj_sum = traj_t.groupby([&quot;cohort&quot;, &quot;bio_state&quot;, &quot;time_h&quot;], as_index=False)[[&quot;l2_shift_pos180&quot;, &quot;l2_shift_coarse96&quot;, &quot;d_mda_share_pct&quot;]].mean()
+
+# Save Stage-4 derived summary for Report 05 chaining
+uwb_e2f = cens_e2f[cens_e2f[&quot;background&quot;] == &quot;UWB1.289&quot;].iloc[0]
+tap2_sig = fac_t[(fac_t[&quot;knockout&quot;] == &quot;TAP2&quot;) &amp; (fac_t[&quot;nterm_1_35aa&quot;] == True) &amp; (fac_t[&quot;uniprot_signal_peptide&quot;] == True)].iloc[0]
+tap2_cyt = fac_t[(fac_t[&quot;knockout&quot;] == &quot;TAP2&quot;) &amp; (fac_t[&quot;nterm_1_35aa&quot;] == True) &amp; (fac_t[&quot;uniprot_signal_peptide&quot;] == False)].iloc[0]
+abl_10 = abl_t[(abl_t[&quot;mode&quot;] == &quot;Collective_Distribution_After_TopGene_Ablation&quot;) &amp; (np.isclose(abl_t[&quot;frac_genes_removed&quot;], 0.10))].iloc[0]
+step04_summary = {
+    &quot;uwb1289_e2f_attrition_frac&quot;: float(uwb_e2f[&quot;pair_attrition_fraction&quot;]),
+    &quot;uwb1289_e2f_theta_survivor&quot;: float(uwb_e2f[&quot;theta_survivor&quot;]),
+    &quot;uwb1289_e2f_theta_lod_min&quot;: float(uwb_e2f[&quot;theta_lod_min_bound&quot;]),
+    &quot;tap2_sec61_sigpep_ret&quot;: float(tap2_sig[&quot;retention_n2_of_3&quot;]),
+    &quot;tap2_sec61_cytosolic_ret&quot;: float(tap2_cyt[&quot;retention_n2_of_3&quot;]),
+    &quot;hallmark49_tap2_sigpep_r&quot;: float(hm2_r),
+    &quot;ablation_10pct_pos180_lolo&quot;: float(abl_10[&quot;lolo_auroc_pos180&quot;]),
+}
+(DERIVED_DIR / &quot;step04_censoring_and_gatekeepers.json&quot;).write_text(json.dumps(step04_summary, indent=2) + &quot;\n&quot;)</code></pre>
+<pre><code>## 344</code></pre>
 <pre class="r"><code>show_tbl(py$abl_t, digits = 3, caption = &quot;Table 4.10: Top-gene ablation curve (0-50%) vs. sparse Top-1..Top-25 peptide panels across 35 contrasts.&quot;)</code></pre>
 <table class="table table-striped table-hover table-condensed" style="width: auto !important; ">
 <caption>
@@ -5500,12 +5539,15 @@ that cross-lineage decoding cleanly resolves perturbation class and
 direction rather than scalar continuous pathway scores.</li>
 </ul>
 <p><strong>Decision point:</strong></p>
-<p>I now proceed to the final report, <a href="05_antigen_persistence_and_figures.html">Report 05</a>, to predict
+<p>We save all stage-4 censoring, stoichiometry, <code>Sec61</code>, and
+ablation invariants to
+<code>../results/derived/step04_censoring_and_gatekeepers.json</code>
+and proceed to the final report, <a href="05_antigen_persistence_and_figures.html">Report 05</a>, to predict
 post-IFN-<span class="math inline">\(\gamma\)</span> peptide persistence
 across <code>N = 6,998</code> baseline ligands, resolve Simpson’s
 paradox in pooled regression, verify all <code>12</code> manuscript PDFs
-and <code>5</code> deposited summary CSV tables, and audit all
-<code>45 / 45</code> deterministic invariants.</p>
+and <code>13</code> deposited summary CSV tables, and audit all
+<code>47 / 47</code> deterministic invariants.</p>
 </div>
 </div>
 

@@ -1,7 +1,7 @@
 ---
 title: "Report 04: Detection-Floor Censoring, CRISPR Gatekeepers & Sensitivity Controls"
 subtitle: "Left-censored E2F bounds, linear molar HLA-B stoichiometry, HAP1 11-KO 2x2 Sec61 factorial, and distributed redundancy"
-author: "Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips, and Simon A. Mallal"
+author: "Amir Asiaee, Simon A. Mallal, and Nebojša Jojić"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 output:
   html_document:
@@ -97,6 +97,12 @@ import numpy as np
 import pandas as pd
 
 RES_ROOT = Path(r.RES_DIR)
+DERIVED_DIR = RES_ROOT / "derived"
+DERIVED_DIR.mkdir(parents=True, exist_ok=True)
+step03_p = DERIVED_DIR / "step03_transfer_and_flux.json"
+step03_prev = json.loads(step03_p.read_text()) if step03_p.exists() else {}
+if step03_prev:
+    assert step03_prev["skmel28_pos180_auroc"] == 1.0, "Report 03 SK-Mel-28 invariant mismatch"
 
 def res_path(*parts):
     cand = RES_ROOT.joinpath(*parts)
@@ -119,9 +125,9 @@ def res_path(*parts):
 
 # Detection-Floor Censoring and Linear Molar Heavy-Chain Stoichiometry Under IFN-$\gamma$
 
-### Rationale
+### Rationale / Thought
 
-Under intense IFN-$\gamma$ remodeling, down-regulated proliferative proteins (`Hallmark E2F Targets`) can fall below mass-spectrometry limits of detection, leaving only high-intensity survivors that reverse biological sign. Simultaneously, `ITO66T` colorectal organoids exhibit a `+0.950` $\log_2$ `HLA-B - HLA-A` protein fold-change yet negative sibling-peptide divergence (`-0.048`). I test explicit detection-floor substitutions (`L1_min`, `L1_p01`, `L1_p05`), evaluate the linear-scale molar heavy-chain gain ratio $\Delta M_B / \Delta M_A = (2^{B_1}-2^{B_0})/(2^{A_1}-2^{A_0})$, validate `HLA-B > HLA-A` sibling shifts externally in `Newey 2023` (`CRC01/04/05`, with `Pep0` ANCOVA adjustment), and track C-terminal hydrophobic vs. P4--P7 core proline shifts across 8 IFN-$\gamma$ contrasts.
+Under intense IFN-$\gamma$ remodeling, down-regulated proliferative proteins (`Hallmark E2F Targets`) can fall below mass-spectrometry limits of detection, leaving only high-intensity survivors that reverse biological sign. Simultaneously, `ITO66T` colorectal organoids exhibit a `+0.950` $\log_2$ `HLA-B - HLA-A` protein fold-change yet negative sibling-peptide divergence (`-0.048`). Carrying forward the cross-lineage locus reallocation results from Report 03 (`step03_transfer_and_flux.json`), we test explicit detection-floor substitutions (`L1_min`, `L1_p01`, `L1_p05`), evaluate the linear-scale molar heavy-chain gain ratio $\Delta M_B / \Delta M_A = (2^{B_1}-2^{B_0})/(2^{A_1}-2^{A_0})$, validate `HLA-B > HLA-A` sibling shifts externally in `Newey 2023` (`CRC01/04/05`, with `Pep0` ANCOVA adjustment), and track C-terminal hydrophobic vs. P4--P7 core proline shifts across 8 IFN-$\gamma$ contrasts.
 
 ```{python censoring-and-stoich}
 cens_all = pd.read_csv(res_path("exp3_inflammatory_routing", "censoring_bounds_all_programs.tsv"), sep="\t")
@@ -169,11 +175,15 @@ Tables 4.1–4.5 and Figure 4.1 resolve three quantitative anomalies under IFN-$
 2. **Linear molar heavy-chain gain solves the `ITO66T` vs. `ITO58M` discrepancy:** Although `ITO66T` shows `+0.950` $\log_2$ `HLA-B - HLA-A` protein gain, its baseline `HLA-A` exceeds `HLA-B` by **`10.187x`** (`24.049` vs. `20.700`), yielding only `0.241` linear molar gain ratio (`dM_B / dM_A`) and keeping same-gene sibling divergence flat (`-0.0483`, Table 4.3). Conversely, `ITO58M` starts closer to parity (`2.389x` baseline ratio), achieves `dM_B / dM_A = 1.167`, and drives `82.0%` of genes (`61` genes, `206` pairs) higher on `HLA-B` (`+0.9839`, `p < 1e-4`), closely matching `UWB1.289` (`+1.2423`, `83.9%`). External `Newey 2023` CRC PDOs confirm positive `HLA-B - HLA-A` sibling divergence in `CRC01` (`+1.1020`; `+0.9224` after `Pep0` ANCOVA), `CRC04` (`+0.1921`), and `CRC05` (`+0.8400`, Table 4.4).
 3. **C-terminal hydrophobic enrichment across `7 / 8` (`6 / 8` significantly positive) IFN-$\gamma$ backgrounds:** Immunoproteasome-favored C-terminal hydrophobic shifts are positive in `7 / 8` backgrounds and statistically significant (`BH q < 0.004`) in **`6 / 8`** (`+0.4294` in `ITO57T`, `+1.0160` in `ITO58M`, `+1.1038` in `UWB1.289`, and `+0.4471` to `+0.9253` in `Newey CRC01/05/08`; `CRC04` is near-neutral at `+0.0210`, `P = 0.808`, and `ITO66T` is `-0.1077`).
 
+**Decision point:**
+
+Detection-floor dropout (`46.2%` E2F attrition) and linear molar heavy-chain stoichiometry (`0.241` vs. `1.167`) explain why naive survivor-only pathway contrasts and log-scale ratios can invert biological sign. To dissect the intracellular ER processing checkpoints directly by causal genetic perturbation, we next analyze the `11`-gene isogenic `HAP1` CRISPR knockout atlas.
+
 ---
 
 # Isogenic `HAP1` CRISPR Gatekeepers and `2x2` `Sec61` Signal-Peptide Bypass
 
-### Rationale
+### Rationale / Thought
 
 To separate ER length editing (`ERAP1` vs. PLC chaperones `TAPBP`, `PDIA3`, `GANAB`) from co-translational `Sec61` signal-peptide translocation across the `15,140` WT-supported `HAP1` ligands, I quantify: (1) per-knockout retention and `de novo` `10–11`-mer fractions alongside batch-invariant within-sample `(10-11mer / 8-9mer)` length odds ratios; (2) the `2x2` factorial cross-classification of N-terminal residue position (`1–35 AA` vs. `>35 AA`) by curated `UniProt` signal-peptide annotation (`FT_SIGNAL`) in same-batch `TAP1`/`TAP2` knockouts versus `ERAP1` negative controls; and (3) how `Hallmark49` pathway survival tracks signal-peptide fraction and collapses under topology-matched pairing.
 
@@ -220,11 +230,15 @@ Tables 4.6–4.9 and Figure 4.2 dissect intracellular processing checkpoints acr
 - **2x2 factorial `Sec61` signal-peptide bypass (`250x` median shift gap, Table 4.7):** Crossing N-terminal coordinate (`1–35 AA` vs. `>35 AA`) against curated `UniProt` signal-peptide annotation isolates co-translational ER translocation exclusively to `1–35 AA` `SigPep+` peptides (`n = 140`): in `TAP2` KO they survive at **`77.1%`** (`n >= 2/3`) with median $\Delta\log_2 = +6.224$ (`TAP1` KO `87.1%`, `+4.461`), whereas `1–35 AA` `SigPep-` cytosolic N-terminal peptides collapse to **`15.8%`** (`-1.741`; a **`250x`** median fold-change ratio of $2^{6.224 - (-1.741)} = 2^{7.965}$). Negative-control `ERAP1` KO shows flat retention (`32.5%–41.0%`) across all four quadrants.
 - **Pathway-topology bias ($r = 0.688$, Table 4.9):** Across `49` `Hallmark` gene sets in `TAP2` KO, mean gene retention correlates directly with `UniProt` signal-peptide share ($r = 0.688$), so extracellular-enriched `EMT` pairs appear spared (`+4.241` in `TAP2` KO, `n = 3`) only when topology-mismatched; matching target vs. background topology collapses the apparent `EMT` gap from `+4.241` to `+0.230` (`+1.303 -> +0.341` in `TAP1` KO).
 
+**Decision point:**
+
+Causal CRISPR deletions prove that `ERAP1` vs. PLC chaperones enforce opposing peptide-length rules while `Sec61` signal-peptide bypass confounds naive pathway survival unless protein topology is matched. Next, we stress-test the collective `PosAA180` decoder under aggressive source-gene ablation, subsampled repertoire depths, and temporal buildup, and save stage-4 derived invariants for Report 05.
+
 ---
 
 # Distributed-Mixture Redundancy, Subsampled Depth Curves, and Temporal Trajectories
 
-### Rationale
+### Rationale / Thought
 
 Finally, I stress-test three properties of the cross-lineage `PosAA180` decoder: (1) removing up to `50%` of the most discriminating source genes before renormalizing versus sparse `Top-1`, `Top-5`, and `Top-10` peptide panels, plus 5-fold strictly gene-disjoint `20%` splits; (2) downsampling random 9-mer budgets from `M = 25` to `2,000` peptides per condition; and (3) temporal trajectory buildup (`24 h -> 48–72 h`) in `Bernhardt pSILAC` and `Stopfer 2022` xenografts alongside the negative limit on continuous mixed RNA/proteome `Hallmark` magnitudes (`13` contrasts, `11` lineages).
 
@@ -234,6 +248,22 @@ bud_t  = pd.read_csv(res_path("exp7_distributional_sensing", "exp7d_peptide_budg
 cont_t = pd.read_csv(res_path("exp7_distributional_sensing", "exp7c_continuous_program_shift_recovery.tsv"), sep="\t")
 traj_t = pd.read_csv(res_path("exp7_distributional_sensing", "exp7e_temporal_trajectories.tsv"), sep="\t")
 traj_sum = traj_t.groupby(["cohort", "bio_state", "time_h"], as_index=False)[["l2_shift_pos180", "l2_shift_coarse96", "d_mda_share_pct"]].mean()
+
+# Save Stage-4 derived summary for Report 05 chaining
+uwb_e2f = cens_e2f[cens_e2f["background"] == "UWB1.289"].iloc[0]
+tap2_sig = fac_t[(fac_t["knockout"] == "TAP2") & (fac_t["nterm_1_35aa"] == True) & (fac_t["uniprot_signal_peptide"] == True)].iloc[0]
+tap2_cyt = fac_t[(fac_t["knockout"] == "TAP2") & (fac_t["nterm_1_35aa"] == True) & (fac_t["uniprot_signal_peptide"] == False)].iloc[0]
+abl_10 = abl_t[(abl_t["mode"] == "Collective_Distribution_After_TopGene_Ablation") & (np.isclose(abl_t["frac_genes_removed"], 0.10))].iloc[0]
+step04_summary = {
+    "uwb1289_e2f_attrition_frac": float(uwb_e2f["pair_attrition_fraction"]),
+    "uwb1289_e2f_theta_survivor": float(uwb_e2f["theta_survivor"]),
+    "uwb1289_e2f_theta_lod_min": float(uwb_e2f["theta_lod_min_bound"]),
+    "tap2_sec61_sigpep_ret": float(tap2_sig["retention_n2_of_3"]),
+    "tap2_sec61_cytosolic_ret": float(tap2_cyt["retention_n2_of_3"]),
+    "hallmark49_tap2_sigpep_r": float(hm2_r),
+    "ablation_10pct_pos180_lolo": float(abl_10["lolo_auroc_pos180"]),
+}
+(DERIVED_DIR / "step04_censoring_and_gatekeepers.json").write_text(json.dumps(step04_summary, indent=2) + "\n")
 ```
 
 ```{r show-distributed-temporal}
@@ -283,4 +313,4 @@ Tables 4.10–4.13 and Figure 4.3 quantify the ensemble redundancy, depth floor,
 
 **Decision point:**
 
-I now proceed to the final report, [Report 05](05_antigen_persistence_and_figures.html), to predict post-IFN-$\gamma$ peptide persistence across `N = 6,998` baseline ligands, resolve Simpson's paradox in pooled regression, verify all `12` manuscript PDFs and `5` deposited summary CSV tables, and audit all `45 / 45` deterministic invariants.
+We save all stage-4 censoring, stoichiometry, `Sec61`, and ablation invariants to `../results/derived/step04_censoring_and_gatekeepers.json` and proceed to the final report, [Report 05](05_antigen_persistence_and_figures.html), to predict post-IFN-$\gamma$ peptide persistence across `N = 6,998` baseline ligands, resolve Simpson's paradox in pooled regression, verify all `12` manuscript PDFs and `13` deposited summary CSV tables, and audit all `47 / 47` deterministic invariants.

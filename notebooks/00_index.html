@@ -9,11 +9,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips, and Simon A. Mallal" />
+<meta name="author" content="Amir Asiaee, Simon A. Mallal, and Nebojša Jojić" />
 
-<meta name="date" content="2026-11-22" />
+<meta name="date" content="2026-11-29" />
 
-<title>Paired HLA-I Presentation Shifts Sense Intracellular State Across Genotypes</title>
+<title>HLA-I immunopeptidome shifts reveal shared antigen-processing responses across human genotypes</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -1815,41 +1815,43 @@ font-size: 0.95em;
 
 
 
-<h1 class="title toc-ignore">Paired HLA-I Presentation Shifts Sense
-Intracellular State Across Genotypes</h1>
-<h3 class="subtitle">Report 00 — Master Study Index, Biological &amp;
-Mathematical Formulation, Cohort Inventory, and Navigation Hub</h3>
+<h1 class="title toc-ignore">HLA-I immunopeptidome shifts reveal shared
+antigen-processing responses across human genotypes</h1>
+<h3 class="subtitle">Report 00 — Master Study Index, Two-Layer
+Biological &amp; Mathematical Formulation, 11-Cohort Inventory, and
+Chained Pipeline Hub</h3>
 <h4 class="author">Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips,
 and Simon A. Mallal</h4>
-<h4 class="date">November 22, 2026</h4>
+<h4 class="date">November 29, 2026</h4>
 
 </div>
 
 
 <div id="executive-summary" class="section level1" number="1">
 <h1><span class="header-section-number">1</span> Executive Summary</h1>
-<p>In this six-report analysis suite I test whether the cell-surface HLA
-class I (<code>HLA-A</code>, <code>HLA-B</code>, and <code>HLA-C</code>)
-peptide repertoire acts as a quantitative sensor of intracellular
-signaling state, and determine the exact experimental and geometric
-conditions under which that readout holds. Working across
-<code>1,536,041</code> peptide observations from nine public multimodal
-human studies—including organoids, ovarian and melanoma cell lines,
-CRISPR antigen-processing knockouts, primary medulloblastomas, and
-primary lung adenocarcinomas (<code>N = 10</code>, six omics layers)—our
-central answer is clear:</p>
+<p>In this six-report analysis suite we test whether the cell-surface
+HLA class I (<code>HLA-A</code>, <code>HLA-B</code>, and
+<code>HLA-C</code>) peptide repertoire acts as a quantitative sensor of
+intracellular signaling state, and determine the exact experimental and
+geometric conditions under which that readout holds. Working across
+<code>1,698,399</code> staged peptide observations
+(<code>1,536,041</code> core discovery/mechanistic +
+<code>162,358</code> independent external validation) from
+<strong>11</strong> public multimodal human cohorts—including colorectal
+organoids, ovarian and melanoma cell lines, CRISPR antigen-processing
+knockouts, primary medulloblastomas, primary lung adenocarcinomas
+(<code>N = 10</code>, six omics layers), IFN-<span class="math inline">\(\alpha\)</span>-stimulated pancreatic <span class="math inline">\(\beta\)</span>-cells, and IFN-<span class="math inline">\(\gamma\)</span>-stimulated APPM-knockout HAP1
+cells—our central answer is clear:</p>
 <ul>
 <li><strong>Individual peptides decouple from steady-state protein
 levels:</strong> Pointwise parent-protein fold-change explains only
-<code>1.1%</code> to <code>15.6%</code> of HLA-I peptide shift variance
-across five label-free/DIA perturbations (<code>1.2%</code> to
-<code>17.8%</code> under split-half reliability sensitivity), and drops
-to <code>0.4%–1.7%</code> in <code>Ma-Mel-63a</code> pulsed-SILAC and
-<code>3.1%</code> (<code>6.2%</code> RNA) in <code>SKMEL5</code> TMT.
-Across IFN-<span class="math inline">\(\gamma\)</span> backgrounds,
-<code>26.7%</code> to <code>60.8%</code> of multi-ligand genes diverge
+<code>0.4%</code> to <code>15.6%</code> of HLA-I peptide shift variance
+across eight proteome-matched perturbations (<code>1.2%</code> to
+<code>17.8%</code> under replicate-noise disattenuation). Across
+IFN-<span class="math inline">\(\gamma\)</span> backgrounds,
+<code>26.7%</code> to <code>66.7%</code> of multi-ligand genes diverge
 by more than 2-fold among sibling peptides from the exact same protein
-(<code>2.5x</code> to <code>13.2x</code> above multiplicity-matched
+(<code>2.45x</code> to <code>13.19x</code> above multiplicity-matched
 noise nulls).</li>
 <li><strong>Paired donor baselines unlock cross-lineage &amp;
 cross-study transfer, while single biopsies fail:</strong> Unpaired
@@ -1868,14 +1870,14 @@ studies) at <code>LOLO AUROC = 0.948</code> (<code>0.916</code> under
 <code>I=L</code> harmonization</strong>, exceeding source-gene shares
 <code>0.776</code> and anchor-blind <code>Coarse96</code>
 <code>0.448</code>; exact <code>rank = 67</code> / affine dimension
-<code>66</code>). Exact symmetric Kitagawa–Oaxaca decomposition (<span class="math inline">\(\Delta q = \sum_\ell \Delta w_\ell \bar{\mu}_\ell
-+ \sum_\ell \bar{w}_\ell \Delta\mu_\ell\)</span>) across all
-<code>35</code> donor-genotyped contrasts shows that
-<strong><code>76.8%</code></strong> of frozen cross-study
-<code>PosAA180 (I=L)</code> separation comes from <strong>within-locus
-motif remodeling</strong> (<code>AUROC = 0.796</code>) and
-<code>23.2%</code> from between-locus allocation
-(<code>AUROC = 0.780</code>), while standalone conditional
+<code>66</code>). Exact symmetric Kitagawa–Oaxaca decomposition (<span class="math inline">\(\Delta q_s = \sum_\ell \Delta w_{s\ell}
+\bar{\mu}_{s\ell} + \sum_\ell \bar{w}_{s\ell}
+\Delta\mu_{s\ell}\)</span>) across all <code>35</code> donor-genotyped
+contrasts shows that <strong><code>76.8%</code></strong> of frozen
+cross-study <code>PosAA180 (I=L)</code> separation comes from
+<strong>within-locus motif remodeling</strong>
+(<code>AUROC = 0.796</code>) and <code>23.2%</code> from between-locus
+allocation (<code>AUROC = 0.780</code>), while standalone conditional
 <code>HLA-A/B/C</code> reallocation (<code>2 df</code>) reaches
 <code>LOSO = 0.924</code> (vs. <code>0.168</code> for <code>1-df</code>
 assigned coverage alone). On unseen <code>SK-Mel-28</code>
@@ -1916,37 +1918,35 @@ Across <code>N = 6,998</code> baseline ligands, floor-imputed
 within-cohort Ridge achieves <code>LOBO AUROC = 0.725</code> for
 retention and <code>0.872</code> for high-occupancy persistence
 (<code>Predicted HLA affinity = 0.635</code> on fold-change durability),
-and all <code>46 / 46</code> standalone code-deposit checks
-(<code>55 / 55</code> with manuscript build invariants) pass.</li>
+and all <code>47 / 47</code> standalone code-deposit checks pass.</li>
 </ul>
-<p>Throughout this study, collaborating with Nebojša Jojić and Simon
-Mallal kept every geometric representation tied directly to
-antigen-processing mechanisms and donor HLA anchor pockets rather than
-generic feature engineering.</p>
+<p>Throughout this study, collaborating with Nebojša Jojić, Elizabeth
+Phillips, and Simon Mallal kept every geometric representation tied
+directly to antigen-processing mechanisms and donor HLA anchor pockets
+rather than generic feature engineering.</p>
 </div>
 <div id="biological-question-and-mathematical-formulation" class="section level1" number="2">
 <h1><span class="header-section-number">2</span> Biological Question and
 Mathematical Formulation</h1>
-<div id="layer-1-everyday-english-biology" class="section level2" number="2.1">
-<h2><span class="header-section-number">2.1</span> Layer 1 —
+<div id="layer-1-lay-everyday-english-biology" class="section level2" number="2.1">
+<h2><span class="header-section-number">2.1</span> Layer 1 — Lay
 Everyday-English Biology</h2>
 <p>Every nucleated human cell continuously shreds a sample of the
 proteins it is actively building and displays short 8-to-11-residue
-fragments—dominated by 9-amino-acid peptides—on cell-surface HLA class I
-(<code>HLA-A</code>, <code>HLA-B</code>, and <code>HLA-C</code>) docking
-molecules so circulating CD8<span class="math inline">\(^+\)</span> T
-cells can inspect what is happening inside. Unlike bulk protein
-snapshots stored inside the cell, surface HLA-I display feeds heavily on
-newly made proteins tagged with ubiquitin chains
-(<code>K-epsilon-GG</code> tryptic remnants) for rapid proteasomal
-destruction. Once cut, cytosolic peptide precursors pass into the
-endoplasmic reticulum (ER) either through the <code>TAP1/TAP2</code>
-peptide pump or, for secreted and membrane leader segments, directly
-during translation through the <code>Sec61</code> channel. Inside the
-ER, the aminopeptidase <code>ERAP1</code> trims extended ends while
-chaperone editors (<code>TAPBP</code>, <code>PDIA3</code>,
-<code>CALR</code>, <code>GANAB</code>) select stable peptides for
-export.</p>
+fragments—dominated by 9-amino-acid peptides—on cell-surface human
+leukocyte antigen class I (<code>HLA-A</code>, <code>HLA-B</code>, and
+<code>HLA-C</code>) docking molecules so circulating CD8<span class="math inline">\(^+\)</span> T cells can inspect what is happening
+inside. Unlike bulk protein snapshots stored inside the cell, surface
+HLA-I display feeds heavily on newly made proteins tagged with ubiquitin
+chains (<code>K-epsilon-GG</code> tryptic remnants) for rapid
+proteasomal destruction. Once cut, cytosolic peptide precursors pass
+into the endoplasmic reticulum (ER) either through the
+<code>TAP1/TAP2</code> peptide pump or, for secreted and membrane leader
+segments, directly during translation through the <code>Sec61</code>
+channel. Inside the ER, the aminopeptidase <code>ERAP1</code> trims
+extended ends while chaperone editors (<code>TAPBP</code>,
+<code>PDIA3</code>, <code>CALR</code>, <code>GANAB</code>) select stable
+peptides for export.</p>
 <p>Because every person inherits a different set of up to six HLA-A,
 HLA-B, and HLA-C alleles—each favoring distinct anchor amino acids at
 positions P2 and P9—comparing a single tumor biopsy from one patient
@@ -1958,61 +1958,85 @@ HLA genotype dominance and exposes a conserved, whole-repertoire
 chemical signature of intracellular signaling (such as interferon-<span class="math inline">\(\gamma\)</span> inflammation versus MAPK kinase
 blockade and drug resistance).</p>
 </div>
-<div id="layer-2-pure-mathematical-formulation" class="section level2" number="2.2">
-<h2><span class="header-section-number">2.2</span> Layer 2 — Pure
-Mathematical Formulation</h2>
-<p>Let <span class="math inline">\(\mathcal{P}\)</span> denote canonical
-9-mer peptides over the 20 standard amino acids <span class="math inline">\(\mathcal{A}\)</span>. For biological sample <span class="math inline">\(s\)</span> with nonnegative mass-spectrometric
-intensities <span class="math inline">\(a_{sp} \ge 0\)</span> (<span class="math inline">\(\sum_{p&#39; \in \mathcal{P}} a_{sp&#39;} &gt;
-0\)</span>), we normalize the repertoire onto the probability simplex:
-<span class="math display">\[
+<div id="layer-2-biology-grounded-mathematical-formulation" class="section level2" number="2.2">
+<h2><span class="header-section-number">2.2</span> Layer 2 —
+Biology-Grounded Mathematical Formulation</h2>
+<p>Let <span class="math inline">\(\mathcal{P}\)</span> denote the
+finite set of canonical 9-amino-acid HLA-I peptides over the 20 standard
+amino acids <span class="math inline">\(\mathcal{A}\)</span> (with an
+explicit MS-isobaric <code>I=L</code> quotient <span class="math inline">\(\mathcal{P}_{I=L}\)</span> collapsing isoleucine
+and leucine). For biological sample <span class="math inline">\(s\)</span> (an eluted HLA-I immunopeptidome from a
+single cell-line replicate, organoid, or tumor biopsy), let <span class="math inline">\(a_{sp} \ge 0\)</span> be the mass-spectrometric
+abundance of 9-mer peptide <span class="math inline">\(p \in
+\mathcal{P}\)</span> (MS1 precursor area, DIA intensity, TMT reporter
+signal, or MS2 spectral count, with <span class="math inline">\(\sum_{p&#39; \in \mathcal{P}} a_{sp&#39;} &gt;
+0\)</span>). Normalizing onto the unit probability simplex removes bulk
+ion-current scale and instrument gain: <span class="math display">\[
 \pi_{sp} \;=\; \frac{a_{sp}}{\sum_{p&#39; \in \mathcal{P}} a_{sp&#39;}},
 \qquad \sum_{p \in \mathcal{P}} \pi_{sp} = 1.
-\]</span> Given any fixed linear sequence map <span class="math inline">\(\Phi \in \mathbb{R}^{d \times
-|\mathcal{P}|}\)</span>, sample <span class="math inline">\(s\)</span>
-has compositional summary <span class="math inline">\(q_s = \Phi \pi_s
-\in \mathbb{R}^d\)</span>. For any paired baseline-versus-perturbation
-contrast <span class="math inline">\((s_0, s_1)\)</span> sharing donor
-HLA genotype, the <strong>paired presentation-state shift</strong> is
-<span class="math display">\[
-\Delta q_s \;=\; \Phi(\pi_{s,1} - \pi_{s,0}).
+\]</span> Given any fixed linear sequence feature map <span class="math inline">\(\Phi \in \mathbb{R}^{d \times
+|\mathcal{P}|}\)</span> (such as the <span class="math inline">\(d =
+180\)</span> positional amino-acid marginal map <code>PosAA180</code>
+recording the 20-AA frequency at each peptide position P1–P9, or the
+<span class="math inline">\(d = 96\)</span> anchor-blind P4–P7
+physicochemical pair map <code>Coarse96</code> of exact linear rank
+<span class="math inline">\(67\)</span> and affine simplex dimension
+<span class="math inline">\(66\)</span>), sample <span class="math inline">\(s\)</span> has compositional summary <span class="math inline">\(q_s = \Phi \pi_s \in \mathbb{R}^d\)</span>. For
+any paired within-donor baseline-versus-perturbation contrast <span class="math inline">\(s = (s_0, s_1)\)</span> sharing inherited HLA
+genotype <span class="math inline">\(G_s\)</span> (baseline
+untreated/vehicle arm <span class="math inline">\(s_0\)</span> versus
+cytokine- or drug-treated arm <span class="math inline">\(s_1\)</span>),
+the <strong>paired presentation-state shift</strong> is <span class="math display">\[
+\Delta q_s \;=\; \Phi(\pi_{s,1} - \pi_{s,0}) \;=\; q_{s,1} - q_{s,0}.
 \]</span></p>
 <ul>
+<li><strong>Exact symmetric Kitagawa–Oaxaca locus-vs.-motif
+decomposition:</strong> Partitioning the 9-mer repertoire of donor <span class="math inline">\(s\)</span> across HLA-I loci <span class="math inline">\(\ell \in \{\text{HLA-A},\, \text{HLA-B},\,
+\text{HLA-C},\, \text{unassigned}\}\)</span> with locus intensity share
+<span class="math inline">\(w_{s,t,\ell} = \sum_{p \in
+\mathcal{P}_{s\ell}} \pi_{s,t,p}\)</span> and conditional within-locus
+amino-acid profile <span class="math inline">\(\mu_{s,t,\ell} = \Phi
+\pi_{s,t|\ell}\)</span> at condition <span class="math inline">\(t \in
+\{0,1\}\)</span>, let <span class="math inline">\(\Delta w_{s\ell} =
+w_{s,1,\ell} - w_{s,0,\ell}\)</span>, <span class="math inline">\(\bar{w}_{s\ell} = \tfrac{1}{2}(w_{s,1,\ell} +
+w_{s,0,\ell})\)</span>, <span class="math inline">\(\Delta\mu_{s\ell} =
+\mu_{s,1,\ell} - \mu_{s,0,\ell}\)</span>, and <span class="math inline">\(\bar{\mu}_{s\ell} = \tfrac{1}{2}(\mu_{s,1,\ell} +
+\mu_{s,0,\ell})\)</span>. Then every compositional shift decomposes
+identically (machine-precision residual <span class="math inline">\(&lt;
+10^{-16}\)</span>) into between-locus heavy-chain reallocation plus
+within-locus cleavage/editing motif remodeling: <span class="math display">\[
+\Delta q_s \;=\; \underbrace{\sum_{\ell} \Delta
+w_{s\ell}\,\bar{\mu}_{s\ell}}_{\text{between-locus reallocation}} \;+\;
+\underbrace{\sum_{\ell}
+\bar{w}_{s\ell}\,\Delta\mu_{s\ell}}_{\text{within-locus motif
+remodeling}}.
+\]</span></li>
 <li><strong>Pointwise concentration-readout test
-(<code>Module 1</code>):</strong> <span class="math inline">\(\Delta\log_2 \mathrm{Pep}_p = \alpha +
+(<code>Module 1</code>):</strong> For peptide <span class="math inline">\(p\)</span> excised from parent protein <span class="math inline">\(g(p)\)</span>, <span class="math inline">\(\Delta\log_2 \mathrm{Pep}_p = \alpha +
 \beta_{\mathrm{Prot}}\,\Delta\log_2 \mathrm{Prot}_{g(p)} +
-\varepsilon_p\)</span>, disattenuated for replicate reliability via
-<span class="math inline">\(R^2_{\mathrm{disatt}} = \min\!\big(1,\,
-R^2_{\mathrm{raw}} /
+\varepsilon_p\)</span>, disattenuated for replicate measurement
+reliability via <span class="math inline">\(R^2_{\mathrm{disatt}} =
+\min\!\big(1,\, R^2_{\mathrm{raw}} /
 (\hat{\rho}_{\mathrm{Pep}}\hat{\rho}_{\mathrm{Prot}})\big)\)</span> and
 tested against multiplicity-matched Gaussian sibling-split nulls <span class="math inline">\(\mathcal{N}(0, s_{\Delta,i}^2)\)</span>.</li>
-<li><strong>Representation hierarchy (<code>Proposition 1</code> &amp;
-<code>Module 7</code>):</strong> We benchmark nuisance quantity/length
-(<code>R0</code>), anchor-blind P4–P7 physicochemical pair frequencies
-<code>Coarse96</code> (<span class="math inline">\(\mathrm{rank}(\Phi) =
-67\)</span>, affine simplex dimension <span class="math inline">\(66\)</span>), P2+P9 anchor marginals
-<code>Anchor40</code> (<code>R2c</code>), full <span class="math inline">\(9 \times 20\)</span> positional marginals
-<code>PosAA180</code> (<code>R2</code>), RBF kernel (<code>R3</code>),
-exact peptide identity <span class="math inline">\(\pi_s\)</span>
-(<code>R4</code>), and source-gene shares
-(<code>R5</code>/<code>R5b</code>).</li>
 <li><strong>Linear molar heavy-chain gain (<code>Module 3</code> /
-<code>Falsifications</code>):</strong> For log<span class="math inline">\(_2\)</span> baseline and treated HLA-A/B
-abundances <span class="math inline">\((A_0, B_0)\)</span> and <span class="math inline">\((A_1, B_1)\)</span>, the molar heavy-chain gain
-ratio is <span class="math inline">\(\Delta M_B / \Delta M_A = (2^{B_1}
-- 2^{B_0}) / (2^{A_1} - 2^{A_0})\)</span>.</li>
+<code>Falsifications</code>):</strong> For <span class="math inline">\(\log_2\)</span> baseline and treated HLA-A/B
+protein abundances <span class="math inline">\((A_0, B_0)\)</span> and
+<span class="math inline">\((A_1, B_1)\)</span> in whole-cell
+proteomics, the linear-scale molar heavy-chain gain ratio is <span class="math inline">\(\Delta M_B / \Delta M_A = (2^{B_1} - 2^{B_0}) /
+(2^{A_1} - 2^{A_0})\)</span>.</li>
 <li><strong>Detection-floor bounds (<code>Module 3</code>):</strong>
 Source-adjusted pathway shifts <span class="math inline">\(\theta\)</span> evaluate missing treated
 detections (<span class="math inline">\(n_1 = 0\)</span>) at
-survival-only, run minimum (<span class="math inline">\(L_{1,\min}\)</span>), 1st percentile (<span class="math inline">\(L_{1,p01}\)</span>), and 5th percentile (<span class="math inline">\(L_{1,p05}\)</span>) detection bounds.</li>
-<li><strong>Target estimands &amp; assumptions:</strong> Cross-lineage
-and zero-HLA-overlap decoders predict intervention class <span class="math inline">\(Y \in \{\text{IFN-}\gamma,\,
+survivor-only, run minimum (<span class="math inline">\(L_{1,\min}\)</span>), 1st percentile (<span class="math inline">\(L_{1,p01}\)</span>), and 5th percentile (<span class="math inline">\(L_{1,p05}\)</span>) detection limits.</li>
+<li><strong>Target estimands &amp; identifying assumptions:</strong>
+Cross-lineage and zero-HLA-overlap decoders predict intervention class
+<span class="math inline">\(Y_s \in \{\text{IFN-}\gamma,\,
 \text{MAPKi}\}\)</span> from <span class="math inline">\(\Delta
-q_s\)</span> using outer leave-one-lineage-out (LOLO) and
-leave-one-study-out (LOSO) splits; valid transfer requires within-donor
-pairing to cancel static HLA allele preference and sufficient depth
-(<span class="math inline">\(M \ge 500\text{--}2{,}000\)</span>
-9-mers).</li>
+q_s\)</span> under outer leave-one-lineage-out (LOLO) and strict
+study-plus-lineage-purged leave-one-study-out (LOSO) splits; valid
+transfer requires within-donor pairing to cancel static HLA pocket
+preferences and sufficient repertoire depth (<span class="math inline">\(M \ge 500\text{--}2{,}000\)</span> 9-mers).</li>
 </ul>
 </div>
 <div id="terms-used-here" class="section level2" number="2.3">
@@ -2061,17 +2085,18 @@ and Report Navigation</h1>
 ])
 
 nav_tbl = pd.DataFrame([
-    {&quot;Report&quot;: &quot;01_data_loading_and_qc.html&quot;, &quot;Stage&quot;: &quot;Data Ingestion, Scale &amp; QC&quot;, &quot;Scope&quot;: &quot;All 12 staged tables (1,536,041 obs), dim/str/head, 2 real samples contrasted for scale, 6 structural traps, cleaning rules&quot;},
-    {&quot;Report&quot;: &quot;02_presentation_state_model.html&quot;, &quot;Stage&quot;: &quot;Core Model &amp; Geometry&quot;, &quot;Scope&quot;: &quot;Pointwise dProt decoupling, disattenuation, sibling nulls, Velz single-biopsy ceiling, Prop. 1 Rank-67/66 SVD proof&quot;},
-    {&quot;Report&quot;: &quot;03_cross_lineage_and_multi_omic_cohorts.html&quot;, &quot;Stage&quot;: &quot;Cross-Lineage &amp; Six-Omic Flux&quot;, &quot;Scope&quot;: &quot;35-contrast LOLO/LOSO, I=L, HLA-A/B/C locus reallocation, SK-Mel-28 zero-HLA transfer, MONTE LUAD multi-PTM &amp; ERAP1&quot;},
-    {&quot;Report&quot;: &quot;04_censoring_gatekeepers_and_sensitivity.html&quot;, &quot;Stage&quot;: &quot;Exceptions, Gatekeepers &amp; Sensitivity&quot;, &quot;Scope&quot;: &quot;E2F LOD bounds, molar dM_B/dM_A stoichiometry, HAP1 11-KO &amp; 2x2 Sec61 bypass, gene ablation, M-budget, temporal drift&quot;},
-    {&quot;Report&quot;: &quot;05_antigen_persistence_and_figures.html&quot;, &quot;Stage&quot;: &quot;Persistence, Figures &amp; Audit&quot;, &quot;Scope&quot;: &quot;N=6,998 LOBO persistence, Simpson&#39;s paradox, tercile/disjoint-gene checks, all 12 figures, 5 CSV tables &amp; 45/45 audit verification&quot;},
+    {&quot;Report&quot;: &quot;01_data_loading_and_qc.html&quot;, &quot;Stage&quot;: &quot;Data Ingestion, Scale &amp; QC&quot;, &quot;Chained_Artifacts&quot;: &quot;Writes derived/step01_cohort_inventory.tsv, step01_missingness_audit.tsv, step01_qc_rules.json&quot;, &quot;Scope&quot;: &quot;All 16 staged tables across 11 cohorts (1,698,399 obs), column schema, dim/str/head, real sample scale contrast, pre-regression EDA plots, 6 traps&quot;},
+    {&quot;Report&quot;: &quot;02_presentation_state_model.html&quot;, &quot;Stage&quot;: &quot;Core Model &amp; Geometry&quot;, &quot;Chained_Artifacts&quot;: &quot;Reads step01_qc_rules.json -&gt; Writes derived/step02_decoupling_and_geometry.json&quot;, &quot;Scope&quot;: &quot;Pointwise dProt decoupling, disattenuation, sibling nulls, Velz single-biopsy ceiling, Prop. 1 Rank-67/66 SVD proof&quot;},
+    {&quot;Report&quot;: &quot;03_cross_lineage_and_multi_omic_cohorts.html&quot;, &quot;Stage&quot;: &quot;Cross-Lineage, External Bridge &amp; Flux&quot;, &quot;Chained_Artifacts&quot;: &quot;Reads step02_*.json -&gt; Writes derived/step03_transfer_and_flux.json&quot;, &quot;Scope&quot;: &quot;35-contrast LOLO/LOSO, I=L, Kitagawa-Oaxaca decomposition, SK-Mel-28 zero-HLA transfer, Carre/Aranha frozen bridge, MONTE LUAD multi-PTM &amp; ERAP1&quot;},
+    {&quot;Report&quot;: &quot;04_censoring_gatekeepers_and_sensitivity.html&quot;, &quot;Stage&quot;: &quot;Exceptions, Gatekeepers &amp; Sensitivity&quot;, &quot;Chained_Artifacts&quot;: &quot;Reads step03_*.json -&gt; Writes derived/step04_censoring_and_gatekeepers.json&quot;, &quot;Scope&quot;: &quot;E2F LOD bounds, molar dM_B/dM_A stoichiometry, HAP1 11-KO &amp; 2x2 Sec61 bypass, gene ablation, M-budget, temporal drift&quot;},
+    {&quot;Report&quot;: &quot;05_antigen_persistence_and_figures.html&quot;, &quot;Stage&quot;: &quot;Persistence, Figures &amp; Master Audit&quot;, &quot;Chained_Artifacts&quot;: &quot;Reads step01-04 -&gt; Asserts chain -&gt; Writes derived/step05_master_chain_summary.json&quot;, &quot;Scope&quot;: &quot;N=6,998 LOBO persistence, Simpson&#39;s paradox, tercile/disjoint-gene checks, all 12 figures, 13 CSV tables &amp; 47/47 audit verification&quot;},
 ])</code></pre>
-<pre class="r"><code>show_tbl(py$cohorts_tbl, caption = &quot;Table 0.1: Inventory of the nine public multimodal human cohorts analyzed in this study.&quot;)</code></pre>
+<pre class="r"><code>show_tbl(py$cohorts_tbl, caption = &quot;Table 0.1: Inventory of all 11 public multimodal human cohorts (9 core discovery/mechanistic + 2 independent external validation) analyzed in this study.&quot;)</code></pre>
 <table class="table table-striped table-hover table-condensed" style="width: auto !important; ">
 <caption>
-Table 0.1: Inventory of the nine public multimodal human cohorts
-analyzed in this study.
+Table 0.1: Inventory of all 11 public multimodal human cohorts (9 core
+discovery/mechanistic + 2 independent external validation) analyzed in
+this study.
 </caption>
 <thead>
 <tr>
@@ -2319,6 +2344,9 @@ Report
 Stage
 </th>
 <th style="text-align:left;">
+Chained_Artifacts
+</th>
+<th style="text-align:left;">
 Scope
 </th>
 </tr>
@@ -2332,8 +2360,13 @@ Scope
 Data Ingestion, Scale &amp; QC
 </td>
 <td style="text-align:left;">
-All 12 staged tables (1,536,041 obs), dim/str/head, 2 real samples
-contrasted for scale, 6 structural traps, cleaning rules
+Writes derived/step01_cohort_inventory.tsv,
+step01_missingness_audit.tsv, step01_qc_rules.json
+</td>
+<td style="text-align:left;">
+All 16 staged tables across 11 cohorts (1,698,399 obs), column schema,
+dim/str/head, real sample scale contrast, pre-regression EDA plots, 6
+traps
 </td>
 </tr>
 <tr>
@@ -2342,6 +2375,10 @@ contrasted for scale, 6 structural traps, cleaning rules
 </td>
 <td style="text-align:left;">
 Core Model &amp; Geometry
+</td>
+<td style="text-align:left;">
+Reads step01_qc_rules.json -&gt; Writes
+derived/step02_decoupling_and_geometry.json
 </td>
 <td style="text-align:left;">
 Pointwise dProt decoupling, disattenuation, sibling nulls, Velz
@@ -2353,11 +2390,15 @@ single-biopsy ceiling, Prop. 1 Rank-67/66 SVD proof
 <a href="03_cross_lineage_and_multi_omic_cohorts.html">03_cross_lineage_and_multi_omic_cohorts.html</a>
 </td>
 <td style="text-align:left;">
-Cross-Lineage &amp; Six-Omic Flux
+Cross-Lineage, External Bridge &amp; Flux
 </td>
 <td style="text-align:left;">
-35-contrast LOLO/LOSO, I=L, HLA-A/B/C locus reallocation, SK-Mel-28
-zero-HLA transfer, MONTE LUAD multi-PTM &amp; ERAP1
+Reads step02_*.json -&gt; Writes derived/step03_transfer_and_flux.json
+</td>
+<td style="text-align:left;">
+35-contrast LOLO/LOSO, I=L, Kitagawa-Oaxaca decomposition, SK-Mel-28
+zero-HLA transfer, Carre/Aranha frozen bridge, MONTE LUAD multi-PTM
+&amp; ERAP1
 </td>
 </tr>
 <tr>
@@ -2366,6 +2407,10 @@ zero-HLA transfer, MONTE LUAD multi-PTM &amp; ERAP1
 </td>
 <td style="text-align:left;">
 Exceptions, Gatekeepers &amp; Sensitivity
+</td>
+<td style="text-align:left;">
+Reads step03_*.json -&gt; Writes
+derived/step04_censoring_and_gatekeepers.json
 </td>
 <td style="text-align:left;">
 E2F LOD bounds, molar dM_B/dM_A stoichiometry, HAP1 11-KO &amp; 2x2
@@ -2377,11 +2422,15 @@ Sec61 bypass, gene ablation, M-budget, temporal drift
 <a href="05_antigen_persistence_and_figures.html">05_antigen_persistence_and_figures.html</a>
 </td>
 <td style="text-align:left;">
-Persistence, Figures &amp; Audit
+Persistence, Figures &amp; Master Audit
+</td>
+<td style="text-align:left;">
+Reads step01-04 -&gt; Asserts chain -&gt; Writes
+derived/step05_master_chain_summary.json
 </td>
 <td style="text-align:left;">
 N=6,998 LOBO persistence, Simpson’s paradox, tercile/disjoint-gene
-checks, all 12 figures, 5 CSV tables &amp; 45/45 audit verification
+checks, all 12 figures, 13 CSV tables &amp; 47/47 audit verification
 </td>
 </tr>
 </tbody>
@@ -2591,7 +2640,17 @@ exec_tbl = pd.DataFrame([
     {&quot;Domain&quot;: &quot;HAP1 CRISPR Gatekeepers&quot;, &quot;Metric&quot;: &quot;ERAP1 de novo 10-11mer / TAP2 2x2 Sec61 sparing&quot;, &quot;Result&quot;: f&quot;{100*e4s[&#39;erap1_denovo_10_11mer_frac&#39;]:.1f}% / {100*fcs[&#39;hap1_2x2_sec61&#39;][&#39;tap2_true_sigpep_ret&#39;]:.1f}% vs {100*fcs[&#39;hap1_2x2_sec61&#39;][&#39;tap2_cytosolic_nterm_ret&#39;]:.1f}%&quot;, &quot;Meaning&quot;: &quot;Co-translational Sec61 signal-peptide entry spares leaders (250x median shift gap)&quot;},
     {&quot;Domain&quot;: &quot;Antigen Persistence&quot;, &quot;Metric&quot;: &quot;LOBO retention / high-persist / Mid-tercile durable&quot;, &quot;Result&quot;: f&quot;{e5s[&#39;mean_auroc_by_endpoint&#39;][&#39;retained&#39;][&#39;Mechanistic_Censored&#39;]:.3f} / {e5s[&#39;mean_auroc_by_endpoint&#39;][&#39;high_persist&#39;][&#39;Mechanistic_Censored&#39;]:.3f} / {fcs[&#39;persistence_controls&#39;][&#39;mid_tercile_durable_mean_auroc_mech&#39;]:.3f}&quot;, &quot;Meaning&quot;: &quot;Pep0 anchors abundance survival; MHCflurry affinity lifts mid-tercile durability&quot;},
     {&quot;Domain&quot;: &quot;Pipeline Verification&quot;, &quot;Metric&quot;: &quot;Automated deterministic invariant checks&quot;, &quot;Result&quot;: f&quot;{ver.get(&#39;n_passed&#39;, 0)} / {ver.get(&#39;n_checks&#39;, 0)} PASS&quot;, &quot;Meaning&quot;: &quot;Algebraic rank-66, provenance, cohort, &amp; figure hygiene checks verified&quot;},
-])</code></pre>
+])
+
+chain_master_p = RES_ROOT / &quot;derived&quot; / &quot;step05_master_chain_summary.json&quot;
+if chain_master_p.exists():
+    cm = json.loads(chain_master_p.read_text())
+    exec_tbl = pd.concat([exec_tbl, pd.DataFrame([{
+        &quot;Domain&quot;: &quot;Chained Rmd Suite&quot;,
+        &quot;Metric&quot;: &quot;Sequential derived artifact chain (01 -&gt; 05)&quot;,
+        &quot;Result&quot;: f&quot;{len(cm.get(&#39;chain_stages_verified&#39;, []))} / 5 stages PASS&quot;,
+        &quot;Meaning&quot;: f&quot;Verified {cm.get(&#39;n_figures_verified&#39;, 0)}/12 PDFs and {cm.get(&#39;n_csv_tables_verified&#39;, 0)}/13 CSV tables end-to-end&quot;,
+    }])], ignore_index=True)</code></pre>
 <pre class="r"><code>show_tbl(py$exec_tbl, caption = &quot;Table 0.4: Master summary of verified quantitative findings across all analytical modules.&quot;)</code></pre>
 <table class="table table-striped table-hover table-condensed" style="width: auto !important; ">
 <caption>
@@ -2742,11 +2801,25 @@ Pipeline Verification
 Automated deterministic invariant checks
 </td>
 <td style="text-align:left;">
-46 / 46 PASS
+47 / 47 PASS
 </td>
 <td style="text-align:left;">
 Algebraic rank-66, provenance, cohort, &amp; figure hygiene checks
 verified
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Chained Rmd Suite
+</td>
+<td style="text-align:left;">
+Sequential derived artifact chain (01 -&gt; 05)
+</td>
+<td style="text-align:left;">
+5 / 5 stages PASS
+</td>
+<td style="text-align:left;">
+Verified 12/12 PDFs and 13/13 CSV tables end-to-end
 </td>
 </tr>
 </tbody>
@@ -2800,7 +2873,8 @@ tagged(p1 + p2)</code></pre>
 presentation-state thesis. On paired perturbation sensing across
 <code>16</code> human lineages (panel A), full <code>PosAA180</code>
 rises to <code>LOLO AUROC = 0.948</code> and strict disjoint-study
-<code>LOSO AUROC = 0.756</code>, whereas anchor-blind
+<code>LOSO AUROC = 0.756</code> (<code>0.788</code> under
+<code>I=L</code> harmonization), whereas anchor-blind
 <code>Coarse96</code> (<code>0.724</code> / <code>0.448</code>) falls
 below <code>R0</code> nuisance (<code>0.708</code> / <code>0.672</code>)
 when unseen studies are held out. On baseline-to-post-IFN-<span class="math inline">\(\gamma\)</span> retention across
@@ -2811,7 +2885,8 @@ drops to <code>0.635</code> and baseline intracellular protein
 <code>Prot0</code> sits below chance at <code>0.455</code>. Proceed
 directly to <a href="01_data_loading_and_qc.html"><strong>Report 01 —
 Mass-Spectrometry Data Loading, Scale Contrast &amp; QC
-Audit</strong></a> to inspect all 12 staged inputs row-by-row.</p>
+Audit</strong></a> to inspect all 16 staged inputs across all 11 cohorts
+row-by-row.</p>
 </div>
 </div>
 

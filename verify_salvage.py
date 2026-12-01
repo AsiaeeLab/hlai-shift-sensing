@@ -300,7 +300,7 @@ def run_checks(res_root: Path) -> dict:
     ab10_r = abl_map[("Collective_Distribution_After_TopGene_Ablation", 0.1)]
     record("exp7d_redundancy_ablation_vs_top1_marker", top1_r["zero_feature_test_contrasts"] == 34 and abs(ab10_r["lolo_auroc_pos180"] - 0.860) < 1e-3, [top1_r["zero_feature_test_contrasts"], ab10_r["lolo_auroc_pos180"]], [34, 0.860])
 
-    # 11. Exp 8 (Cohort Provenance, Kitagawa-Oaxaca Decomposition & External PRIDE Bridge) checks
+    # 11. Exp 8 (Audit-R1 Provenance, Kitagawa-Oaxaca Decomposition & External PRIDE Bridge) checks
     r8 = res_root / "exp8_immunity_bridge"
     roster = pd.read_csv(r8 / "contrast_roster_35.csv")
     f_lolo = pd.read_csv(r8 / "folds_lolo_16lineages.csv")
@@ -429,7 +429,7 @@ def run_checks(res_root: Path) -> dict:
             {"pdf_ok": True, "has_undef": False, "has_overfull": False},
         )
 
-    # 13. Figure style & width invariants across all 14 figures + Exp 9 positional/supertype checks
+    # 13. Figure style & width invariants across all 14 figures + Exp 9 post-meeting checks
     fig_s1 = (REPO / "code/salvage/make_paper_figures.py").read_text()
     fig_s2 = (REPO / "code/salvage/make_supp_figures.py").read_text()
     has_set_title = (".set_title(" in fig_s1) or (".set_title(" in fig_s2)
@@ -474,6 +474,58 @@ def run_checks(res_root: Path) -> dict:
             "hlac_gt500_pct": round(100.0 * aff9_c, 2),
         },
         {"drop_p2_loso": 0.704, "drop_p1_sk": 0.167, "jsd_red_pct": 39.85, "hlac_gt500_pct": 11.57},
+    )
+
+    # 14. Track A2 (within-exact-4-digit-HLA-allele sibling divergence) & Track A1 (3x Bulge decomposition)
+    sw_a = REPO / "results/swarm_exp/exp_a_locus_bulge"
+    ca_dir = REPO / "results/swarm_exp/codex_audit"
+    a2_df = pd.read_csv(sw_a / "task_a2_sibling_hla_control.tsv", sep="\t")
+    a2_strict = a2_df[a2_df["allele_filter_regime"] == "Strict_HLA_Binder_500nM"].set_index("contrast")
+    a2_noise = pd.read_csv(ca_dir / "a2_replicate_noise.tsv", sep="\t")
+    ito_all = a2_noise[(a2_noise["contrast"] == "ITO57T") & (a2_noise["scope"] == "all")].iloc[0]
+    uwb_all = a2_noise[(a2_noise["contrast"] == "UWB1.289") & (a2_noise["scope"] == "all")].iloc[0]
+    p_r2_min = 100.0 * float(a2_strict["r2_partial_given_allele_fe"].min())
+    p_r2_max = 100.0 * float(a2_strict["r2_partial_given_allele_fe"].max())
+    record(
+        "track_a2_within_exact_allele_sibling_divergence",
+        abs(p_r2_min - 0.35) < 0.02
+        and abs(p_r2_max - 17.61) < 0.02
+        and abs(100.0 * float(ito_all["observed_pair"]) - 44.44) < 0.05
+        and abs(100.0 * float(ito_all["null_mean_pair"]) - 7.05) < 0.05
+        and abs(100.0 * float(uwb_all["observed_pair"]) - 46.52) < 0.05
+        and abs(100.0 * float(uwb_all["null_mean_pair"]) - 4.17) < 0.05
+        and "44.4\\%" in tex
+        and "46.5\\%" in tex
+        and "17.61\\%" in joint_tex,
+        {
+            "partial_r2_pct": [round(p_r2_min, 2), round(p_r2_max, 2)],
+            "ito57t_pair_vs_null": [round(100.0 * float(ito_all["observed_pair"]), 2), round(100.0 * float(ito_all["null_mean_pair"]), 2)],
+            "uwb_pair_vs_null": [round(100.0 * float(uwb_all["observed_pair"]), 2), round(100.0 * float(uwb_all["null_mean_pair"]), 2)],
+        },
+        {"partial_r2_pct": [0.35, 17.61], "ito57t_pair_vs_null": [44.44, 7.05], "uwb_pair_vs_null": [46.52, 4.17]},
+    )
+
+    a1_df = pd.read_csv(sw_a / "task_a1_locus_bulge.tsv", sep="\t")
+    a1_il = a1_df[(a1_df["benchmark_scope"] == "Full35_16Lineages") & (a1_df["sequence_coding"] == "Isobaric_IL_Harmonized")].set_index("model_key")
+    a1_att = pd.read_csv(ca_dir / "a1_refit_attribution.tsv", sep="\t").set_index("split")
+    a1_nw = pd.read_csv(sw_a / "task_a1_newey_locus_bulge.tsv", sep="\t")
+    a1_nw_il = a1_nw[a1_nw["sequence_coding"] == "Isobaric_IL_Harmonized"].set_index("model_key")
+    share_frac_loso = 100.0 * float(a1_att.loc["LOSO", "share_fraction_of_excess"])
+    record(
+        "track_a1_locus_stratified_bulge_and_decomposition",
+        abs(float(a1_il.loc["Locus3x_Bulge_4c_Weighted", "loso_strict_auroc"]) - 0.840) < 1e-6
+        and abs(float(a1_il.loc["Locus3x_Bulge_AA_Unweighted_Gated20", "loso_strict_auroc"]) - 0.696) < 1e-6
+        and abs(share_frac_loso - 77.06) < 0.1
+        and abs(float(a1_nw_il.loc["Locus3x_Bulge_AA_Unweighted", "within_pdo_paired_concordance"]) - 1.0) < 1e-6
+        and "77.1\\%" in joint_tex
+        and "0.840" in supp_tex,
+        {
+            "w4c_loso": round(float(a1_il.loc["Locus3x_Bulge_4c_Weighted", "loso_strict_auroc"]), 3),
+            "u_aa_loso": round(float(a1_il.loc["Locus3x_Bulge_AA_Unweighted_Gated20", "loso_strict_auroc"]), 3),
+            "share_pct_loso": round(share_frac_loso, 2),
+            "newey_u_aa_conc": round(float(a1_nw_il.loc["Locus3x_Bulge_AA_Unweighted", "within_pdo_paired_concordance"]), 3),
+        },
+        {"w4c_loso": 0.840, "u_aa_loso": 0.696, "share_pct_loso": 77.06, "newey_u_aa_conc": 1.0},
     )
 
     n_failed = sum(1 for c in checks if not c["passed"])

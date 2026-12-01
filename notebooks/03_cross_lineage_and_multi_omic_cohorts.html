@@ -9,9 +9,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips, and Simon A. Mallal" />
+<meta name="author" content="Amir Asiaee, Simon A. Mallal, and Nebojša Jojić" />
 
-<meta name="date" content="2026-11-22" />
+<meta name="date" content="2026-11-29" />
 
 <title>Report 03: Cross-Lineage Transfer, Zero-HLA Resistance &amp; Six-Omic Tumor Flux</title>
 
@@ -1821,7 +1821,7 @@ Resistance &amp; Six-Omic Tumor Flux</h1>
 SK-Mel-28 wt vs. dr transfer, and Abelin MONTE LUAD routing</h3>
 <h4 class="author">Amir Asiaee, Nebojša Jojić, Elizabeth J. Phillips,
 and Simon A. Mallal</h4>
-<h4 class="date">November 22, 2026</h4>
+<h4 class="date">November 29, 2026</h4>
 
 </div>
 
@@ -1832,17 +1832,19 @@ Censoring &amp; Gatekeepers</a></p>
 <h1><span class="header-section-number">1</span> Cross-Lineage
 Perturbation Transfer (<code>35</code> Contrasts, <code>16</code>
 Lineages) and <code>I=L</code> Sensitivity</h1>
-<div id="rationale" class="section level3" number="1.0.1">
-<h3><span class="header-section-number">1.0.1</span> Rationale</h3>
+<div id="rationale-thought" class="section level3" number="1.0.1">
+<h3><span class="header-section-number">1.0.1</span> Rationale /
+Thought</h3>
 <p>With single-biopsy profiles bounded near chance by inherited HLA
-polymorphism and stromal confounding, I next test whether paired
-compositional shifts <span class="math inline">\(\Delta q_s =
+polymorphism and stromal confounding (Report 02,
+<code>step02_decoupling_and_geometry.json</code>), we next test whether
+paired compositional shifts <span class="math inline">\(\Delta q_s =
 \Phi(\pi_{s,1} - \pi_{s,0})\)</span> classify IFN-<span class="math inline">\(\gamma\)</span> versus MAPK inhibition across
 <code>35</code> longitudinal perturbation contrasts spanning
 <code>16</code> human lineages and five independent studies. To prevent
 information leakage, nested regularization penalties are selected
 strictly inside outer training splits leaving out entire cell lineages
-(LOLO) or entire studies (LOSO). I also test mass-spectrometric
+(LOLO) or entire studies (LOSO). We also test mass-spectrometric
 isoleucine/leucine harmonization (<code>I=L</code>) because
 <code>Bernhardt Table 4</code> reports <code>I/L</code> ambiguities
 differently from <code>Tables 7–11</code>.</p>
@@ -3216,15 +3218,26 @@ reaches <code>LOLO = 0.936</code> and <code>LOSO = 0.924</code>
 (<code>0.879</code> / <code>0.808</code> on the 20-contrast author
 subset).</li>
 </ul>
+<p><strong>Decision point:</strong></p>
+<p>Paired <code>PosAA180 (I=L)</code> shifts generalize across unseen
+lineages (<code>0.916</code>) and unseen studies (<code>0.788</code>),
+driven by both within-locus motif remodeling (<code>76.8%</code>) and
+between-locus reallocation (<code>23.2%</code>). To stress-test whether
+this transfer survives <strong>zero</strong> shared 4-digit HLA alleles
+and completely external experimental studies with frozen parameters, we
+next evaluate <code>SK-Mel-28 wt vs. dr</code> and the two external
+validation cohorts (<code>Carré 2025</code> IFN-<span class="math inline">\(\alpha\)</span> <span class="math inline">\(\beta\)</span>-cells and <code>Aranha 2026</code>
+HAP1 APPM-KO <span class="math inline">\(\pm\)</span> IFN-<span class="math inline">\(\gamma\)</span>).</p>
 <hr />
 </div>
 </div>
-<div id="zero-hla-overlap-drug-resistance-sk-mel-28-wt-vs.-dr-and-cross-platform-transfer" class="section level1" number="2">
+<div id="zero-hla-overlap-drug-resistance-sk-mel-28-wt-vs.-dr-and-external-frozen-decoder-bridge" class="section level1" number="2">
 <h1><span class="header-section-number">2</span> Zero-HLA-Overlap Drug
-Resistance (<code>SK-Mel-28 wt vs. dr</code>) and Cross-Platform
-Transfer</h1>
-<div id="rationale-1" class="section level3" number="2.0.1">
-<h3><span class="header-section-number">2.0.1</span> Rationale</h3>
+Resistance (<code>SK-Mel-28 wt vs. dr</code>) and External
+Frozen-Decoder Bridge</h1>
+<div id="rationale-thought-1" class="section level3" number="2.0.1">
+<h3><span class="header-section-number">2.0.1</span> Rationale /
+Thought</h3>
 <p>To prove that paired 9-mer shifts decode signaling state rather than
 shared HLA binding motifs or drug presence alone, I evaluate an extreme
 out-of-genotype challenge in <code>Bernhardt 2025</code>: train strictly
@@ -4758,7 +4771,33 @@ Bernhardt runs) due to quantitation chemistry shifts, whereas normalized
 <code>R5b</code> gene-share transfers directly across platforms
 (<code>1.000</code> on <code>SK-Mel-28</code>, <code>0.917</code> across
 all 14 unseen <code>pSILAC</code> runs).</li>
+<li><strong>Independent external validation with frozen parameters
+(Tables 3.5c–3.5d):</strong> Applying the frozen 35-contrast
+<code>PosAA180 (I=L)</code> decoder without refitting to
+<code>Carré 2025</code> human <code>ECN90</code> pancreatic <span class="math inline">\(\beta\)</span>-cells under Type-I
+<code>IFN-alpha</code> (<code>PXD045265</code>) scores strongly positive
+across replicate-frequency (<code>+4.857</code>,
+<code>dw_HLA_B = +0.264</code>), presence (<code>+4.465</code>), and
+precursor-intensity (<code>+0.963</code>,
+<code>dw_HLA_B = +0.303</code>) views. On <code>Aranha 2026</code>
+isogenic <code>HAP1</code> APPM knockouts <span class="math inline">\(\pm\)</span> IFN-<span class="math inline">\(\gamma\)</span> (<code>PXD085470</code>, matched
+DIA proteome <code>PXD085506</code>), all four genotypes
+(<code>WT</code>, <code>ERAP1</code>-KO, <code>TAP1</code>-KO,
+<code>TAP2</code>-KO) exhibit positive within-locus motif shifts
+(<code>+0.514</code>, <code>+0.862</code>, <code>+1.643</code>,
+<code>+6.407</code>) alongside strong intracellular
+<code>STAT1</code>/<code>PSMB9</code>/<code>HLA-B</code> proteome
+induction (<code>Hallmark IFN-gamma</code> mean <span class="math inline">\(\log_2\)</span> FC <code>+2.02</code> to
+<code>+2.28</code>).</li>
 </ul>
+<p><strong>Decision point:</strong></p>
+<p>The frozen <code>PosAA180 (I=L)</code> decoder transfers cleanly
+across zero shared 4-digit HLA alleles
+(<code>SK-Mel-28 AUROC = 1.000</code>), Type-I IFN-<span class="math inline">\(\alpha\)</span> in non-malignant <span class="math inline">\(\beta\)</span>-cells, and APPM-knockout HAP1
+cells. Next, we ground these surface shifts in primary human tumors by
+dissecting six-omic intracellular degradative flux
+(<code>K-epsilon-GG</code> ubiquitylation and <code>ERAP1</code>
+trimming) in <code>Abelin MONTE</code> LUAD (<code>N = 10</code>).</p>
 <hr />
 </div>
 </div>
@@ -4766,8 +4805,9 @@ all 14 unseen <code>pSILAC</code> runs).</li>
 <h1><span class="header-section-number">3</span> Six-Omic Tumor
 Degradative Flux and Endogenous ERAP1 Trimming
 (<code>Abelin MONTE</code> LUAD)</h1>
-<div id="rationale-2" class="section level3" number="3.0.1">
-<h3><span class="header-section-number">3.0.1</span> Rationale</h3>
+<div id="rationale-thought-2" class="section level3" number="3.0.1">
+<h3><span class="header-section-number">3.0.1</span> Rationale /
+Thought</h3>
 <p>To establish the in vivo biochemical channels feeding HLA-I surface
 dynamics inside human tumors, I examine all six paired molecular layers
 across <code>N=10</code> primary lung adenocarcinomas
@@ -4805,7 +4845,23 @@ m2_ctrl_tbl = pd.DataFrame([
     {&quot;Check&quot;: &quot;2SLS IV (FT instrumenting noIP)&quot;, &quot;Estimate&quot;: round(mc[&quot;iv_2sls_beta_prot&quot;], 4), &quot;Detail&quot;: f&quot;Ub IV beta = {mc[&#39;iv_2sls_beta_ub&#39;]:.4f}; FT-noIP residual r = {mc[&#39;prot_ft_noip_reliability&#39;]:.3f}&quot;},
     {&quot;Check&quot;: f&quot;Within-exact-4-digit-allele ERAP1 length ({mc[&#39;within_exact_allele_n_alleles&#39;]} alleles, N={mc[&#39;within_exact_allele_n_obs&#39;]})&quot;, &quot;Estimate&quot;: round(mc[&quot;within_exact_allele_erap1_len_r&quot;], 4), &quot;Detail&quot;: f&quot;Exact 10! whole-patient permutation P = {s8_mon[&#39;exact_two_sided_patient_permutation_p&#39;]:.5f} (3,628,800 perms)&quot;},
     {&quot;Check&quot;: &quot;APPM-breadth partial r | Tumor Purity&quot;, &quot;Estimate&quot;: round(mc[&quot;appm_breadth_partial_r_purity&quot;], 4), &quot;Detail&quot;: f&quot;p = {mc[&#39;appm_breadth_partial_p_purity&#39;]:.4f}; ImmuneScore partial r = {mc[&#39;appm_breadth_partial_r_immune&#39;]:.4f} (p={mc[&#39;appm_breadth_partial_p_immune&#39;]:.4f})&quot;},
-])</code></pre>
+])
+
+# Save Stage-3 derived summary for Report 04 -&gt; Report 05 chaining
+il_pos = il_t[il_t[&quot;representation&quot;] == &quot;R2_PosAA180_IL&quot;].iloc[0]
+ko_loso = ko_dec[(ko_dec[&quot;regime&quot;] == &quot;MHCflurry35_Hard_500nM&quot;) &amp; (ko_dec[&quot;sequence_coding&quot;] == &quot;Isobaric_IL_Harmonized&quot;) &amp; (ko_dec[&quot;eval_split&quot;] == &quot;LOSO&quot;)].iloc[0]
+step03_summary = {
+    &quot;pos180_lolo_auroc&quot;: float(cross_t.loc[cross_t[&quot;representation&quot;] == &quot;R2_PosAA180&quot;, &quot;lolo_auroc&quot;].iloc[0]),
+    &quot;pos180_il_loso_auroc&quot;: float(il_pos[&quot;loso_strict_disjoint_lineage_auroc&quot;]),
+    &quot;kitagawa_loso_within_pct&quot;: float(ko_loso[&quot;pct_linear_gap_from_within_locus&quot;]),
+    &quot;kitagawa_loso_between_pct&quot;: float(ko_loso[&quot;pct_linear_gap_from_between_locus&quot;]),
+    &quot;skmel28_pos180_auroc&quot;: float(res_t.loc[(res_t[&quot;training_design&quot;] == &quot;Bernhardt_MaMel63a+UKEMel105b_to_SKMel28_ZeroHLAOverlap&quot;) &amp; (res_t[&quot;representation&quot;] == &quot;R2_PosAA180&quot;), &quot;auroc_all_skmel28_8runs&quot;].iloc[0]),
+    &quot;monte_within_gene_noip_ub_beta&quot;: float(mc[&quot;exact_2way_noip_beta_ub&quot;]),
+    &quot;monte_within_allele_erap1_r&quot;: float(mc[&quot;within_exact_allele_erap1_len_r&quot;]),
+    &quot;monte_erap1_exact_10fact_p&quot;: float(s8_mon[&quot;exact_two_sided_patient_permutation_p&quot;]),
+}
+(DERIVED_DIR / &quot;step03_transfer_and_flux.json&quot;).write_text(json.dumps(step03_summary, indent=2) + &quot;\n&quot;)</code></pre>
+<pre><code>## 363</code></pre>
 <pre class="r"><code>show_tbl(py$m2_reg |&gt; filter(outcome %in% c(&quot;log2_hlai_peptides&quot;, &quot;log2_hlaii_peptides&quot;, &quot;hlai_minus_hlaii&quot;)), digits = 4, caption = &quot;Table 3.6: Baseline across-gene multi-PTM regressions (N=7,594 LUAD proteins) with HC3 SEs.&quot;)</code></pre>
 <table class="table table-striped table-hover table-condensed" style="width: auto !important; ">
 <caption>
