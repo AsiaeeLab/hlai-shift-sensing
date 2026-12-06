@@ -1,0 +1,113 @@
+background,scope,withheld_control,endpoint_run,endpoint,n,n_positive,auroc
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_1,mhc1tip_peptide_ITO57T_control_1,untreated,1326,592,0.9630852327122764
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_1,mhc1tip_peptide_ITO57T_IFNG_1,IFN,1326,601,0.8476665327901773
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_1,mhc1tip_peptide_ITO57T_IFNG_2,IFN,1326,604,0.8615107501238283
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_1,mhc1tip_peptide_ITO57T_IFNG_3,IFN,1326,588,0.8196495400328153
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_1,mhc1tip_peptide_ITO57T_control_1,untreated,1249,560,0.9646304167530583
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_1,mhc1tip_peptide_ITO57T_IFNG_1,IFN,1249,564,0.8473598384842367
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_1,mhc1tip_peptide_ITO57T_IFNG_2,IFN,1249,568,0.8616445368244711
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_1,mhc1tip_peptide_ITO57T_IFNG_3,IFN,1249,554,0.8210555021686621
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_2,mhc1tip_peptide_ITO57T_control_2,untreated,1268,592,0.9455836198624661
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_2,mhc1tip_peptide_ITO57T_IFNG_1,IFN,1268,580,0.8584026663993585
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_2,mhc1tip_peptide_ITO57T_IFNG_2,IFN,1268,582,0.8632367527276006
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_2,mhc1tip_peptide_ITO57T_IFNG_3,IFN,1268,568,0.839446680080483
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_2,mhc1tip_peptide_ITO57T_control_2,untreated,1199,560,0.9464872568745809
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_2,mhc1tip_peptide_ITO57T_IFNG_1,IFN,1199,547,0.8584919415439485
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_2,mhc1tip_peptide_ITO57T_IFNG_2,IFN,1199,549,0.8652767269160713
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_2,mhc1tip_peptide_ITO57T_IFNG_3,IFN,1199,538,0.8376769454864489
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_3,mhc1tip_peptide_ITO57T_control_3,untreated,1298,592,0.9262427264374855
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_3,mhc1tip_peptide_ITO57T_IFNG_1,IFN,1298,581,0.8322134923435525
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_3,mhc1tip_peptide_ITO57T_IFNG_2,IFN,1298,584,0.8347362917769848
+ITO57T,peptide only,mhc1tip_peptide_ITO57T_control_3,mhc1tip_peptide_ITO57T_IFNG_3,IFN,1298,560,0.817310298102981
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_3,mhc1tip_peptide_ITO57T_control_3,untreated,1229,560,0.9276852445013879
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_3,mhc1tip_peptide_ITO57T_IFNG_1,IFN,1229,548,0.8334030033120037
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_3,mhc1tip_peptide_ITO57T_IFNG_2,IFN,1229,551,0.8354828175106672
+ITO57T,matched baseline proteins and affinity,mhc1tip_peptide_ITO57T_control_3,mhc1tip_peptide_ITO57T_IFNG_3,IFN,1229,528,0.8171659533999049
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_1,mhc1tip_peptide_ITO58M_control_1,untreated,1369,544,0.9228052584670231
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_1,mhc1tip_peptide_ITO58M_IFNG_1,IFN,1369,621,0.8506850258768417
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_1,mhc1tip_peptide_ITO58M_IFNG_2,IFN,1369,618,0.8603415510710638
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_1,mhc1tip_peptide_ITO58M_IFNG_3,IFN,1369,640,0.8432291666666667
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_1,mhc1tip_peptide_ITO58M_control_1,untreated,1301,519,0.9192180516338226
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_1,mhc1tip_peptide_ITO58M_IFNG_1,IFN,1301,589,0.8505703820987771
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_1,mhc1tip_peptide_ITO58M_IFNG_2,IFN,1301,588,0.8615603324078581
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_1,mhc1tip_peptide_ITO58M_IFNG_3,IFN,1301,608,0.846189811650338
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_2,mhc1tip_peptide_ITO58M_control_2,untreated,1171,544,0.9442577868467961
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_2,mhc1tip_peptide_ITO58M_IFNG_1,IFN,1171,547,0.8434877888717013
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_2,mhc1tip_peptide_ITO58M_IFNG_2,IFN,1171,546,0.8410139194139195
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_2,mhc1tip_peptide_ITO58M_IFNG_3,IFN,1171,547,0.827350817981531
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_2,mhc1tip_peptide_ITO58M_control_2,untreated,1113,519,0.9468253504862368
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_2,mhc1tip_peptide_ITO58M_IFNG_1,IFN,1113,521,0.8461670643772371
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_2,mhc1tip_peptide_ITO58M_IFNG_2,IFN,1113,520,0.8476456090284084
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_2,mhc1tip_peptide_ITO58M_IFNG_3,IFN,1113,521,0.8259292161643409
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_3,mhc1tip_peptide_ITO58M_control_3,untreated,1214,544,0.9392943371378403
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_3,mhc1tip_peptide_ITO58M_IFNG_1,IFN,1214,568,0.8617984999781975
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_3,mhc1tip_peptide_ITO58M_IFNG_2,IFN,1214,565,0.8561844635040975
+ITO58M,peptide only,mhc1tip_peptide_ITO58M_control_3,mhc1tip_peptide_ITO58M_IFNG_3,IFN,1214,564,0.8439634478996182
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_3,mhc1tip_peptide_ITO58M_control_3,untreated,1156,519,0.9395075059814945
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_3,mhc1tip_peptide_ITO58M_IFNG_1,IFN,1156,540,0.8670544733044733
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_3,mhc1tip_peptide_ITO58M_IFNG_2,IFN,1156,537,0.860266002412734
+ITO58M,matched baseline proteins and affinity,mhc1tip_peptide_ITO58M_control_3,mhc1tip_peptide_ITO58M_IFNG_3,IFN,1156,537,0.8485182143362123
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_1,mhc1tip_peptide_ITO66T_control_1,untreated,1491,698,0.9801396170647897
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_1,mhc1tip_peptide_ITO66T_IFNG_1,IFN,1491,703,0.9346816760655928
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_1,mhc1tip_peptide_ITO66T_IFNG_2,IFN,1491,697,0.9211030360414731
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_1,mhc1tip_peptide_ITO66T_IFNG_3,IFN,1491,710,0.9248760166633605
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_1,mhc1tip_peptide_ITO66T_control_1,untreated,1448,678,0.9807378462245718
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_1,mhc1tip_peptide_ITO66T_IFNG_1,IFN,1448,682,0.934628224466513
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_1,mhc1tip_peptide_ITO66T_IFNG_2,IFN,1448,676,0.9218505687218322
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_1,mhc1tip_peptide_ITO66T_IFNG_3,IFN,1448,689,0.9271308401743185
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_2,mhc1tip_peptide_ITO66T_control_2,untreated,1518,698,0.9703228737158434
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_2,mhc1tip_peptide_ITO66T_IFNG_1,IFN,1518,713,0.9380066728807506
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_2,mhc1tip_peptide_ITO66T_IFNG_2,IFN,1518,708,0.9214689265536724
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_2,mhc1tip_peptide_ITO66T_IFNG_3,IFN,1518,722,0.925146856164479
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_2,mhc1tip_peptide_ITO66T_control_2,untreated,1475,678,0.9716395924243939
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_2,mhc1tip_peptide_ITO66T_IFNG_1,IFN,1475,692,0.9379996899430824
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_2,mhc1tip_peptide_ITO66T_IFNG_2,IFN,1475,687,0.9213641300733714
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_2,mhc1tip_peptide_ITO66T_IFNG_3,IFN,1475,701,0.9261206766265985
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_3,mhc1tip_peptide_ITO66T_control_3,untreated,1579,698,0.9634499738184987
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_3,mhc1tip_peptide_ITO66T_IFNG_1,IFN,1579,734,0.9196781838995212
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_3,mhc1tip_peptide_ITO66T_IFNG_2,IFN,1579,722,0.9134777310530516
+ITO66T,peptide only,mhc1tip_peptide_ITO66T_control_3,mhc1tip_peptide_ITO66T_IFNG_3,IFN,1579,747,0.9187020517969313
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_3,mhc1tip_peptide_ITO66T_control_3,untreated,1525,678,0.9644380827003515
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_3,mhc1tip_peptide_ITO66T_IFNG_1,IFN,1525,708,0.9209056836019889
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_3,mhc1tip_peptide_ITO66T_IFNG_2,IFN,1525,696,0.9139594858782913
+ITO66T,matched baseline proteins and affinity,mhc1tip_peptide_ITO66T_control_3,mhc1tip_peptide_ITO66T_IFNG_3,IFN,1525,723,0.9219654873880306
+UWB1.289,peptide only,chong2018_peptide_control_1,chong2018_peptide_control_1,untreated,3602,1740,0.9825792930602368
+UWB1.289,peptide only,chong2018_peptide_control_1,chong2018_peptide_IFNG_1,IFN,3602,1208,0.8516016171776017
+UWB1.289,peptide only,chong2018_peptide_control_1,chong2018_peptide_IFNG_2,IFN,3602,1204,0.8503902753956093
+UWB1.289,peptide only,chong2018_peptide_control_1,chong2018_peptide_IFNG_3,IFN,3602,1204,0.8490813911925497
+UWB1.289,peptide only,chong2018_peptide_control_1,chong2018_peptide_IFNG_4,IFN,3602,1200,0.8549382459061894
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_1,chong2018_peptide_control_1,untreated,2352,1144,0.9846543150558051
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_1,chong2018_peptide_IFNG_1,IFN,2352,801,0.8588305559378951
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_1,chong2018_peptide_IFNG_2,IFN,2352,799,0.8591929544899573
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_1,chong2018_peptide_IFNG_3,IFN,2352,802,0.8533601480170543
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_1,chong2018_peptide_IFNG_4,IFN,2352,800,0.8629091494845361
+UWB1.289,peptide only,chong2018_peptide_control_2,chong2018_peptide_control_2,untreated,3606,1759,0.9880201534501348
+UWB1.289,peptide only,chong2018_peptide_control_2,chong2018_peptide_IFNG_1,IFN,3606,1208,0.852272036851902
+UWB1.289,peptide only,chong2018_peptide_control_2,chong2018_peptide_IFNG_2,IFN,3606,1205,0.8505242456030596
+UWB1.289,peptide only,chong2018_peptide_control_2,chong2018_peptide_IFNG_3,IFN,3606,1204,0.8473890805281313
+UWB1.289,peptide only,chong2018_peptide_control_2,chong2018_peptide_IFNG_4,IFN,3606,1202,0.8536649261768379
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_2,chong2018_peptide_control_2,untreated,2354,1151,0.9889336895236569
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_2,chong2018_peptide_IFNG_1,IFN,2354,801,0.8591868020737119
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_2,chong2018_peptide_IFNG_2,IFN,2354,800,0.8586864543114543
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_2,chong2018_peptide_IFNG_3,IFN,2354,802,0.8520049746767103
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_2,chong2018_peptide_IFNG_4,IFN,2354,801,0.8611780348614456
+UWB1.289,peptide only,chong2018_peptide_control_3,chong2018_peptide_control_3,untreated,3590,1751,0.9872599794601951
+UWB1.289,peptide only,chong2018_peptide_control_3,chong2018_peptide_IFNG_1,IFN,3590,1203,0.8521083132136147
+UWB1.289,peptide only,chong2018_peptide_control_3,chong2018_peptide_IFNG_2,IFN,3590,1199,0.8503799869471595
+UWB1.289,peptide only,chong2018_peptide_control_3,chong2018_peptide_IFNG_3,IFN,3590,1197,0.8487502360861059
+UWB1.289,peptide only,chong2018_peptide_control_3,chong2018_peptide_IFNG_4,IFN,3590,1195,0.8558946899485503
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_3,chong2018_peptide_control_3,untreated,2342,1147,0.9876227962339448
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_3,chong2018_peptide_IFNG_1,IFN,2342,798,0.8601547586583039
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_3,chong2018_peptide_IFNG_2,IFN,2342,797,0.8588273988622384
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_3,chong2018_peptide_IFNG_3,IFN,2342,799,0.8538151626668786
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_3,chong2018_peptide_IFNG_4,IFN,2342,797,0.863242011913608
+UWB1.289,peptide only,chong2018_peptide_control_4,chong2018_peptide_control_4,untreated,3602,1756,0.9859540544475897
+UWB1.289,peptide only,chong2018_peptide_control_4,chong2018_peptide_IFNG_1,IFN,3602,1206,0.8488705609404288
+UWB1.289,peptide only,chong2018_peptide_control_4,chong2018_peptide_IFNG_2,IFN,3602,1203,0.8475258290289284
+UWB1.289,peptide only,chong2018_peptide_control_4,chong2018_peptide_IFNG_3,IFN,3602,1200,0.8444341520954759
+UWB1.289,peptide only,chong2018_peptide_control_4,chong2018_peptide_IFNG_4,IFN,3602,1200,0.8503653205661947
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_4,chong2018_peptide_control_4,untreated,2352,1151,0.9859963207607908
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_4,chong2018_peptide_IFNG_1,IFN,2352,800,0.8568677512886598
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_4,chong2018_peptide_IFNG_2,IFN,2352,799,0.8562409386491645
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_4,chong2018_peptide_IFNG_3,IFN,2352,800,0.8501167847938146
+UWB1.289,matched baseline proteins and affinity,chong2018_peptide_control_4,chong2018_peptide_IFNG_4,IFN,2352,800,0.8592421069587629

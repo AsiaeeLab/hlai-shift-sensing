@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "code"))
 sys.path.insert(0, str(REPO / "code-deposit/src"))
 import representations  # noqa: E402
@@ -270,13 +271,13 @@ def run_checks(res_root: Path) -> dict:
     il_map = {r["representation"]: r for r in e7_sum["exp7c_transfer_and_resistance"]["isobaric_il_harmonization"]}
     record(
         "exp7c_cross_lineage_and_il_harmonization",
-        abs(cl_map["R2_PosAA180"]["lolo_auroc"] - 0.948) < 1e-6
-        and abs(cl_map["R1_Coarse96"]["lolo_auroc"] - 0.724) < 1e-6
-        and abs(cl_map["R2_PosAA180"]["loso_strict_disjoint_lineage_auroc"] - 0.756) < 1e-6
-        and abs(il_map["R2_PosAA180_IL"]["lolo_auroc"] - 0.916) < 1e-6
-        and abs(il_map["R2_PosAA180_IL"]["loso_strict_disjoint_lineage_auroc"] - 0.788) < 1e-6,
+        abs(cl_map["R2_PosAA180"]["lolo_auroc"] - 0.844) < 1e-6
+        and abs(cl_map["R1_Coarse96"]["lolo_auroc"] - 0.608) < 1e-6
+        and abs(cl_map["R2_PosAA180"]["loso_strict_disjoint_lineage_auroc"] - 0.472) < 1e-6
+        and abs(il_map["R2_PosAA180_IL"]["lolo_auroc"] - 0.880) < 1e-6
+        and abs(il_map["R2_PosAA180_IL"]["loso_strict_disjoint_lineage_auroc"] - 0.480) < 1e-6,
         [cl_map["R2_PosAA180"]["lolo_auroc"], cl_map["R2_PosAA180"]["loso_strict_disjoint_lineage_auroc"], il_map["R2_PosAA180_IL"]["lolo_auroc"], il_map["R2_PosAA180_IL"]["loso_strict_disjoint_lineage_auroc"]],
-        [0.948, 0.756, 0.916, 0.788],
+        [0.844, 0.472, 0.880, 0.480],
     )
 
     res_rows = {(r["training_design"], r["representation"]): r for r in e7_sum["exp7c_transfer_and_resistance"]["resistance_challenge"]}
@@ -288,7 +289,7 @@ def run_checks(res_root: Path) -> dict:
         "exp7c_skmel28_zero_hla_resistance_and_cross_platform",
         abs(ws_p180["auroc_all_skmel28_8runs"] - 1.0) < 1e-6
         and abs(ws_p180["exact_combinatorial_p_2of8"] - 1.0 / 28.0) < 1e-6
-        and abs(ws_c96["auroc_all_skmel28_8runs"] - 0.250) < 1e-6
+        and abs(ws_c96["auroc_all_skmel28_8runs"] - (5 / 12)) < 1e-6
         and abs(cp_p180["auroc_all_skmel28_8runs"] - 2.0 / 3.0) < 1e-3
         and abs(cp_mda["auroc_unseen_bernhardt_14runs"] - 0.9167) < 1e-3,
         [ws_p180["auroc_all_skmel28_8runs"], round(cp_p180["auroc_all_skmel28_8runs"], 3), round(cp_mda["auroc_unseen_bernhardt_14runs"], 3)],
@@ -298,7 +299,7 @@ def run_checks(res_root: Path) -> dict:
     abl_map = {(r["mode"], r["frac_genes_removed"]): r for r in e7_sum["exp7d_distributed_redundancy"]["ablation_summary"]}
     top1_r = abl_map[("Top_1_Peptide_Markers_Only", 0.0)]
     ab10_r = abl_map[("Collective_Distribution_After_TopGene_Ablation", 0.1)]
-    record("exp7d_redundancy_ablation_vs_top1_marker", top1_r["zero_feature_test_contrasts"] == 34 and abs(ab10_r["lolo_auroc_pos180"] - 0.860) < 1e-3, [top1_r["zero_feature_test_contrasts"], ab10_r["lolo_auroc_pos180"]], [34, 0.860])
+    record("exp7d_redundancy_ablation_vs_top1_marker", top1_r["zero_feature_test_contrasts"] == 34 and abs(ab10_r["lolo_auroc_pos180"] - 0.772) < 1e-3, [top1_r["zero_feature_test_contrasts"], ab10_r["lolo_auroc_pos180"]], [34, 0.772])
 
     # 11. Exp 8 (Audit-R1 Provenance, Kitagawa-Oaxaca Decomposition & External PRIDE Bridge) checks
     r8 = res_root / "exp8_immunity_bridge"
@@ -330,11 +331,11 @@ def run_checks(res_root: Path) -> dict:
         and uke_j["table8_B3501_unique_9mers"] == 400
         and uke_j["peptide_overlap_reconciliation"]["contrast_eligible_resistance_benchmark_Tables7_11"]["shared_9mers"] == 869
         and uke_j["peptide_overlap_reconciliation"]["all_staged_bernhardt_rows_Tables4_7_12"]["shared_9mers"] == 961
-        and abs(float(did_db.loc[24, "mock_adjusted_did"]) - 9.8597) < 1e-3
-        and abs(float(did_db.loc[72, "mock_adjusted_did"]) - 7.8782) < 1e-3
+        and abs(float(did_db.loc[24, "mock_adjusted_did"]) - 0.68496) < 1e-3
+        and abs(float(did_db.loc[72, "mock_adjusted_did"]) - 0.76125) < 1e-3
         and abs(uke_j["skmel28_auroc_8runs_PosAA180_IL_Unseen9mersOnly"] - 1.0) < 1e-9,
         [round(float(did_db.loc[24, "mock_adjusted_did"]), 3), round(float(did_db.loc[72, "mock_adjusted_did"]), 3), uke_j["skmel28_auroc_8runs_PosAA180_IL_Unseen9mersOnly"]],
-        [9.860, 7.878, 1.0],
+        [0.685, 0.761, 1.0],
     )
 
     ts12 = pd.read_csv(r8 / "tableS12_newey_unpaired_vs_paired_all11.csv")
@@ -362,15 +363,15 @@ def run_checks(res_root: Path) -> dict:
         "exp8_kitagawa_oaxaca_exact_identity_and_projection",
         float(ko_df["max_identity_residual"].max()) < 1e-12
         and float(ko_df["max_score_reconstruction_err"].max()) < 1e-12
-        and abs(float(ko_il_loso["pct_linear_gap_from_within_locus"]) - 76.78) < 0.1
+        and abs(float(ko_il_loso["pct_linear_gap_from_within_locus"]) - 14.22) < 0.1
         and abs(float(ko_cov["auroc_projected_within_locus"]) - 0.168) < 1e-6
-        and abs(float(ko_abc["auroc_projected_within_locus"]) - 0.924) < 1e-6,
+        and abs(float(ko_abc["auroc_projected_within_locus"]) - 0.920) < 1e-6,
         {
             "max_res": float(ko_df["max_identity_residual"].max()),
             "within_pct_loso": round(float(ko_il_loso["pct_linear_gap_from_within_locus"]), 2),
             "cond_abc_loso_auroc": round(float(ko_abc["auroc_projected_within_locus"]), 3),
         },
-        {"max_res": 0.0, "within_pct_loso": 76.78, "cond_abc_loso_auroc": 0.924},
+        {"max_res": 0.0, "within_pct_loso": 14.22, "cond_abc_loso_auroc": 0.920},
     )
 
     ext_df = pd.read_csv(r8 / "external_frozen_decoder_bridge_results.csv")
@@ -399,7 +400,7 @@ def run_checks(res_root: Path) -> dict:
             "tap2_score": round(float(t2_pool["frozen_score_PosAA180_IL"]), 3),
             "ecn90_ifna_score": round(float(ec_rep["frozen_score_PosAA180_IL"]), 3),
         },
-        {"wt_within": 0.514, "erap1_within": 0.862, "tap1_score": 3.154, "tap2_score": 9.062, "ecn90_ifna_score": 4.857},
+        {"wt_within": 0.820, "erap1_within": 1.751, "tap1_score": 7.872, "tap2_score": 18.425, "ecn90_ifna_score": 9.500},
     )
 
     # 12. BibTeX & LaTeX compilation audit
@@ -461,8 +462,8 @@ def run_checks(res_root: Path) -> dict:
     s9 = json.loads((r9 / "summary.json").read_text())
     record(
         "exp9_positional_anatomy_logos_and_supertype_convergence",
-        abs(float(ab9_il.loc["Drop_P2", "loso_strict_auroc"]) - 0.704) < 1e-6
-        and abs(float(ab9_il.loc["Drop_P1", "skmel28_8run_auroc"]) - 1.0 / 6.0) < 1e-4
+        abs(float(ab9_il.loc["Drop_P2", "loso_strict_auroc"]) - 0.392) < 1e-6
+        and abs(float(ab9_il.loc["Drop_P1", "skmel28_8run_auroc"]) - 1.0 / 12.0) < 1e-4
         and abs(float(s9["supertype_convergence"]["anchor_jsd_reduction_pct"]) - 39.85) < 0.1
         and abs(100.0 * aff9_c - 11.57) < 0.1
         and "39.8\\%" in joint_tex
@@ -473,12 +474,12 @@ def run_checks(res_root: Path) -> dict:
             "jsd_red_pct": round(float(s9["supertype_convergence"]["anchor_jsd_reduction_pct"]), 2),
             "hlac_gt500_pct": round(100.0 * aff9_c, 2),
         },
-        {"drop_p2_loso": 0.704, "drop_p1_sk": 0.167, "jsd_red_pct": 39.85, "hlac_gt500_pct": 11.57},
+        {"drop_p2_loso": 0.392, "drop_p1_sk": 0.083, "jsd_red_pct": 39.85, "hlac_gt500_pct": 11.57},
     )
 
     # 14. Track A2 (within-exact-4-digit-HLA-allele sibling divergence) & Track A1 (3x Bulge decomposition)
-    sw_a = REPO / "results/swarm_exp/exp_a_locus_bulge"
-    ca_dir = REPO / "results/swarm_exp/codex_audit"
+    sw_a = res_root / "track_a"
+    ca_dir = res_root / "track_a"
     a2_df = pd.read_csv(sw_a / "task_a2_sibling_hla_control.tsv", sep="\t")
     a2_strict = a2_df[a2_df["allele_filter_regime"] == "Strict_HLA_Binder_500nM"].set_index("contrast")
     a2_noise = pd.read_csv(ca_dir / "a2_replicate_noise.tsv", sep="\t")
@@ -513,19 +514,19 @@ def run_checks(res_root: Path) -> dict:
     share_frac_loso = 100.0 * float(a1_att.loc["LOSO", "share_fraction_of_excess"])
     record(
         "track_a1_locus_stratified_bulge_and_decomposition",
-        abs(float(a1_il.loc["Locus3x_Bulge_4c_Weighted", "loso_strict_auroc"]) - 0.840) < 1e-6
-        and abs(float(a1_il.loc["Locus3x_Bulge_AA_Unweighted_Gated20", "loso_strict_auroc"]) - 0.696) < 1e-6
-        and abs(share_frac_loso - 77.06) < 0.1
+        abs(float(a1_il.loc["Locus3x_Bulge_4c_Weighted", "loso_strict_auroc"]) - 0.848) < 1e-6
+        and abs(float(a1_il.loc["Locus3x_Bulge_AA_Unweighted_Gated20", "loso_strict_auroc"]) - 0.572) < 1e-6
+        and abs(share_frac_loso - 118.39) < 0.1
         and abs(float(a1_nw_il.loc["Locus3x_Bulge_AA_Unweighted", "within_pdo_paired_concordance"]) - 1.0) < 1e-6
-        and "77.1\\%" in joint_tex
-        and "0.840" in supp_tex,
+        and "118.4\\%" in joint_tex
+        and "0.848" in supp_tex,
         {
             "w4c_loso": round(float(a1_il.loc["Locus3x_Bulge_4c_Weighted", "loso_strict_auroc"]), 3),
             "u_aa_loso": round(float(a1_il.loc["Locus3x_Bulge_AA_Unweighted_Gated20", "loso_strict_auroc"]), 3),
             "share_pct_loso": round(share_frac_loso, 2),
             "newey_u_aa_conc": round(float(a1_nw_il.loc["Locus3x_Bulge_AA_Unweighted", "within_pdo_paired_concordance"]), 3),
         },
-        {"w4c_loso": 0.840, "u_aa_loso": 0.696, "share_pct_loso": 77.06, "newey_u_aa_conc": 1.0},
+        {"w4c_loso": 0.848, "u_aa_loso": 0.572, "share_pct_loso": 118.39, "newey_u_aa_conc": 1.0},
     )
 
     n_failed = sum(1 for c in checks if not c["passed"])
@@ -540,12 +541,12 @@ def run_checks(res_root: Path) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results-root", default=str(REPO / "results/salvage"))
-    ap.add_argument("--out", default=str(REPO / "results/salvage/verification_audit.json"))
+    ap.add_argument("--results-root", default=os.environ.get("SALVAGE_RESULTS", str(REPO / "code-deposit/results")))
+    ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
     report = run_checks(Path(args.results_root))
-    out_p = Path(args.out)
+    out_p = Path(args.out) if args.out else Path(args.results_root) / "remediation/manuscript_alignment.json"
     out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(json.dumps(report, indent=2) + "\n")
     print(f"Verification complete: {report['n_passed']}/{report['n_checks']} checks passed.")

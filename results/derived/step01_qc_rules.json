@@ -1,0 +1,16 @@
+{
+  "n_cohorts_total": 11,
+  "n_staged_tables": 16,
+  "core_staged_rows": 1536041,
+  "external_staged_rows": 162358,
+  "total_staged_rows": 1698399,
+  "excluded_qc_samples": [
+    "mhc1tip_peptide_A375_control_2"
+  ],
+  "bernhardt_table4_polarity_flipped": true,
+  "skmel28_shared_4digit_hlas": 0,
+  "velz_exact_matched_n": 28,
+  "uniprot_topology_genes": 20188,
+  "newey_untreated_era": 2017,
+  "newey_treated_era": 2018
+}

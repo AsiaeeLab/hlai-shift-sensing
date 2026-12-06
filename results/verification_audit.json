@@ -1,6 +1,6 @@
 {
-  "n_checks": 47,
-  "n_passed": 47,
+  "n_checks": 49,
+  "n_passed": 49,
   "n_failed": 0,
   "all_passed": true,
   "checks": [
@@ -15,6 +15,18 @@
       "passed": true,
       "observed": "6b8fa2be065b08bb035a0eac29798698e5ba3c4343e5f2731b965367ed3fdd55",
       "expected": "6b8fa2be065b08bb035a0eac29798698e5ba3c4343e5f2731b965367ed3fdd55"
+    },
+    {
+      "check": "staged_stopfer2022_peptides_sha256",
+      "passed": true,
+      "observed": "4d88df249aafd5be60cdc642915c26156558530dd65864ede224ccf23d79f63b",
+      "expected": "4d88df249aafd5be60cdc642915c26156558530dd65864ede224ccf23d79f63b"
+    },
+    {
+      "check": "staged_bernhardt2025_peptides_sha256",
+      "passed": true,
+      "observed": "44c646c1145fca4fdd6f2cfb205349d4dd500f5ec5549b34a5b67608ef0f2de6",
+      "expected": "44c646c1145fca4fdd6f2cfb205349d4dd500f5ec5549b34a5b67608ef0f2de6"
     },
     {
       "check": "proposition1_linear_rank_67",
@@ -340,26 +352,26 @@
       "check": "mod7c_cross_lineage_pos180_vs_coarse96",
       "passed": true,
       "observed": [
-        0.948,
-        0.724,
-        0.756
+        0.8440000000000001,
+        0.608,
+        0.472
       ],
       "expected": [
-        0.948,
-        0.724,
-        0.756
+        0.844,
+        0.608,
+        0.472
       ]
     },
     {
       "check": "mod7c_isobaric_il_harmonization",
       "passed": true,
       "observed": [
-        0.916,
-        0.788
+        0.88,
+        0.48000000000000004
       ],
       "expected": [
-        0.916,
-        0.788
+        0.88,
+        0.48
       ]
     },
     {
@@ -381,11 +393,11 @@
       "passed": true,
       "observed": [
         34,
-        0.86
+        0.772
       ],
       "expected": [
         34,
-        0.86
+        0.772
       ]
     },
     {
@@ -405,19 +417,19 @@
     {
       "check": "mod8_kitagawa_oaxaca_exact_identity",
       "passed": true,
-      "observed": 76.78,
-      "expected": 76.78
+      "observed": 14.22,
+      "expected": 14.22
     },
     {
       "check": "mod8_external_pride_bridge_pxd085470_pxd045265",
       "passed": true,
       "observed": [
-        9.062,
-        4.857
+        18.425,
+        9.5
       ],
       "expected": [
-        9.062,
-        4.857
+        18.425,
+        9.5
       ]
     },
     {
@@ -436,12 +448,12 @@
       "check": "mod9_positional_anatomy_logos_and_supertype_convergence",
       "passed": true,
       "observed": [
-        0.704,
+        0.392,
         39.85,
         11.57
       ],
       "expected": [
-        0.704,
+        0.392,
         39.85,
         11.57
       ]

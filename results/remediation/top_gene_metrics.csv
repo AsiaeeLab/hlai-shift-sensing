@@ -1,0 +1,5 @@
+ranking,tuning,LOLO
+baseline share,corrected,0.76
+baseline share,historical,0.8119999999999999
+class difference,corrected,0.772
+class difference,historical,0.86

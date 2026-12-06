@@ -67,7 +67,7 @@ def add_panel_label(ax: plt.Axes, label: str, x: float = -0.15, y: float = 1.05)
 
 def save_fig(fig: plt.Figure, stem: str) -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(FIG_DIR / f"{stem}.pdf", metadata={"CreationDate": None}, bbox_inches="tight", pad_inches=0.04)
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=300, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)
 
@@ -312,7 +312,7 @@ def make_fig_s5() -> None:
     ax_a.set_xlim(-2, 53)
     ax_a.set_ylim(0.0, 1.15)
     ax_a.set_yticks([0.0, 0.25, 0.50, 0.75, 1.00])
-    ax_a.set_xlabel("Top training genes ablated (%)")
+    ax_a.set_xlabel("Genes ablated by class difference (%)")
     ax_a.set_ylabel("LOLO AUROC")
     ax_a.legend(frameon=False, loc="lower left", fontsize=7.0)
     despine(ax_a)

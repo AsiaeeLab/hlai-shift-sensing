@@ -65,6 +65,7 @@ def compute_censoring_bounds(cfg: PathResolver, out_dir: Path) -> pd.DataFrame:
         ctrl_med = float(psub[psub["sample_id"].isin(ctrl_pep)]["l2"].median())
         trt_vals = psub[psub["sample_id"].isin(trt_pep)]["l2"]
         trt_med = float(trt_vals.median())
+        per_run_floor = psub[psub["sample_id"].isin(trt_pep)].groupby("sample_id")["l2"].min().loc[trt_pep].mean()
         trt_lod_min = float(trt_vals.min())
         trt_lod_p01 = float(trt_vals.quantile(0.01))
         trt_lod_p05 = float(trt_vals.quantile(0.05))
@@ -138,7 +139,8 @@ def compute_censoring_bounds(cfg: PathResolver, out_dir: Path) -> pd.DataFrame:
                     "control_median_log2_ms": ctrl_med,
                     "treated_median_log2_ms": trt_med,
                     "theta_survivor": theta_surv,
-                    "theta_lod_min_bound": theta_lod,
+                    "theta_lod_min_bound": theta_lod,  # Minimum pooled over the treated runs.
+                    "theta_per_run_min": subst_theta(per_run_floor),
                     "theta_lod_p01_bound": theta_p01,
                     "theta_lod_p05_bound": theta_p05,
                     "manski_p05_lower": manski_q05_low,

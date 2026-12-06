@@ -1,0 +1,4 @@
+scope,n,reference_only_auroc,reference_tail,labelings,perfect_order_tail
+all eight,8,0.8333333333333334,4,28,1
+four exposed,4,1.0,1,6,1
+two time-matched swaps,4,1.0,1,4,1

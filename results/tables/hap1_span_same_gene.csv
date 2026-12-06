@@ -1,0 +1,17 @@
+knockout,scope,category,genes,baseline,retained
+TAP1_KO,all,1_Strictly_Inside_Cleaved_FT_SIGNAL,80,102,91
+TAP1_KO,genes_with_both,1_Strictly_Inside_Cleaved_FT_SIGNAL,33,44,38
+TAP1_KO,all,3_Mature_Chain_Downstream_of_FT_SIGNAL,405,747,308
+TAP1_KO,genes_with_both,3_Mature_Chain_Downstream_of_FT_SIGNAL,33,76,35
+TAP2_KO,all,1_Strictly_Inside_Cleaved_FT_SIGNAL,80,102,85
+TAP2_KO,genes_with_both,1_Strictly_Inside_Cleaved_FT_SIGNAL,33,44,37
+TAP2_KO,all,3_Mature_Chain_Downstream_of_FT_SIGNAL,405,747,141
+TAP2_KO,genes_with_both,3_Mature_Chain_Downstream_of_FT_SIGNAL,33,76,20
+TAPBP_KO,all,1_Strictly_Inside_Cleaved_FT_SIGNAL,80,102,54
+TAPBP_KO,genes_with_both,1_Strictly_Inside_Cleaved_FT_SIGNAL,33,44,25
+TAPBP_KO,all,3_Mature_Chain_Downstream_of_FT_SIGNAL,405,747,127
+TAPBP_KO,genes_with_both,3_Mature_Chain_Downstream_of_FT_SIGNAL,33,76,14
+ERAP1_KO,all,1_Strictly_Inside_Cleaved_FT_SIGNAL,80,102,37
+ERAP1_KO,genes_with_both,1_Strictly_Inside_Cleaved_FT_SIGNAL,33,44,16
+ERAP1_KO,all,3_Mature_Chain_Downstream_of_FT_SIGNAL,405,747,243
+ERAP1_KO,genes_with_both,3_Mature_Chain_Downstream_of_FT_SIGNAL,33,76,26

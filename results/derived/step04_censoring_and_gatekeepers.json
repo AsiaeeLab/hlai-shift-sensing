@@ -1,0 +1,10 @@
+{
+  "uwb1289_e2f_attrition_frac": 0.4615384615384615,
+  "uwb1289_e2f_theta_survivor": 0.4782290776224713,
+  "uwb1289_e2f_theta_lod_min": -0.5274402229225641,
+  "tap2_sec61_sigpep_ret": 0.7714285714285715,
+  "tap2_sec61_cytosolic_ret": 0.1577181208053691,
+  "hallmark49_tap2_sigpep_r": 0.6880514156734894,
+  "ablation_10pct_pos180_lolo": 0.772,
+  "uwb1289_e2f_theta_per_run_min": -0.3584617472674067
+}

@@ -1,0 +1,21 @@
+rep	study	n	npos	within_study_auc	pooled_auc_after_omitting_test_study
+weighted	Bathini2026	3	3		0.8457142857142858
+weighted	Bernhardt2025	10	2	0.6875	0.8897058823529411
+weighted	Chong2018	1	1		0.8311111111111111
+weighted	Newey2019	8	4	0.75	0.8412698412698413
+weighted	Stopfer2022	13	0		0.8083333333333333
+unweighted_AA_min20	Bathini2026	3	3		0.4685714285714286
+unweighted_AA_min20	Bernhardt2025	10	2	0.5	0.6029411764705883
+unweighted_AA_min20	Chong2018	1	1		0.5466666666666666
+unweighted_AA_min20	Newey2019	8	4	0.875	0.6825396825396826
+unweighted_AA_min20	Stopfer2022	13	0		0.65
+C_AA_min20	Bathini2026	3	3		0.49142857142857144
+C_AA_min20	Bernhardt2025	10	2	1.0	0.4558823529411765
+C_AA_min20	Chong2018	1	1		0.68
+C_AA_min20	Newey2019	8	4	0.4375	0.8412698412698413
+C_AA_min20	Stopfer2022	13	0		0.75
+C_within_exact_allele	Bathini2026	3	3		0.7428571428571429
+C_within_exact_allele	Bernhardt2025	10	2	1.0	0.7647058823529411
+C_within_exact_allele	Chong2018	1	1		0.8177777777777777
+C_within_exact_allele	Newey2019	8	4	0.5625	0.9761904761904763
+C_within_exact_allele	Stopfer2022	13	0		0.825

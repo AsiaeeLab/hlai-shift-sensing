@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -25,21 +26,15 @@ def run(cfg: PathResolver | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     repo_cand = SCRIPT_DIR.parents[1] / "code" / "salvage" / "exp9_post_meeting_ablations_logos_hla.py"
-    canon_res = SCRIPT_DIR.parents[1] / "results" / "salvage" / "exp9_post_meeting"
-    if (out_dir / "summary.json").exists():
-        return json.loads((out_dir / "summary.json").read_text())
+    canon_res = SCRIPT_DIR.parent / "results" / "exp9_post_meeting"
     if canon_res.exists() and (canon_res / "summary.json").exists() and canon_res.resolve() != out_dir.resolve():
-        import shutil
         for fp in canon_res.iterdir():
             if fp.is_file():
                 shutil.copy2(fp, out_dir / fp.name)
         return json.loads((out_dir / "summary.json").read_text())
+    if (out_dir / "disjoint_genotype_overlap.csv").is_file() and (out_dir / "summary.json").is_file():
+        return json.loads((out_dir / "summary.json").read_text())
     if repo_cand.exists():
-        subprocess.run([sys.executable, str(repo_cand)], check=True)
-        if canon_res.resolve() != out_dir.resolve():
-            import shutil
-            for fp in canon_res.iterdir():
-                if fp.is_file():
-                    shutil.copy2(fp, out_dir / fp.name)
+        subprocess.run([sys.executable, str(repo_cand)], env={**os.environ, "SALVAGE_RESULTS": str(out_dir.parent)}, check=True)
         return json.loads((out_dir / "summary.json").read_text())
     raise FileNotFoundError(f"Missing Module 9 summary at {out_dir / 'summary.json'}")

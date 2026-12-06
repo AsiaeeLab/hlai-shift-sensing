@@ -3,20 +3,20 @@
     "single_allele_mean_anchor_jsd_bits": 0.5990140254463402,
     "donor_zero_shared_4digit_mean_anchor_jsd_bits": 0.360322616169308,
     "anchor_jsd_reduction_pct": 39.84738238794614,
+    "n_sharing_AB_or_KIR": 63,
+    "n_sharing_AB_supertype": 44,
     "n_zero_4digit_overlap_donor_pairs": 66,
-    "frac_zero_4digit_pairs_sharing_at_least_1_supertype": 0.9545454545454546,
-    "mean_shared_supertypes_among_zero_4digit_pairs": 1.803030303030303,
+    "frac_zero_4digit_pairs_sharing_at_least_1_supertype": 0.6666666666666666,
+    "mean_shared_supertypes_among_zero_4digit_pairs": 0.8787878787878788,
     "skmel28_supertypes": [
       "A03",
-      "B44",
-      "C1"
+      "B44"
     ],
     "bernhardt_train_supertypes": [
       "A02",
       "A03",
       "B07",
-      "B44",
-      "C2"
+      "B44"
     ],
     "skmel28_shared_supertypes_with_train": [
       "A03",
@@ -96,7 +96,7 @@
       "locus": "HLA-A",
       "mean_baseline_share_pct_all35": 75.2910957530558,
       "mean_dw_ifng_pp_n10": -6.7328715659443485,
-      "mean_dw_mapki_pp_n25": -0.7839595601195468,
+      "mean_dw_mapki_pp_n25": -0.7839595601195481,
       "max_dw_ifng_pp": -0.09895655332411712
     },
     {
@@ -110,14 +110,14 @@
       "locus": "HLA-C",
       "mean_baseline_share_pct_all35": 7.150816587196801,
       "mean_dw_ifng_pp_n10": 1.9703040148539142,
-      "mean_dw_mapki_pp_n25": -0.2112368164500827,
+      "mean_dw_mapki_pp_n25": -0.21123681645008266,
       "max_dw_ifng_pp": 6.748633515491953
     },
     {
       "locus": "Unassigned_gt500nM",
       "mean_baseline_share_pct_all35": 3.221015109857909,
       "mean_dw_ifng_pp_n10": -2.7025888026344527,
-      "mean_dw_mapki_pp_n25": -0.018997933711179013,
+      "mean_dw_mapki_pp_n25": -0.018997933711179027,
       "max_dw_ifng_pp": 0.620799034274082
     }
   ]

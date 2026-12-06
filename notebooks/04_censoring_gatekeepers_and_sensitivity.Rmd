@@ -131,7 +131,7 @@ Under intense IFN-$\gamma$ remodeling, down-regulated proliferative proteins (`H
 
 ```{python censoring-and-stoich}
 cens_all = pd.read_csv(res_path("exp3_inflammatory_routing", "censoring_bounds_all_programs.tsv"), sep="\t")
-cens_e2f = cens_all[cens_all["program"] == "E2F_TARGETS"][["background", "n_baseline_pairs", "n_surviving_pairs", "pair_attrition_fraction", "theta_survivor", "theta_lod_min_bound", "theta_lod_p01_bound", "theta_lod_p05_bound", "sign_identified_across_lod_bounds"]]
+cens_e2f = cens_all[cens_all["program"] == "E2F_TARGETS"][["background", "n_baseline_pairs", "n_surviving_pairs", "pair_attrition_fraction", "theta_survivor", "theta_lod_min_bound", "theta_per_run_min", "theta_lod_p01_bound", "theta_lod_p05_bound", "sign_identified_across_lod_bounds"]]
 sib_ba   = pd.read_csv(res_path("exp3_inflammatory_routing", "same_protein_hlab_vs_hlaa_siblings.tsv"), sep="\t")
 mol_t    = pd.read_csv(res_path("falsification_controls", "pdo_molar_heavy_chain_stoichiometry.tsv"), sep="\t")
 new_ext  = pd.read_csv(res_path("falsification_controls", "newey_external_hlab_sibling_validation.tsv"), sep="\t")
@@ -257,6 +257,7 @@ abl_10 = abl_t[(abl_t["mode"] == "Collective_Distribution_After_TopGene_Ablation
 step04_summary = {
     "uwb1289_e2f_attrition_frac": float(uwb_e2f["pair_attrition_fraction"]),
     "uwb1289_e2f_theta_survivor": float(uwb_e2f["theta_survivor"]),
+    "uwb1289_e2f_theta_per_run_min": float(uwb_e2f["theta_per_run_min"]),
     "uwb1289_e2f_theta_lod_min": float(uwb_e2f["theta_lod_min_bound"]),
     "tap2_sec61_sigpep_ret": float(tap2_sig["retention_n2_of_3"]),
     "tap2_sec61_cytosolic_ret": float(tap2_cyt["retention_n2_of_3"]),

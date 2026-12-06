@@ -1,0 +1,1262 @@
+model,tuning,restriction,comparison,pairs,wins,ties,auroc
+9mer yield and depth,corrected,union,pooled,250,168,0,0.672
+9mer yield and depth,corrected,union,within study,32,13,0,0.40625
+9mer yield and depth,corrected,union,across studies,218,155,0,0.7110091743119266
+9mer yield and depth,corrected,union,support matched,74,29,0,0.3918918918918919
+9mer yield and depth,corrected,union,same study and support,32,13,0,0.40625
+9mer yield and depth,corrected,union,both unchanged,42,0,0,0.0
+9mer yield and depth,corrected,union,both changed,32,29,0,0.90625
+9mer yield and depth,corrected,union,same Newey organoid,4,4,0,1.0
+9mer yield and depth,corrected,union,Bathini2026,0,0,0,
+9mer yield and depth,corrected,union,Bernhardt2025,16,0,0,0.0
+9mer yield and depth,corrected,union,Chong2018,0,0,0,
+9mer yield and depth,corrected,union,Newey2019,16,13,0,0.8125
+9mer yield and depth,corrected,union,Stopfer2022,0,0,0,
+9mer yield and depth,fixed C=0.1,union,pooled,250,150,0,0.6
+9mer yield and depth,fixed C=0.1,union,within study,32,29,0,0.90625
+9mer yield and depth,fixed C=0.1,union,across studies,218,121,0,0.555045871559633
+9mer yield and depth,fixed C=0.1,union,support matched,74,45,0,0.6081081081081081
+9mer yield and depth,fixed C=0.1,union,same study and support,32,29,0,0.90625
+9mer yield and depth,fixed C=0.1,union,both unchanged,42,16,0,0.38095238095238093
+9mer yield and depth,fixed C=0.1,union,both changed,32,29,0,0.90625
+9mer yield and depth,fixed C=0.1,union,same Newey organoid,4,4,0,1.0
+9mer yield and depth,fixed C=0.1,union,Bathini2026,0,0,0,
+9mer yield and depth,fixed C=0.1,union,Bernhardt2025,16,16,0,1.0
+9mer yield and depth,fixed C=0.1,union,Chong2018,0,0,0,
+9mer yield and depth,fixed C=0.1,union,Newey2019,16,13,0,0.8125
+9mer yield and depth,fixed C=0.1,union,Stopfer2022,0,0,0,
+9mer yield and depth,historical,union,pooled,250,168,0,0.672
+9mer yield and depth,historical,union,within study,32,13,0,0.40625
+9mer yield and depth,historical,union,across studies,218,155,0,0.7110091743119266
+9mer yield and depth,historical,union,support matched,74,29,0,0.3918918918918919
+9mer yield and depth,historical,union,same study and support,32,13,0,0.40625
+9mer yield and depth,historical,union,both unchanged,42,0,0,0.0
+9mer yield and depth,historical,union,both changed,32,29,0,0.90625
+9mer yield and depth,historical,union,same Newey organoid,4,4,0,1.0
+9mer yield and depth,historical,union,Bathini2026,0,0,0,
+9mer yield and depth,historical,union,Bernhardt2025,16,0,0,0.0
+9mer yield and depth,historical,union,Chong2018,0,0,0,
+9mer yield and depth,historical,union,Newey2019,16,13,0,0.8125
+9mer yield and depth,historical,union,Stopfer2022,0,0,0,
+AA pooled,corrected,union,pooled,250,121,0,0.484
+AA pooled,corrected,union,within study,32,15,0,0.46875
+AA pooled,corrected,union,across studies,218,106,0,0.48623853211009177
+AA pooled,corrected,union,support matched,74,29,0,0.3918918918918919
+AA pooled,corrected,union,same study and support,32,15,0,0.46875
+AA pooled,corrected,union,both unchanged,42,8,0,0.19047619047619047
+AA pooled,corrected,union,both changed,32,21,0,0.65625
+AA pooled,corrected,union,same Newey organoid,4,2,0,0.5
+AA pooled,corrected,union,Bathini2026,0,0,0,
+AA pooled,corrected,union,Bernhardt2025,16,8,0,0.5
+AA pooled,corrected,union,Chong2018,0,0,0,
+AA pooled,corrected,union,Newey2019,16,7,0,0.4375
+AA pooled,corrected,union,Stopfer2022,0,0,0,
+AA pooled,fixed C=0.1,union,pooled,250,128,0,0.512
+AA pooled,fixed C=0.1,union,within study,32,14,0,0.4375
+AA pooled,fixed C=0.1,union,across studies,218,114,0,0.5229357798165137
+AA pooled,fixed C=0.1,union,support matched,74,27,0,0.36486486486486486
+AA pooled,fixed C=0.1,union,same study and support,32,14,0,0.4375
+AA pooled,fixed C=0.1,union,both unchanged,42,8,0,0.19047619047619047
+AA pooled,fixed C=0.1,union,both changed,32,19,0,0.59375
+AA pooled,fixed C=0.1,union,same Newey organoid,4,2,0,0.5
+AA pooled,fixed C=0.1,union,Bathini2026,0,0,0,
+AA pooled,fixed C=0.1,union,Bernhardt2025,16,8,0,0.5
+AA pooled,fixed C=0.1,union,Chong2018,0,0,0,
+AA pooled,fixed C=0.1,union,Newey2019,16,6,0,0.375
+AA pooled,fixed C=0.1,union,Stopfer2022,0,0,0,
+AA pooled,historical,union,pooled,250,99,0,0.396
+AA pooled,historical,union,within study,32,15,0,0.46875
+AA pooled,historical,union,across studies,218,84,0,0.3853211009174312
+AA pooled,historical,union,support matched,74,26,0,0.35135135135135137
+AA pooled,historical,union,same study and support,32,15,0,0.46875
+AA pooled,historical,union,both unchanged,42,8,0,0.19047619047619047
+AA pooled,historical,union,both changed,32,18,0,0.5625
+AA pooled,historical,union,same Newey organoid,4,2,0,0.5
+AA pooled,historical,union,Bathini2026,0,0,0,
+AA pooled,historical,union,Bernhardt2025,16,8,0,0.5
+AA pooled,historical,union,Chong2018,0,0,0,
+AA pooled,historical,union,Newey2019,16,7,0,0.4375
+AA pooled,historical,union,Stopfer2022,0,0,0,
+Conditional A/B/C,corrected,shared in both arms,pooled,250,230,0,0.92
+Conditional A/B/C,corrected,shared in both arms,within study,32,29,0,0.90625
+Conditional A/B/C,corrected,shared in both arms,across studies,218,201,0,0.9220183486238532
+Conditional A/B/C,corrected,shared in both arms,support matched,74,63,0,0.8513513513513513
+Conditional A/B/C,corrected,shared in both arms,same study and support,32,29,0,0.90625
+Conditional A/B/C,corrected,shared in both arms,both unchanged,42,39,0,0.9285714285714286
+Conditional A/B/C,corrected,shared in both arms,both changed,32,24,0,0.75
+Conditional A/B/C,corrected,shared in both arms,same Newey organoid,4,3,0,0.75
+Conditional A/B/C,corrected,shared in both arms,Bathini2026,0,0,0,
+Conditional A/B/C,corrected,shared in both arms,Bernhardt2025,16,16,0,1.0
+Conditional A/B/C,corrected,shared in both arms,Chong2018,0,0,0,
+Conditional A/B/C,corrected,shared in both arms,Newey2019,16,13,0,0.8125
+Conditional A/B/C,corrected,shared in both arms,Stopfer2022,0,0,0,
+Conditional A/B/C,corrected,union,pooled,250,230,0,0.92
+Conditional A/B/C,corrected,union,within study,32,29,0,0.90625
+Conditional A/B/C,corrected,union,across studies,218,201,0,0.9220183486238532
+Conditional A/B/C,corrected,union,support matched,74,63,0,0.8513513513513513
+Conditional A/B/C,corrected,union,same study and support,32,29,0,0.90625
+Conditional A/B/C,corrected,union,both unchanged,42,34,0,0.8095238095238095
+Conditional A/B/C,corrected,union,both changed,32,29,0,0.90625
+Conditional A/B/C,corrected,union,same Newey organoid,4,3,0,0.75
+Conditional A/B/C,corrected,union,Bathini2026,0,0,0,
+Conditional A/B/C,corrected,union,Bernhardt2025,16,16,0,1.0
+Conditional A/B/C,corrected,union,Chong2018,0,0,0,
+Conditional A/B/C,corrected,union,Newey2019,16,13,0,0.8125
+Conditional A/B/C,corrected,union,Stopfer2022,0,0,0,
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,pooled,250,149,0,0.596
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,within study,32,19,0,0.59375
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,across studies,218,130,0,0.5963302752293578
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,support matched,74,29,0,0.3918918918918919
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,same study and support,32,19,0,0.59375
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,both unchanged,42,14,0,0.3333333333333333
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,both changed,32,15,0,0.46875
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,same Newey organoid,4,4,0,1.0
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,Bernhardt2025,16,8,0,0.5
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,Newey2019,16,11,0,0.6875
+Conditional A/B/C,corrected,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+Conditional A/B/C,corrected,unseen sequences,pooled,250,194,0,0.776
+Conditional A/B/C,corrected,unseen sequences,within study,32,30,0,0.9375
+Conditional A/B/C,corrected,unseen sequences,across studies,218,164,0,0.7522935779816514
+Conditional A/B/C,corrected,unseen sequences,support matched,74,52,0,0.7027027027027027
+Conditional A/B/C,corrected,unseen sequences,same study and support,32,30,0,0.9375
+Conditional A/B/C,corrected,unseen sequences,both unchanged,42,32,0,0.7619047619047619
+Conditional A/B/C,corrected,unseen sequences,both changed,32,20,0,0.625
+Conditional A/B/C,corrected,unseen sequences,same Newey organoid,4,4,0,1.0
+Conditional A/B/C,corrected,unseen sequences,Bathini2026,0,0,0,
+Conditional A/B/C,corrected,unseen sequences,Bernhardt2025,16,14,0,0.875
+Conditional A/B/C,corrected,unseen sequences,Chong2018,0,0,0,
+Conditional A/B/C,corrected,unseen sequences,Newey2019,16,16,0,1.0
+Conditional A/B/C,corrected,unseen sequences,Stopfer2022,0,0,0,
+Conditional A/B/C,corrected,unseen source genes,pooled,250,163,0,0.652
+Conditional A/B/C,corrected,unseen source genes,within study,32,18,0,0.5625
+Conditional A/B/C,corrected,unseen source genes,across studies,218,145,0,0.6651376146788991
+Conditional A/B/C,corrected,unseen source genes,support matched,74,35,0,0.47297297297297297
+Conditional A/B/C,corrected,unseen source genes,same study and support,32,18,0,0.5625
+Conditional A/B/C,corrected,unseen source genes,both unchanged,42,22,0,0.5238095238095238
+Conditional A/B/C,corrected,unseen source genes,both changed,32,13,0,0.40625
+Conditional A/B/C,corrected,unseen source genes,same Newey organoid,4,2,0,0.5
+Conditional A/B/C,corrected,unseen source genes,Bathini2026,0,0,0,
+Conditional A/B/C,corrected,unseen source genes,Bernhardt2025,16,9,0,0.5625
+Conditional A/B/C,corrected,unseen source genes,Chong2018,0,0,0,
+Conditional A/B/C,corrected,unseen source genes,Newey2019,16,9,0,0.5625
+Conditional A/B/C,corrected,unseen source genes,Stopfer2022,0,0,0,
+Conditional A/B/C,fixed C=0.1,shared in both arms,pooled,250,229,0,0.916
+Conditional A/B/C,fixed C=0.1,shared in both arms,within study,32,29,0,0.90625
+Conditional A/B/C,fixed C=0.1,shared in both arms,across studies,218,200,0,0.9174311926605505
+Conditional A/B/C,fixed C=0.1,shared in both arms,support matched,74,62,0,0.8378378378378378
+Conditional A/B/C,fixed C=0.1,shared in both arms,same study and support,32,29,0,0.90625
+Conditional A/B/C,fixed C=0.1,shared in both arms,both unchanged,42,39,0,0.9285714285714286
+Conditional A/B/C,fixed C=0.1,shared in both arms,both changed,32,23,0,0.71875
+Conditional A/B/C,fixed C=0.1,shared in both arms,same Newey organoid,4,3,0,0.75
+Conditional A/B/C,fixed C=0.1,shared in both arms,Bathini2026,0,0,0,
+Conditional A/B/C,fixed C=0.1,shared in both arms,Bernhardt2025,16,16,0,1.0
+Conditional A/B/C,fixed C=0.1,shared in both arms,Chong2018,0,0,0,
+Conditional A/B/C,fixed C=0.1,shared in both arms,Newey2019,16,13,0,0.8125
+Conditional A/B/C,fixed C=0.1,shared in both arms,Stopfer2022,0,0,0,
+Conditional A/B/C,fixed C=0.1,union,pooled,250,236,0,0.944
+Conditional A/B/C,fixed C=0.1,union,within study,32,29,0,0.90625
+Conditional A/B/C,fixed C=0.1,union,across studies,218,207,0,0.9495412844036697
+Conditional A/B/C,fixed C=0.1,union,support matched,74,67,0,0.9054054054054054
+Conditional A/B/C,fixed C=0.1,union,same study and support,32,29,0,0.90625
+Conditional A/B/C,fixed C=0.1,union,both unchanged,42,39,0,0.9285714285714286
+Conditional A/B/C,fixed C=0.1,union,both changed,32,28,0,0.875
+Conditional A/B/C,fixed C=0.1,union,same Newey organoid,4,3,0,0.75
+Conditional A/B/C,fixed C=0.1,union,Bathini2026,0,0,0,
+Conditional A/B/C,fixed C=0.1,union,Bernhardt2025,16,16,0,1.0
+Conditional A/B/C,fixed C=0.1,union,Chong2018,0,0,0,
+Conditional A/B/C,fixed C=0.1,union,Newey2019,16,13,0,0.8125
+Conditional A/B/C,fixed C=0.1,union,Stopfer2022,0,0,0,
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,pooled,250,142,0,0.568
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,within study,32,19,0,0.59375
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,across studies,218,123,0,0.5642201834862385
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,support matched,74,33,0,0.44594594594594594
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,same study and support,32,19,0,0.59375
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,both unchanged,42,18,0,0.42857142857142855
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,both changed,32,15,0,0.46875
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,same Newey organoid,4,4,0,1.0
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,Bernhardt2025,16,8,0,0.5
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,Newey2019,16,11,0,0.6875
+Conditional A/B/C,fixed C=0.1,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+Conditional A/B/C,fixed C=0.1,unseen sequences,pooled,250,202,0,0.808
+Conditional A/B/C,fixed C=0.1,unseen sequences,within study,32,30,0,0.9375
+Conditional A/B/C,fixed C=0.1,unseen sequences,across studies,218,172,0,0.7889908256880734
+Conditional A/B/C,fixed C=0.1,unseen sequences,support matched,74,57,0,0.7702702702702703
+Conditional A/B/C,fixed C=0.1,unseen sequences,same study and support,32,30,0,0.9375
+Conditional A/B/C,fixed C=0.1,unseen sequences,both unchanged,42,37,0,0.8809523809523809
+Conditional A/B/C,fixed C=0.1,unseen sequences,both changed,32,20,0,0.625
+Conditional A/B/C,fixed C=0.1,unseen sequences,same Newey organoid,4,4,0,1.0
+Conditional A/B/C,fixed C=0.1,unseen sequences,Bathini2026,0,0,0,
+Conditional A/B/C,fixed C=0.1,unseen sequences,Bernhardt2025,16,14,0,0.875
+Conditional A/B/C,fixed C=0.1,unseen sequences,Chong2018,0,0,0,
+Conditional A/B/C,fixed C=0.1,unseen sequences,Newey2019,16,16,0,1.0
+Conditional A/B/C,fixed C=0.1,unseen sequences,Stopfer2022,0,0,0,
+Conditional A/B/C,fixed C=0.1,unseen source genes,pooled,250,136,0,0.544
+Conditional A/B/C,fixed C=0.1,unseen source genes,within study,32,17,0,0.53125
+Conditional A/B/C,fixed C=0.1,unseen source genes,across studies,218,119,0,0.5458715596330275
+Conditional A/B/C,fixed C=0.1,unseen source genes,support matched,74,34,0,0.4594594594594595
+Conditional A/B/C,fixed C=0.1,unseen source genes,same study and support,32,17,0,0.53125
+Conditional A/B/C,fixed C=0.1,unseen source genes,both unchanged,42,21,0,0.5
+Conditional A/B/C,fixed C=0.1,unseen source genes,both changed,32,13,0,0.40625
+Conditional A/B/C,fixed C=0.1,unseen source genes,same Newey organoid,4,2,0,0.5
+Conditional A/B/C,fixed C=0.1,unseen source genes,Bathini2026,0,0,0,
+Conditional A/B/C,fixed C=0.1,unseen source genes,Bernhardt2025,16,8,0,0.5
+Conditional A/B/C,fixed C=0.1,unseen source genes,Chong2018,0,0,0,
+Conditional A/B/C,fixed C=0.1,unseen source genes,Newey2019,16,9,0,0.5625
+Conditional A/B/C,fixed C=0.1,unseen source genes,Stopfer2022,0,0,0,
+Conditional A/B/C,historical,shared in both arms,pooled,250,230,0,0.92
+Conditional A/B/C,historical,shared in both arms,within study,32,29,0,0.90625
+Conditional A/B/C,historical,shared in both arms,across studies,218,201,0,0.9220183486238532
+Conditional A/B/C,historical,shared in both arms,support matched,74,64,0,0.8648648648648649
+Conditional A/B/C,historical,shared in both arms,same study and support,32,29,0,0.90625
+Conditional A/B/C,historical,shared in both arms,both unchanged,42,40,0,0.9523809523809523
+Conditional A/B/C,historical,shared in both arms,both changed,32,24,0,0.75
+Conditional A/B/C,historical,shared in both arms,same Newey organoid,4,3,0,0.75
+Conditional A/B/C,historical,shared in both arms,Bathini2026,0,0,0,
+Conditional A/B/C,historical,shared in both arms,Bernhardt2025,16,16,0,1.0
+Conditional A/B/C,historical,shared in both arms,Chong2018,0,0,0,
+Conditional A/B/C,historical,shared in both arms,Newey2019,16,13,0,0.8125
+Conditional A/B/C,historical,shared in both arms,Stopfer2022,0,0,0,
+Conditional A/B/C,historical,union,pooled,250,231,0,0.924
+Conditional A/B/C,historical,union,within study,32,29,0,0.90625
+Conditional A/B/C,historical,union,across studies,218,202,0,0.926605504587156
+Conditional A/B/C,historical,union,support matched,74,63,0,0.8513513513513513
+Conditional A/B/C,historical,union,same study and support,32,29,0,0.90625
+Conditional A/B/C,historical,union,both unchanged,42,34,0,0.8095238095238095
+Conditional A/B/C,historical,union,both changed,32,29,0,0.90625
+Conditional A/B/C,historical,union,same Newey organoid,4,3,0,0.75
+Conditional A/B/C,historical,union,Bathini2026,0,0,0,
+Conditional A/B/C,historical,union,Bernhardt2025,16,16,0,1.0
+Conditional A/B/C,historical,union,Chong2018,0,0,0,
+Conditional A/B/C,historical,union,Newey2019,16,13,0,0.8125
+Conditional A/B/C,historical,union,Stopfer2022,0,0,0,
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,pooled,250,140,0,0.56
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,within study,32,19,0,0.59375
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,across studies,218,121,0,0.555045871559633
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,support matched,74,29,0,0.3918918918918919
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,same study and support,32,19,0,0.59375
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,both unchanged,42,14,0,0.3333333333333333
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,both changed,32,15,0,0.46875
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,same Newey organoid,4,4,0,1.0
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,Bernhardt2025,16,8,0,0.5
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,Newey2019,16,11,0,0.6875
+Conditional A/B/C,historical,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+Conditional A/B/C,historical,unseen sequences,pooled,250,188,0,0.752
+Conditional A/B/C,historical,unseen sequences,within study,32,30,0,0.9375
+Conditional A/B/C,historical,unseen sequences,across studies,218,158,0,0.7247706422018348
+Conditional A/B/C,historical,unseen sequences,support matched,74,52,0,0.7027027027027027
+Conditional A/B/C,historical,unseen sequences,same study and support,32,30,0,0.9375
+Conditional A/B/C,historical,unseen sequences,both unchanged,42,32,0,0.7619047619047619
+Conditional A/B/C,historical,unseen sequences,both changed,32,20,0,0.625
+Conditional A/B/C,historical,unseen sequences,same Newey organoid,4,4,0,1.0
+Conditional A/B/C,historical,unseen sequences,Bathini2026,0,0,0,
+Conditional A/B/C,historical,unseen sequences,Bernhardt2025,16,14,0,0.875
+Conditional A/B/C,historical,unseen sequences,Chong2018,0,0,0,
+Conditional A/B/C,historical,unseen sequences,Newey2019,16,16,0,1.0
+Conditional A/B/C,historical,unseen sequences,Stopfer2022,0,0,0,
+Conditional A/B/C,historical,unseen source genes,pooled,250,147,0,0.588
+Conditional A/B/C,historical,unseen source genes,within study,32,18,0,0.5625
+Conditional A/B/C,historical,unseen source genes,across studies,218,129,0,0.591743119266055
+Conditional A/B/C,historical,unseen source genes,support matched,74,35,0,0.47297297297297297
+Conditional A/B/C,historical,unseen source genes,same study and support,32,18,0,0.5625
+Conditional A/B/C,historical,unseen source genes,both unchanged,42,22,0,0.5238095238095238
+Conditional A/B/C,historical,unseen source genes,both changed,32,13,0,0.40625
+Conditional A/B/C,historical,unseen source genes,same Newey organoid,4,2,0,0.5
+Conditional A/B/C,historical,unseen source genes,Bathini2026,0,0,0,
+Conditional A/B/C,historical,unseen source genes,Bernhardt2025,16,9,0,0.5625
+Conditional A/B/C,historical,unseen source genes,Chong2018,0,0,0,
+Conditional A/B/C,historical,unseen source genes,Newey2019,16,9,0,0.5625
+Conditional A/B/C,historical,unseen source genes,Stopfer2022,0,0,0,
+Exact identity IL,corrected,union,pooled,250,137,0,0.548
+Exact identity IL,corrected,union,within study,32,14,0,0.4375
+Exact identity IL,corrected,union,across studies,218,123,0,0.5642201834862385
+Exact identity IL,corrected,union,support matched,74,33,0,0.44594594594594594
+Exact identity IL,corrected,union,same study and support,32,14,0,0.4375
+Exact identity IL,corrected,union,both unchanged,42,20,0,0.47619047619047616
+Exact identity IL,corrected,union,both changed,32,13,0,0.40625
+Exact identity IL,corrected,union,same Newey organoid,4,1,0,0.25
+Exact identity IL,corrected,union,Bathini2026,0,0,0,
+Exact identity IL,corrected,union,Bernhardt2025,16,8,0,0.5
+Exact identity IL,corrected,union,Chong2018,0,0,0,
+Exact identity IL,corrected,union,Newey2019,16,6,0,0.375
+Exact identity IL,corrected,union,Stopfer2022,0,0,0,
+Exact identity IL,fixed C=0.1,union,pooled,250,134,0,0.536
+Exact identity IL,fixed C=0.1,union,within study,32,14,0,0.4375
+Exact identity IL,fixed C=0.1,union,across studies,218,120,0,0.5504587155963303
+Exact identity IL,fixed C=0.1,union,support matched,74,33,0,0.44594594594594594
+Exact identity IL,fixed C=0.1,union,same study and support,32,14,0,0.4375
+Exact identity IL,fixed C=0.1,union,both unchanged,42,20,0,0.47619047619047616
+Exact identity IL,fixed C=0.1,union,both changed,32,13,0,0.40625
+Exact identity IL,fixed C=0.1,union,same Newey organoid,4,1,0,0.25
+Exact identity IL,fixed C=0.1,union,Bathini2026,0,0,0,
+Exact identity IL,fixed C=0.1,union,Bernhardt2025,16,8,0,0.5
+Exact identity IL,fixed C=0.1,union,Chong2018,0,0,0,
+Exact identity IL,fixed C=0.1,union,Newey2019,16,6,0,0.375
+Exact identity IL,fixed C=0.1,union,Stopfer2022,0,0,0,
+Exact identity IL,historical,union,pooled,250,165,0,0.66
+Exact identity IL,historical,union,within study,32,14,0,0.4375
+Exact identity IL,historical,union,across studies,218,151,0,0.6926605504587156
+Exact identity IL,historical,union,support matched,74,35,0,0.47297297297297297
+Exact identity IL,historical,union,same study and support,32,14,0,0.4375
+Exact identity IL,historical,union,both unchanged,42,22,0,0.5238095238095238
+Exact identity IL,historical,union,both changed,32,13,0,0.40625
+Exact identity IL,historical,union,same Newey organoid,4,1,0,0.25
+Exact identity IL,historical,union,Bathini2026,0,0,0,
+Exact identity IL,historical,union,Bernhardt2025,16,8,0,0.5
+Exact identity IL,historical,union,Chong2018,0,0,0,
+Exact identity IL,historical,union,Newey2019,16,6,0,0.375
+Exact identity IL,historical,union,Stopfer2022,0,0,0,
+Full P1-P9,corrected,shared in both arms,pooled,250,150,0,0.6
+Full P1-P9,corrected,shared in both arms,within study,32,24,0,0.75
+Full P1-P9,corrected,shared in both arms,across studies,218,126,0,0.5779816513761468
+Full P1-P9,corrected,shared in both arms,support matched,74,50,0,0.6756756756756757
+Full P1-P9,corrected,shared in both arms,same study and support,32,24,0,0.75
+Full P1-P9,corrected,shared in both arms,both unchanged,42,38,0,0.9047619047619048
+Full P1-P9,corrected,shared in both arms,both changed,32,12,0,0.375
+Full P1-P9,corrected,shared in both arms,same Newey organoid,4,2,0,0.5
+Full P1-P9,corrected,shared in both arms,Bathini2026,0,0,0,
+Full P1-P9,corrected,shared in both arms,Bernhardt2025,16,16,0,1.0
+Full P1-P9,corrected,shared in both arms,Chong2018,0,0,0,
+Full P1-P9,corrected,shared in both arms,Newey2019,16,8,0,0.5
+Full P1-P9,corrected,shared in both arms,Stopfer2022,0,0,0,
+Full P1-P9,corrected,union,pooled,250,120,0,0.48
+Full P1-P9,corrected,union,within study,32,24,0,0.75
+Full P1-P9,corrected,union,across studies,218,96,0,0.44036697247706424
+Full P1-P9,corrected,union,support matched,74,50,0,0.6756756756756757
+Full P1-P9,corrected,union,same study and support,32,24,0,0.75
+Full P1-P9,corrected,union,both unchanged,42,38,0,0.9047619047619048
+Full P1-P9,corrected,union,both changed,32,12,0,0.375
+Full P1-P9,corrected,union,same Newey organoid,4,2,0,0.5
+Full P1-P9,corrected,union,Bathini2026,0,0,0,
+Full P1-P9,corrected,union,Bernhardt2025,16,16,0,1.0
+Full P1-P9,corrected,union,Chong2018,0,0,0,
+Full P1-P9,corrected,union,Newey2019,16,8,0,0.5
+Full P1-P9,corrected,union,Stopfer2022,0,0,0,
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,pooled,250,84,0,0.336
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,within study,32,18,0,0.5625
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,across studies,218,66,0,0.30275229357798167
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,support matched,74,29,0,0.3918918918918919
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,same study and support,32,18,0,0.5625
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,both unchanged,42,17,0,0.40476190476190477
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,both changed,32,12,0,0.375
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,same Newey organoid,4,2,0,0.5
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,Bernhardt2025,16,10,0,0.625
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,Newey2019,16,8,0,0.5
+Full P1-P9,corrected,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+Full P1-P9,corrected,unseen sequences,pooled,250,113,0,0.452
+Full P1-P9,corrected,unseen sequences,within study,32,24,0,0.75
+Full P1-P9,corrected,unseen sequences,across studies,218,89,0,0.40825688073394495
+Full P1-P9,corrected,unseen sequences,support matched,74,45,0,0.6081081081081081
+Full P1-P9,corrected,unseen sequences,same study and support,32,24,0,0.75
+Full P1-P9,corrected,unseen sequences,both unchanged,42,32,0,0.7619047619047619
+Full P1-P9,corrected,unseen sequences,both changed,32,13,0,0.40625
+Full P1-P9,corrected,unseen sequences,same Newey organoid,4,2,0,0.5
+Full P1-P9,corrected,unseen sequences,Bathini2026,0,0,0,
+Full P1-P9,corrected,unseen sequences,Bernhardt2025,16,15,0,0.9375
+Full P1-P9,corrected,unseen sequences,Chong2018,0,0,0,
+Full P1-P9,corrected,unseen sequences,Newey2019,16,9,0,0.5625
+Full P1-P9,corrected,unseen sequences,Stopfer2022,0,0,0,
+Full P1-P9,corrected,unseen source genes,pooled,250,101,0,0.404
+Full P1-P9,corrected,unseen source genes,within study,32,21,0,0.65625
+Full P1-P9,corrected,unseen source genes,across studies,218,80,0,0.3669724770642202
+Full P1-P9,corrected,unseen source genes,support matched,74,41,0,0.5540540540540541
+Full P1-P9,corrected,unseen source genes,same study and support,32,21,0,0.65625
+Full P1-P9,corrected,unseen source genes,both unchanged,42,30,0,0.7142857142857143
+Full P1-P9,corrected,unseen source genes,both changed,32,11,0,0.34375
+Full P1-P9,corrected,unseen source genes,same Newey organoid,4,2,0,0.5
+Full P1-P9,corrected,unseen source genes,Bathini2026,0,0,0,
+Full P1-P9,corrected,unseen source genes,Bernhardt2025,16,14,0,0.875
+Full P1-P9,corrected,unseen source genes,Chong2018,0,0,0,
+Full P1-P9,corrected,unseen source genes,Newey2019,16,7,0,0.4375
+Full P1-P9,corrected,unseen source genes,Stopfer2022,0,0,0,
+Full P1-P9,fixed C=0.1,shared in both arms,pooled,250,134,0,0.536
+Full P1-P9,fixed C=0.1,shared in both arms,within study,32,25,0,0.78125
+Full P1-P9,fixed C=0.1,shared in both arms,across studies,218,109,0,0.5
+Full P1-P9,fixed C=0.1,shared in both arms,support matched,74,51,0,0.6891891891891891
+Full P1-P9,fixed C=0.1,shared in both arms,same study and support,32,25,0,0.78125
+Full P1-P9,fixed C=0.1,shared in both arms,both unchanged,42,38,0,0.9047619047619048
+Full P1-P9,fixed C=0.1,shared in both arms,both changed,32,13,0,0.40625
+Full P1-P9,fixed C=0.1,shared in both arms,same Newey organoid,4,3,0,0.75
+Full P1-P9,fixed C=0.1,shared in both arms,Bathini2026,0,0,0,
+Full P1-P9,fixed C=0.1,shared in both arms,Bernhardt2025,16,16,0,1.0
+Full P1-P9,fixed C=0.1,shared in both arms,Chong2018,0,0,0,
+Full P1-P9,fixed C=0.1,shared in both arms,Newey2019,16,9,0,0.5625
+Full P1-P9,fixed C=0.1,shared in both arms,Stopfer2022,0,0,0,
+Full P1-P9,fixed C=0.1,union,pooled,250,128,0,0.512
+Full P1-P9,fixed C=0.1,union,within study,32,24,0,0.75
+Full P1-P9,fixed C=0.1,union,across studies,218,104,0,0.47706422018348627
+Full P1-P9,fixed C=0.1,union,support matched,74,52,0,0.7027027027027027
+Full P1-P9,fixed C=0.1,union,same study and support,32,24,0,0.75
+Full P1-P9,fixed C=0.1,union,both unchanged,42,40,0,0.9523809523809523
+Full P1-P9,fixed C=0.1,union,both changed,32,12,0,0.375
+Full P1-P9,fixed C=0.1,union,same Newey organoid,4,2,0,0.5
+Full P1-P9,fixed C=0.1,union,Bathini2026,0,0,0,
+Full P1-P9,fixed C=0.1,union,Bernhardt2025,16,16,0,1.0
+Full P1-P9,fixed C=0.1,union,Chong2018,0,0,0,
+Full P1-P9,fixed C=0.1,union,Newey2019,16,8,0,0.5
+Full P1-P9,fixed C=0.1,union,Stopfer2022,0,0,0,
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,pooled,250,90,0,0.36
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,within study,32,17,0,0.53125
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,across studies,218,73,0,0.3348623853211009
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,support matched,74,33,0,0.44594594594594594
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,same study and support,32,17,0,0.53125
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,both unchanged,42,21,0,0.5
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,both changed,32,12,0,0.375
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,same Newey organoid,4,2,0,0.5
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,Bernhardt2025,16,9,0,0.5625
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,Newey2019,16,8,0,0.5
+Full P1-P9,fixed C=0.1,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+Full P1-P9,fixed C=0.1,unseen sequences,pooled,250,112,0,0.448
+Full P1-P9,fixed C=0.1,unseen sequences,within study,32,23,0,0.71875
+Full P1-P9,fixed C=0.1,unseen sequences,across studies,218,89,0,0.40825688073394495
+Full P1-P9,fixed C=0.1,unseen sequences,support matched,74,39,0,0.527027027027027
+Full P1-P9,fixed C=0.1,unseen sequences,same study and support,32,23,0,0.71875
+Full P1-P9,fixed C=0.1,unseen sequences,both unchanged,42,26,0,0.6190476190476191
+Full P1-P9,fixed C=0.1,unseen sequences,both changed,32,13,0,0.40625
+Full P1-P9,fixed C=0.1,unseen sequences,same Newey organoid,4,2,0,0.5
+Full P1-P9,fixed C=0.1,unseen sequences,Bathini2026,0,0,0,
+Full P1-P9,fixed C=0.1,unseen sequences,Bernhardt2025,16,14,0,0.875
+Full P1-P9,fixed C=0.1,unseen sequences,Chong2018,0,0,0,
+Full P1-P9,fixed C=0.1,unseen sequences,Newey2019,16,9,0,0.5625
+Full P1-P9,fixed C=0.1,unseen sequences,Stopfer2022,0,0,0,
+Full P1-P9,fixed C=0.1,unseen source genes,pooled,250,102,0,0.408
+Full P1-P9,fixed C=0.1,unseen source genes,within study,32,17,0,0.53125
+Full P1-P9,fixed C=0.1,unseen source genes,across studies,218,85,0,0.38990825688073394
+Full P1-P9,fixed C=0.1,unseen source genes,support matched,74,36,0,0.4864864864864865
+Full P1-P9,fixed C=0.1,unseen source genes,same study and support,32,17,0,0.53125
+Full P1-P9,fixed C=0.1,unseen source genes,both unchanged,42,25,0,0.5952380952380952
+Full P1-P9,fixed C=0.1,unseen source genes,both changed,32,11,0,0.34375
+Full P1-P9,fixed C=0.1,unseen source genes,same Newey organoid,4,2,0,0.5
+Full P1-P9,fixed C=0.1,unseen source genes,Bathini2026,0,0,0,
+Full P1-P9,fixed C=0.1,unseen source genes,Bernhardt2025,16,10,0,0.625
+Full P1-P9,fixed C=0.1,unseen source genes,Chong2018,0,0,0,
+Full P1-P9,fixed C=0.1,unseen source genes,Newey2019,16,7,0,0.4375
+Full P1-P9,fixed C=0.1,unseen source genes,Stopfer2022,0,0,0,
+Full P1-P9,historical,shared in both arms,pooled,250,201,0,0.804
+Full P1-P9,historical,shared in both arms,within study,32,24,0,0.75
+Full P1-P9,historical,shared in both arms,across studies,218,177,0,0.8119266055045872
+Full P1-P9,historical,shared in both arms,support matched,74,54,0,0.7297297297297297
+Full P1-P9,historical,shared in both arms,same study and support,32,24,0,0.75
+Full P1-P9,historical,shared in both arms,both unchanged,42,38,0,0.9047619047619048
+Full P1-P9,historical,shared in both arms,both changed,32,16,0,0.5
+Full P1-P9,historical,shared in both arms,same Newey organoid,4,2,0,0.5
+Full P1-P9,historical,shared in both arms,Bathini2026,0,0,0,
+Full P1-P9,historical,shared in both arms,Bernhardt2025,16,16,0,1.0
+Full P1-P9,historical,shared in both arms,Chong2018,0,0,0,
+Full P1-P9,historical,shared in both arms,Newey2019,16,8,0,0.5
+Full P1-P9,historical,shared in both arms,Stopfer2022,0,0,0,
+Full P1-P9,historical,union,pooled,250,197,0,0.788
+Full P1-P9,historical,union,within study,32,24,0,0.75
+Full P1-P9,historical,union,across studies,218,173,0,0.7935779816513762
+Full P1-P9,historical,union,support matched,74,57,0,0.7702702702702703
+Full P1-P9,historical,union,same study and support,32,24,0,0.75
+Full P1-P9,historical,union,both unchanged,42,37,0,0.8809523809523809
+Full P1-P9,historical,union,both changed,32,20,0,0.625
+Full P1-P9,historical,union,same Newey organoid,4,2,0,0.5
+Full P1-P9,historical,union,Bathini2026,0,0,0,
+Full P1-P9,historical,union,Bernhardt2025,16,16,0,1.0
+Full P1-P9,historical,union,Chong2018,0,0,0,
+Full P1-P9,historical,union,Newey2019,16,8,0,0.5
+Full P1-P9,historical,union,Stopfer2022,0,0,0,
+Full P1-P9,historical,unseen all mapped genes and IL sequences,pooled,250,108,0,0.432
+Full P1-P9,historical,unseen all mapped genes and IL sequences,within study,32,17,0,0.53125
+Full P1-P9,historical,unseen all mapped genes and IL sequences,across studies,218,91,0,0.41743119266055045
+Full P1-P9,historical,unseen all mapped genes and IL sequences,support matched,74,33,0,0.44594594594594594
+Full P1-P9,historical,unseen all mapped genes and IL sequences,same study and support,32,17,0,0.53125
+Full P1-P9,historical,unseen all mapped genes and IL sequences,both unchanged,42,18,0,0.42857142857142855
+Full P1-P9,historical,unseen all mapped genes and IL sequences,both changed,32,15,0,0.46875
+Full P1-P9,historical,unseen all mapped genes and IL sequences,same Newey organoid,4,2,0,0.5
+Full P1-P9,historical,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+Full P1-P9,historical,unseen all mapped genes and IL sequences,Bernhardt2025,16,9,0,0.5625
+Full P1-P9,historical,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+Full P1-P9,historical,unseen all mapped genes and IL sequences,Newey2019,16,8,0,0.5
+Full P1-P9,historical,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+Full P1-P9,historical,unseen sequences,pooled,250,155,0,0.62
+Full P1-P9,historical,unseen sequences,within study,32,23,0,0.71875
+Full P1-P9,historical,unseen sequences,across studies,218,132,0,0.6055045871559633
+Full P1-P9,historical,unseen sequences,support matched,74,43,0,0.581081081081081
+Full P1-P9,historical,unseen sequences,same study and support,32,23,0,0.71875
+Full P1-P9,historical,unseen sequences,both unchanged,42,28,0,0.6666666666666666
+Full P1-P9,historical,unseen sequences,both changed,32,15,0,0.46875
+Full P1-P9,historical,unseen sequences,same Newey organoid,4,2,0,0.5
+Full P1-P9,historical,unseen sequences,Bathini2026,0,0,0,
+Full P1-P9,historical,unseen sequences,Bernhardt2025,16,14,0,0.875
+Full P1-P9,historical,unseen sequences,Chong2018,0,0,0,
+Full P1-P9,historical,unseen sequences,Newey2019,16,9,0,0.5625
+Full P1-P9,historical,unseen sequences,Stopfer2022,0,0,0,
+Full P1-P9,historical,unseen source genes,pooled,250,123,0,0.492
+Full P1-P9,historical,unseen source genes,within study,32,18,0,0.5625
+Full P1-P9,historical,unseen source genes,across studies,218,105,0,0.481651376146789
+Full P1-P9,historical,unseen source genes,support matched,74,41,0,0.5540540540540541
+Full P1-P9,historical,unseen source genes,same study and support,32,18,0,0.5625
+Full P1-P9,historical,unseen source genes,both unchanged,42,25,0,0.5952380952380952
+Full P1-P9,historical,unseen source genes,both changed,32,16,0,0.5
+Full P1-P9,historical,unseen source genes,same Newey organoid,4,2,0,0.5
+Full P1-P9,historical,unseen source genes,Bathini2026,0,0,0,
+Full P1-P9,historical,unseen source genes,Bernhardt2025,16,10,0,0.625
+Full P1-P9,historical,unseen source genes,Chong2018,0,0,0,
+Full P1-P9,historical,unseen source genes,Newey2019,16,8,0,0.5
+Full P1-P9,historical,unseen source genes,Stopfer2022,0,0,0,
+HLA-B mass,corrected,shared in both arms,pooled,250,155,0,0.62
+HLA-B mass,corrected,shared in both arms,within study,32,28,0,0.875
+HLA-B mass,corrected,shared in both arms,across studies,218,127,0,0.5825688073394495
+HLA-B mass,corrected,shared in both arms,support matched,74,48,0,0.6486486486486487
+HLA-B mass,corrected,shared in both arms,same study and support,32,28,0,0.875
+HLA-B mass,corrected,shared in both arms,both unchanged,42,28,0,0.6666666666666666
+HLA-B mass,corrected,shared in both arms,both changed,32,20,0,0.625
+HLA-B mass,corrected,shared in both arms,same Newey organoid,4,3,0,0.75
+HLA-B mass,corrected,shared in both arms,Bathini2026,0,0,0,
+HLA-B mass,corrected,shared in both arms,Bernhardt2025,16,16,0,1.0
+HLA-B mass,corrected,shared in both arms,Chong2018,0,0,0,
+HLA-B mass,corrected,shared in both arms,Newey2019,16,12,0,0.75
+HLA-B mass,corrected,shared in both arms,Stopfer2022,0,0,0,
+HLA-B mass,corrected,union,pooled,250,167,0,0.668
+HLA-B mass,corrected,union,within study,32,28,0,0.875
+HLA-B mass,corrected,union,across studies,218,139,0,0.6376146788990825
+HLA-B mass,corrected,union,support matched,74,50,0,0.6756756756756757
+HLA-B mass,corrected,union,same study and support,32,28,0,0.875
+HLA-B mass,corrected,union,both unchanged,42,28,0,0.6666666666666666
+HLA-B mass,corrected,union,both changed,32,22,0,0.6875
+HLA-B mass,corrected,union,same Newey organoid,4,3,0,0.75
+HLA-B mass,corrected,union,Bathini2026,0,0,0,
+HLA-B mass,corrected,union,Bernhardt2025,16,16,0,1.0
+HLA-B mass,corrected,union,Chong2018,0,0,0,
+HLA-B mass,corrected,union,Newey2019,16,12,0,0.75
+HLA-B mass,corrected,union,Stopfer2022,0,0,0,
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,pooled,250,152,0,0.608
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,within study,32,20,0,0.625
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,across studies,218,132,0,0.6055045871559633
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,support matched,74,40,0,0.5405405405405406
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,same study and support,32,20,0,0.625
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,both unchanged,42,21,0,0.5
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,both changed,32,19,0,0.59375
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,same Newey organoid,4,4,0,1.0
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,Bernhardt2025,16,9,0,0.5625
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,Newey2019,16,11,0,0.6875
+HLA-B mass,corrected,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+HLA-B mass,corrected,unseen sequences,pooled,250,181,0,0.724
+HLA-B mass,corrected,unseen sequences,within study,32,29,0,0.90625
+HLA-B mass,corrected,unseen sequences,across studies,218,152,0,0.6972477064220184
+HLA-B mass,corrected,unseen sequences,support matched,74,53,0,0.7162162162162162
+HLA-B mass,corrected,unseen sequences,same study and support,32,29,0,0.90625
+HLA-B mass,corrected,unseen sequences,both unchanged,42,29,0,0.6904761904761905
+HLA-B mass,corrected,unseen sequences,both changed,32,24,0,0.75
+HLA-B mass,corrected,unseen sequences,same Newey organoid,4,4,0,1.0
+HLA-B mass,corrected,unseen sequences,Bathini2026,0,0,0,
+HLA-B mass,corrected,unseen sequences,Bernhardt2025,16,15,0,0.9375
+HLA-B mass,corrected,unseen sequences,Chong2018,0,0,0,
+HLA-B mass,corrected,unseen sequences,Newey2019,16,14,0,0.875
+HLA-B mass,corrected,unseen sequences,Stopfer2022,0,0,0,
+HLA-B mass,corrected,unseen source genes,pooled,250,150,0,0.6
+HLA-B mass,corrected,unseen source genes,within study,32,20,0,0.625
+HLA-B mass,corrected,unseen source genes,across studies,218,130,0,0.5963302752293578
+HLA-B mass,corrected,unseen source genes,support matched,74,41,0,0.5540540540540541
+HLA-B mass,corrected,unseen source genes,same study and support,32,20,0,0.625
+HLA-B mass,corrected,unseen source genes,both unchanged,42,21,0,0.5
+HLA-B mass,corrected,unseen source genes,both changed,32,20,0,0.625
+HLA-B mass,corrected,unseen source genes,same Newey organoid,4,3,0,0.75
+HLA-B mass,corrected,unseen source genes,Bathini2026,0,0,0,
+HLA-B mass,corrected,unseen source genes,Bernhardt2025,16,8,0,0.5
+HLA-B mass,corrected,unseen source genes,Chong2018,0,0,0,
+HLA-B mass,corrected,unseen source genes,Newey2019,16,12,0,0.75
+HLA-B mass,corrected,unseen source genes,Stopfer2022,0,0,0,
+HLA-B mass,fixed C=0.1,shared in both arms,pooled,250,166,0,0.664
+HLA-B mass,fixed C=0.1,shared in both arms,within study,32,28,0,0.875
+HLA-B mass,fixed C=0.1,shared in both arms,across studies,218,138,0,0.6330275229357798
+HLA-B mass,fixed C=0.1,shared in both arms,support matched,74,49,0,0.6621621621621622
+HLA-B mass,fixed C=0.1,shared in both arms,same study and support,32,28,0,0.875
+HLA-B mass,fixed C=0.1,shared in both arms,both unchanged,42,28,0,0.6666666666666666
+HLA-B mass,fixed C=0.1,shared in both arms,both changed,32,21,0,0.65625
+HLA-B mass,fixed C=0.1,shared in both arms,same Newey organoid,4,3,0,0.75
+HLA-B mass,fixed C=0.1,shared in both arms,Bathini2026,0,0,0,
+HLA-B mass,fixed C=0.1,shared in both arms,Bernhardt2025,16,16,0,1.0
+HLA-B mass,fixed C=0.1,shared in both arms,Chong2018,0,0,0,
+HLA-B mass,fixed C=0.1,shared in both arms,Newey2019,16,12,0,0.75
+HLA-B mass,fixed C=0.1,shared in both arms,Stopfer2022,0,0,0,
+HLA-B mass,fixed C=0.1,union,pooled,250,164,0,0.656
+HLA-B mass,fixed C=0.1,union,within study,32,28,0,0.875
+HLA-B mass,fixed C=0.1,union,across studies,218,136,0,0.6238532110091743
+HLA-B mass,fixed C=0.1,union,support matched,74,49,0,0.6621621621621622
+HLA-B mass,fixed C=0.1,union,same study and support,32,28,0,0.875
+HLA-B mass,fixed C=0.1,union,both unchanged,42,27,0,0.6428571428571429
+HLA-B mass,fixed C=0.1,union,both changed,32,22,0,0.6875
+HLA-B mass,fixed C=0.1,union,same Newey organoid,4,3,0,0.75
+HLA-B mass,fixed C=0.1,union,Bathini2026,0,0,0,
+HLA-B mass,fixed C=0.1,union,Bernhardt2025,16,16,0,1.0
+HLA-B mass,fixed C=0.1,union,Chong2018,0,0,0,
+HLA-B mass,fixed C=0.1,union,Newey2019,16,12,0,0.75
+HLA-B mass,fixed C=0.1,union,Stopfer2022,0,0,0,
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,pooled,250,151,0,0.604
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,within study,32,20,0,0.625
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,across studies,218,131,0,0.6009174311926605
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,support matched,74,40,0,0.5405405405405406
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,same study and support,32,20,0,0.625
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,both unchanged,42,21,0,0.5
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,both changed,32,19,0,0.59375
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,same Newey organoid,4,4,0,1.0
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,Bernhardt2025,16,9,0,0.5625
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,Newey2019,16,11,0,0.6875
+HLA-B mass,fixed C=0.1,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+HLA-B mass,fixed C=0.1,unseen sequences,pooled,250,177,0,0.708
+HLA-B mass,fixed C=0.1,unseen sequences,within study,32,29,0,0.90625
+HLA-B mass,fixed C=0.1,unseen sequences,across studies,218,148,0,0.6788990825688074
+HLA-B mass,fixed C=0.1,unseen sequences,support matched,74,52,0,0.7027027027027027
+HLA-B mass,fixed C=0.1,unseen sequences,same study and support,32,29,0,0.90625
+HLA-B mass,fixed C=0.1,unseen sequences,both unchanged,42,28,0,0.6666666666666666
+HLA-B mass,fixed C=0.1,unseen sequences,both changed,32,24,0,0.75
+HLA-B mass,fixed C=0.1,unseen sequences,same Newey organoid,4,4,0,1.0
+HLA-B mass,fixed C=0.1,unseen sequences,Bathini2026,0,0,0,
+HLA-B mass,fixed C=0.1,unseen sequences,Bernhardt2025,16,15,0,0.9375
+HLA-B mass,fixed C=0.1,unseen sequences,Chong2018,0,0,0,
+HLA-B mass,fixed C=0.1,unseen sequences,Newey2019,16,14,0,0.875
+HLA-B mass,fixed C=0.1,unseen sequences,Stopfer2022,0,0,0,
+HLA-B mass,fixed C=0.1,unseen source genes,pooled,250,151,0,0.604
+HLA-B mass,fixed C=0.1,unseen source genes,within study,32,20,0,0.625
+HLA-B mass,fixed C=0.1,unseen source genes,across studies,218,131,0,0.6009174311926605
+HLA-B mass,fixed C=0.1,unseen source genes,support matched,74,41,0,0.5540540540540541
+HLA-B mass,fixed C=0.1,unseen source genes,same study and support,32,20,0,0.625
+HLA-B mass,fixed C=0.1,unseen source genes,both unchanged,42,21,0,0.5
+HLA-B mass,fixed C=0.1,unseen source genes,both changed,32,20,0,0.625
+HLA-B mass,fixed C=0.1,unseen source genes,same Newey organoid,4,3,0,0.75
+HLA-B mass,fixed C=0.1,unseen source genes,Bathini2026,0,0,0,
+HLA-B mass,fixed C=0.1,unseen source genes,Bernhardt2025,16,8,0,0.5
+HLA-B mass,fixed C=0.1,unseen source genes,Chong2018,0,0,0,
+HLA-B mass,fixed C=0.1,unseen source genes,Newey2019,16,12,0,0.75
+HLA-B mass,fixed C=0.1,unseen source genes,Stopfer2022,0,0,0,
+HLA-B mass,historical,shared in both arms,pooled,250,153,0,0.612
+HLA-B mass,historical,shared in both arms,within study,32,28,0,0.875
+HLA-B mass,historical,shared in both arms,across studies,218,125,0,0.573394495412844
+HLA-B mass,historical,shared in both arms,support matched,74,38,0,0.5135135135135135
+HLA-B mass,historical,shared in both arms,same study and support,32,28,0,0.875
+HLA-B mass,historical,shared in both arms,both unchanged,42,18,0,0.42857142857142855
+HLA-B mass,historical,shared in both arms,both changed,32,20,0,0.625
+HLA-B mass,historical,shared in both arms,same Newey organoid,4,3,0,0.75
+HLA-B mass,historical,shared in both arms,Bathini2026,0,0,0,
+HLA-B mass,historical,shared in both arms,Bernhardt2025,16,16,0,1.0
+HLA-B mass,historical,shared in both arms,Chong2018,0,0,0,
+HLA-B mass,historical,shared in both arms,Newey2019,16,12,0,0.75
+HLA-B mass,historical,shared in both arms,Stopfer2022,0,0,0,
+HLA-B mass,historical,union,pooled,250,167,0,0.668
+HLA-B mass,historical,union,within study,32,28,0,0.875
+HLA-B mass,historical,union,across studies,218,139,0,0.6376146788990825
+HLA-B mass,historical,union,support matched,74,50,0,0.6756756756756757
+HLA-B mass,historical,union,same study and support,32,28,0,0.875
+HLA-B mass,historical,union,both unchanged,42,28,0,0.6666666666666666
+HLA-B mass,historical,union,both changed,32,22,0,0.6875
+HLA-B mass,historical,union,same Newey organoid,4,3,0,0.75
+HLA-B mass,historical,union,Bathini2026,0,0,0,
+HLA-B mass,historical,union,Bernhardt2025,16,16,0,1.0
+HLA-B mass,historical,union,Chong2018,0,0,0,
+HLA-B mass,historical,union,Newey2019,16,12,0,0.75
+HLA-B mass,historical,union,Stopfer2022,0,0,0,
+HLA-B mass,historical,unseen all mapped genes and IL sequences,pooled,250,152,0,0.608
+HLA-B mass,historical,unseen all mapped genes and IL sequences,within study,32,20,0,0.625
+HLA-B mass,historical,unseen all mapped genes and IL sequences,across studies,218,132,0,0.6055045871559633
+HLA-B mass,historical,unseen all mapped genes and IL sequences,support matched,74,40,0,0.5405405405405406
+HLA-B mass,historical,unseen all mapped genes and IL sequences,same study and support,32,20,0,0.625
+HLA-B mass,historical,unseen all mapped genes and IL sequences,both unchanged,42,21,0,0.5
+HLA-B mass,historical,unseen all mapped genes and IL sequences,both changed,32,19,0,0.59375
+HLA-B mass,historical,unseen all mapped genes and IL sequences,same Newey organoid,4,4,0,1.0
+HLA-B mass,historical,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+HLA-B mass,historical,unseen all mapped genes and IL sequences,Bernhardt2025,16,9,0,0.5625
+HLA-B mass,historical,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+HLA-B mass,historical,unseen all mapped genes and IL sequences,Newey2019,16,11,0,0.6875
+HLA-B mass,historical,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+HLA-B mass,historical,unseen sequences,pooled,250,181,0,0.724
+HLA-B mass,historical,unseen sequences,within study,32,29,0,0.90625
+HLA-B mass,historical,unseen sequences,across studies,218,152,0,0.6972477064220184
+HLA-B mass,historical,unseen sequences,support matched,74,53,0,0.7162162162162162
+HLA-B mass,historical,unseen sequences,same study and support,32,29,0,0.90625
+HLA-B mass,historical,unseen sequences,both unchanged,42,29,0,0.6904761904761905
+HLA-B mass,historical,unseen sequences,both changed,32,24,0,0.75
+HLA-B mass,historical,unseen sequences,same Newey organoid,4,4,0,1.0
+HLA-B mass,historical,unseen sequences,Bathini2026,0,0,0,
+HLA-B mass,historical,unseen sequences,Bernhardt2025,16,15,0,0.9375
+HLA-B mass,historical,unseen sequences,Chong2018,0,0,0,
+HLA-B mass,historical,unseen sequences,Newey2019,16,14,0,0.875
+HLA-B mass,historical,unseen sequences,Stopfer2022,0,0,0,
+HLA-B mass,historical,unseen source genes,pooled,250,150,0,0.6
+HLA-B mass,historical,unseen source genes,within study,32,20,0,0.625
+HLA-B mass,historical,unseen source genes,across studies,218,130,0,0.5963302752293578
+HLA-B mass,historical,unseen source genes,support matched,74,41,0,0.5540540540540541
+HLA-B mass,historical,unseen source genes,same study and support,32,20,0,0.625
+HLA-B mass,historical,unseen source genes,both unchanged,42,21,0,0.5
+HLA-B mass,historical,unseen source genes,both changed,32,20,0,0.625
+HLA-B mass,historical,unseen source genes,same Newey organoid,4,3,0,0.75
+HLA-B mass,historical,unseen source genes,Bathini2026,0,0,0,
+HLA-B mass,historical,unseen source genes,Bernhardt2025,16,8,0,0.5
+HLA-B mass,historical,unseen source genes,Chong2018,0,0,0,
+HLA-B mass,historical,unseen source genes,Newey2019,16,12,0,0.75
+HLA-B mass,historical,unseen source genes,Stopfer2022,0,0,0,
+HLA-B mass,unfitted,shared in both arms,pooled,250,209,0,0.836
+HLA-B mass,unfitted,shared in both arms,within study,32,28,0,0.875
+HLA-B mass,unfitted,shared in both arms,across studies,218,181,0,0.8302752293577982
+HLA-B mass,unfitted,shared in both arms,support matched,74,62,0,0.8378378378378378
+HLA-B mass,unfitted,shared in both arms,same study and support,32,28,0,0.875
+HLA-B mass,unfitted,shared in both arms,both unchanged,42,40,0,0.9523809523809523
+HLA-B mass,unfitted,shared in both arms,both changed,32,22,0,0.6875
+HLA-B mass,unfitted,shared in both arms,same Newey organoid,4,3,0,0.75
+HLA-B mass,unfitted,shared in both arms,Bathini2026,0,0,0,
+HLA-B mass,unfitted,shared in both arms,Bernhardt2025,16,16,0,1.0
+HLA-B mass,unfitted,shared in both arms,Chong2018,0,0,0,
+HLA-B mass,unfitted,shared in both arms,Newey2019,16,12,0,0.75
+HLA-B mass,unfitted,shared in both arms,Stopfer2022,0,0,0,
+HLA-B mass,unfitted,union,pooled,250,215,0,0.86
+HLA-B mass,unfitted,union,within study,32,28,0,0.875
+HLA-B mass,unfitted,union,across studies,218,187,0,0.8577981651376146
+HLA-B mass,unfitted,union,support matched,74,62,0,0.8378378378378378
+HLA-B mass,unfitted,union,same study and support,32,28,0,0.875
+HLA-B mass,unfitted,union,both unchanged,42,40,0,0.9523809523809523
+HLA-B mass,unfitted,union,both changed,32,22,0,0.6875
+HLA-B mass,unfitted,union,same Newey organoid,4,3,0,0.75
+HLA-B mass,unfitted,union,Bathini2026,0,0,0,
+HLA-B mass,unfitted,union,Bernhardt2025,16,16,0,1.0
+HLA-B mass,unfitted,union,Chong2018,0,0,0,
+HLA-B mass,unfitted,union,Newey2019,16,12,0,0.75
+HLA-B mass,unfitted,union,Stopfer2022,0,0,0,
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,pooled,250,175,0,0.7
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,within study,32,20,0,0.625
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,across studies,218,155,0,0.7110091743119266
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,support matched,74,43,0,0.581081081081081
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,same study and support,32,20,0,0.625
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,both unchanged,42,24,0,0.5714285714285714
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,both changed,32,19,0,0.59375
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,same Newey organoid,4,4,0,1.0
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,Bernhardt2025,16,9,0,0.5625
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,Newey2019,16,11,0,0.6875
+HLA-B mass,unfitted,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+HLA-B mass,unfitted,unseen sequences,pooled,250,199,0,0.796
+HLA-B mass,unfitted,unseen sequences,within study,32,29,0,0.90625
+HLA-B mass,unfitted,unseen sequences,across studies,218,170,0,0.7798165137614679
+HLA-B mass,unfitted,unseen sequences,support matched,74,64,0,0.8648648648648649
+HLA-B mass,unfitted,unseen sequences,same study and support,32,29,0,0.90625
+HLA-B mass,unfitted,unseen sequences,both unchanged,42,40,0,0.9523809523809523
+HLA-B mass,unfitted,unseen sequences,both changed,32,24,0,0.75
+HLA-B mass,unfitted,unseen sequences,same Newey organoid,4,4,0,1.0
+HLA-B mass,unfitted,unseen sequences,Bathini2026,0,0,0,
+HLA-B mass,unfitted,unseen sequences,Bernhardt2025,16,15,0,0.9375
+HLA-B mass,unfitted,unseen sequences,Chong2018,0,0,0,
+HLA-B mass,unfitted,unseen sequences,Newey2019,16,14,0,0.875
+HLA-B mass,unfitted,unseen sequences,Stopfer2022,0,0,0,
+HLA-B mass,unfitted,unseen source genes,pooled,250,168,0,0.672
+HLA-B mass,unfitted,unseen source genes,within study,32,20,0,0.625
+HLA-B mass,unfitted,unseen source genes,across studies,218,148,0,0.6788990825688074
+HLA-B mass,unfitted,unseen source genes,support matched,74,41,0,0.5540540540540541
+HLA-B mass,unfitted,unseen source genes,same study and support,32,20,0,0.625
+HLA-B mass,unfitted,unseen source genes,both unchanged,42,21,0,0.5
+HLA-B mass,unfitted,unseen source genes,both changed,32,20,0,0.625
+HLA-B mass,unfitted,unseen source genes,same Newey organoid,4,3,0,0.75
+HLA-B mass,unfitted,unseen source genes,Bathini2026,0,0,0,
+HLA-B mass,unfitted,unseen source genes,Bernhardt2025,16,8,0,0.5
+HLA-B mass,unfitted,unseen source genes,Chong2018,0,0,0,
+HLA-B mass,unfitted,unseen source genes,Newey2019,16,12,0,0.75
+HLA-B mass,unfitted,unseen source genes,Stopfer2022,0,0,0,
+P2,corrected,shared in both arms,pooled,250,246,0,0.984
+P2,corrected,shared in both arms,within study,32,28,0,0.875
+P2,corrected,shared in both arms,across studies,218,218,0,1.0
+P2,corrected,shared in both arms,support matched,74,70,0,0.9459459459459459
+P2,corrected,shared in both arms,same study and support,32,28,0,0.875
+P2,corrected,shared in both arms,both unchanged,42,42,0,1.0
+P2,corrected,shared in both arms,both changed,32,28,0,0.875
+P2,corrected,shared in both arms,same Newey organoid,4,3,0,0.75
+P2,corrected,shared in both arms,Bathini2026,0,0,0,
+P2,corrected,shared in both arms,Bernhardt2025,16,16,0,1.0
+P2,corrected,shared in both arms,Chong2018,0,0,0,
+P2,corrected,shared in both arms,Newey2019,16,12,0,0.75
+P2,corrected,shared in both arms,Stopfer2022,0,0,0,
+P2,corrected,union,pooled,250,224,0,0.896
+P2,corrected,union,within study,32,23,0,0.71875
+P2,corrected,union,across studies,218,201,0,0.9220183486238532
+P2,corrected,union,support matched,74,52,0,0.7027027027027027
+P2,corrected,union,same study and support,32,23,0,0.71875
+P2,corrected,union,both unchanged,42,27,0,0.6428571428571429
+P2,corrected,union,both changed,32,25,0,0.78125
+P2,corrected,union,same Newey organoid,4,3,0,0.75
+P2,corrected,union,Bathini2026,0,0,0,
+P2,corrected,union,Bernhardt2025,16,14,0,0.875
+P2,corrected,union,Chong2018,0,0,0,
+P2,corrected,union,Newey2019,16,9,0,0.5625
+P2,corrected,union,Stopfer2022,0,0,0,
+P2,corrected,unseen all mapped genes and IL sequences,pooled,250,171,0,0.684
+P2,corrected,unseen all mapped genes and IL sequences,within study,32,19,0,0.59375
+P2,corrected,unseen all mapped genes and IL sequences,across studies,218,152,0,0.6972477064220184
+P2,corrected,unseen all mapped genes and IL sequences,support matched,74,55,0,0.7432432432432432
+P2,corrected,unseen all mapped genes and IL sequences,same study and support,32,19,0,0.59375
+P2,corrected,unseen all mapped genes and IL sequences,both unchanged,42,35,0,0.8333333333333334
+P2,corrected,unseen all mapped genes and IL sequences,both changed,32,20,0,0.625
+P2,corrected,unseen all mapped genes and IL sequences,same Newey organoid,4,2,0,0.5
+P2,corrected,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+P2,corrected,unseen all mapped genes and IL sequences,Bernhardt2025,16,11,0,0.6875
+P2,corrected,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+P2,corrected,unseen all mapped genes and IL sequences,Newey2019,16,8,0,0.5
+P2,corrected,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+P2,corrected,unseen sequences,pooled,250,187,0,0.748
+P2,corrected,unseen sequences,within study,32,19,0,0.59375
+P2,corrected,unseen sequences,across studies,218,168,0,0.7706422018348624
+P2,corrected,unseen sequences,support matched,74,38,0,0.5135135135135135
+P2,corrected,unseen sequences,same study and support,32,19,0,0.59375
+P2,corrected,unseen sequences,both unchanged,42,26,0,0.6190476190476191
+P2,corrected,unseen sequences,both changed,32,12,0,0.375
+P2,corrected,unseen sequences,same Newey organoid,4,1,0,0.25
+P2,corrected,unseen sequences,Bathini2026,0,0,0,
+P2,corrected,unseen sequences,Bernhardt2025,16,11,0,0.6875
+P2,corrected,unseen sequences,Chong2018,0,0,0,
+P2,corrected,unseen sequences,Newey2019,16,8,0,0.5
+P2,corrected,unseen sequences,Stopfer2022,0,0,0,
+P2,corrected,unseen source genes,pooled,250,178,0,0.712
+P2,corrected,unseen source genes,within study,32,14,0,0.4375
+P2,corrected,unseen source genes,across studies,218,164,0,0.7522935779816514
+P2,corrected,unseen source genes,support matched,74,39,0,0.527027027027027
+P2,corrected,unseen source genes,same study and support,32,14,0,0.4375
+P2,corrected,unseen source genes,both unchanged,42,22,0,0.5238095238095238
+P2,corrected,unseen source genes,both changed,32,17,0,0.53125
+P2,corrected,unseen source genes,same Newey organoid,4,1,0,0.25
+P2,corrected,unseen source genes,Bathini2026,0,0,0,
+P2,corrected,unseen source genes,Bernhardt2025,16,9,0,0.5625
+P2,corrected,unseen source genes,Chong2018,0,0,0,
+P2,corrected,unseen source genes,Newey2019,16,5,0,0.3125
+P2,corrected,unseen source genes,Stopfer2022,0,0,0,
+P2,fixed C=0.1,shared in both arms,pooled,250,229,0,0.916
+P2,fixed C=0.1,shared in both arms,within study,32,28,0,0.875
+P2,fixed C=0.1,shared in both arms,across studies,218,201,0,0.9220183486238532
+P2,fixed C=0.1,shared in both arms,support matched,74,70,0,0.9459459459459459
+P2,fixed C=0.1,shared in both arms,same study and support,32,28,0,0.875
+P2,fixed C=0.1,shared in both arms,both unchanged,42,42,0,1.0
+P2,fixed C=0.1,shared in both arms,both changed,32,28,0,0.875
+P2,fixed C=0.1,shared in both arms,same Newey organoid,4,3,0,0.75
+P2,fixed C=0.1,shared in both arms,Bathini2026,0,0,0,
+P2,fixed C=0.1,shared in both arms,Bernhardt2025,16,16,0,1.0
+P2,fixed C=0.1,shared in both arms,Chong2018,0,0,0,
+P2,fixed C=0.1,shared in both arms,Newey2019,16,12,0,0.75
+P2,fixed C=0.1,shared in both arms,Stopfer2022,0,0,0,
+P2,fixed C=0.1,union,pooled,250,214,0,0.856
+P2,fixed C=0.1,union,within study,32,24,0,0.75
+P2,fixed C=0.1,union,across studies,218,190,0,0.8715596330275229
+P2,fixed C=0.1,union,support matched,74,63,0,0.8513513513513513
+P2,fixed C=0.1,union,same study and support,32,24,0,0.75
+P2,fixed C=0.1,union,both unchanged,42,39,0,0.9285714285714286
+P2,fixed C=0.1,union,both changed,32,24,0,0.75
+P2,fixed C=0.1,union,same Newey organoid,4,2,0,0.5
+P2,fixed C=0.1,union,Bathini2026,0,0,0,
+P2,fixed C=0.1,union,Bernhardt2025,16,16,0,1.0
+P2,fixed C=0.1,union,Chong2018,0,0,0,
+P2,fixed C=0.1,union,Newey2019,16,8,0,0.5
+P2,fixed C=0.1,union,Stopfer2022,0,0,0,
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,pooled,250,151,0,0.604
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,within study,32,20,0,0.625
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,across studies,218,131,0,0.6009174311926605
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,support matched,74,54,0,0.7297297297297297
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,same study and support,32,20,0,0.625
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,both unchanged,42,34,0,0.8095238095238095
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,both changed,32,20,0,0.625
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,same Newey organoid,4,2,0,0.5
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,Bernhardt2025,16,11,0,0.6875
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,Newey2019,16,9,0,0.5625
+P2,fixed C=0.1,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+P2,fixed C=0.1,unseen sequences,pooled,250,177,0,0.708
+P2,fixed C=0.1,unseen sequences,within study,32,25,0,0.78125
+P2,fixed C=0.1,unseen sequences,across studies,218,152,0,0.6972477064220184
+P2,fixed C=0.1,unseen sequences,support matched,74,60,0,0.8108108108108109
+P2,fixed C=0.1,unseen sequences,same study and support,32,25,0,0.78125
+P2,fixed C=0.1,unseen sequences,both unchanged,42,42,0,1.0
+P2,fixed C=0.1,unseen sequences,both changed,32,18,0,0.5625
+P2,fixed C=0.1,unseen sequences,same Newey organoid,4,3,0,0.75
+P2,fixed C=0.1,unseen sequences,Bathini2026,0,0,0,
+P2,fixed C=0.1,unseen sequences,Bernhardt2025,16,16,0,1.0
+P2,fixed C=0.1,unseen sequences,Chong2018,0,0,0,
+P2,fixed C=0.1,unseen sequences,Newey2019,16,9,0,0.5625
+P2,fixed C=0.1,unseen sequences,Stopfer2022,0,0,0,
+P2,fixed C=0.1,unseen source genes,pooled,250,141,0,0.564
+P2,fixed C=0.1,unseen source genes,within study,32,16,0,0.5
+P2,fixed C=0.1,unseen source genes,across studies,218,125,0,0.573394495412844
+P2,fixed C=0.1,unseen source genes,support matched,74,43,0,0.581081081081081
+P2,fixed C=0.1,unseen source genes,same study and support,32,16,0,0.5
+P2,fixed C=0.1,unseen source genes,both unchanged,42,22,0,0.5238095238095238
+P2,fixed C=0.1,unseen source genes,both changed,32,21,0,0.65625
+P2,fixed C=0.1,unseen source genes,same Newey organoid,4,2,0,0.5
+P2,fixed C=0.1,unseen source genes,Bathini2026,0,0,0,
+P2,fixed C=0.1,unseen source genes,Bernhardt2025,16,9,0,0.5625
+P2,fixed C=0.1,unseen source genes,Chong2018,0,0,0,
+P2,fixed C=0.1,unseen source genes,Newey2019,16,7,0,0.4375
+P2,fixed C=0.1,unseen source genes,Stopfer2022,0,0,0,
+P2,historical,shared in both arms,pooled,250,225,0,0.9
+P2,historical,shared in both arms,within study,32,28,0,0.875
+P2,historical,shared in both arms,across studies,218,197,0,0.9036697247706422
+P2,historical,shared in both arms,support matched,74,70,0,0.9459459459459459
+P2,historical,shared in both arms,same study and support,32,28,0,0.875
+P2,historical,shared in both arms,both unchanged,42,42,0,1.0
+P2,historical,shared in both arms,both changed,32,28,0,0.875
+P2,historical,shared in both arms,same Newey organoid,4,3,0,0.75
+P2,historical,shared in both arms,Bathini2026,0,0,0,
+P2,historical,shared in both arms,Bernhardt2025,16,16,0,1.0
+P2,historical,shared in both arms,Chong2018,0,0,0,
+P2,historical,shared in both arms,Newey2019,16,12,0,0.75
+P2,historical,shared in both arms,Stopfer2022,0,0,0,
+P2,historical,union,pooled,250,209,0,0.836
+P2,historical,union,within study,32,23,0,0.71875
+P2,historical,union,across studies,218,186,0,0.8532110091743119
+P2,historical,union,support matched,74,59,0,0.7972972972972973
+P2,historical,union,same study and support,32,23,0,0.71875
+P2,historical,union,both unchanged,42,35,0,0.8333333333333334
+P2,historical,union,both changed,32,24,0,0.75
+P2,historical,union,same Newey organoid,4,2,0,0.5
+P2,historical,union,Bathini2026,0,0,0,
+P2,historical,union,Bernhardt2025,16,14,0,0.875
+P2,historical,union,Chong2018,0,0,0,
+P2,historical,union,Newey2019,16,9,0,0.5625
+P2,historical,union,Stopfer2022,0,0,0,
+P2,historical,unseen all mapped genes and IL sequences,pooled,250,130,0,0.52
+P2,historical,unseen all mapped genes and IL sequences,within study,32,21,0,0.65625
+P2,historical,unseen all mapped genes and IL sequences,across studies,218,109,0,0.5
+P2,historical,unseen all mapped genes and IL sequences,support matched,74,56,0,0.7567567567567568
+P2,historical,unseen all mapped genes and IL sequences,same study and support,32,21,0,0.65625
+P2,historical,unseen all mapped genes and IL sequences,both unchanged,42,35,0,0.8333333333333334
+P2,historical,unseen all mapped genes and IL sequences,both changed,32,21,0,0.65625
+P2,historical,unseen all mapped genes and IL sequences,same Newey organoid,4,3,0,0.75
+P2,historical,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+P2,historical,unseen all mapped genes and IL sequences,Bernhardt2025,16,11,0,0.6875
+P2,historical,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+P2,historical,unseen all mapped genes and IL sequences,Newey2019,16,10,0,0.625
+P2,historical,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+P2,historical,unseen sequences,pooled,250,168,0,0.672
+P2,historical,unseen sequences,within study,32,20,0,0.625
+P2,historical,unseen sequences,across studies,218,148,0,0.6788990825688074
+P2,historical,unseen sequences,support matched,74,49,0,0.6621621621621622
+P2,historical,unseen sequences,same study and support,32,20,0,0.625
+P2,historical,unseen sequences,both unchanged,42,30,0,0.7142857142857143
+P2,historical,unseen sequences,both changed,32,19,0,0.59375
+P2,historical,unseen sequences,same Newey organoid,4,3,0,0.75
+P2,historical,unseen sequences,Bathini2026,0,0,0,
+P2,historical,unseen sequences,Bernhardt2025,16,11,0,0.6875
+P2,historical,unseen sequences,Chong2018,0,0,0,
+P2,historical,unseen sequences,Newey2019,16,9,0,0.5625
+P2,historical,unseen sequences,Stopfer2022,0,0,0,
+P2,historical,unseen source genes,pooled,250,122,0,0.488
+P2,historical,unseen source genes,within study,32,18,0,0.5625
+P2,historical,unseen source genes,across studies,218,104,0,0.47706422018348627
+P2,historical,unseen source genes,support matched,74,42,0,0.5675675675675675
+P2,historical,unseen source genes,same study and support,32,18,0,0.5625
+P2,historical,unseen source genes,both unchanged,42,22,0,0.5238095238095238
+P2,historical,unseen source genes,both changed,32,20,0,0.625
+P2,historical,unseen source genes,same Newey organoid,4,3,0,0.75
+P2,historical,unseen source genes,Bathini2026,0,0,0,
+P2,historical,unseen source genes,Bernhardt2025,16,9,0,0.5625
+P2,historical,unseen source genes,Chong2018,0,0,0,
+P2,historical,unseen source genes,Newey2019,16,9,0,0.5625
+P2,historical,unseen source genes,Stopfer2022,0,0,0,
+P2+P9,corrected,shared in both arms,pooled,250,171,0,0.684
+P2+P9,corrected,shared in both arms,within study,32,28,0,0.875
+P2+P9,corrected,shared in both arms,across studies,218,143,0,0.6559633027522935
+P2+P9,corrected,shared in both arms,support matched,74,55,0,0.7432432432432432
+P2+P9,corrected,shared in both arms,same study and support,32,28,0,0.875
+P2+P9,corrected,shared in both arms,both unchanged,42,39,0,0.9285714285714286
+P2+P9,corrected,shared in both arms,both changed,32,16,0,0.5
+P2+P9,corrected,shared in both arms,same Newey organoid,4,3,0,0.75
+P2+P9,corrected,shared in both arms,Bathini2026,0,0,0,
+P2+P9,corrected,shared in both arms,Bernhardt2025,16,16,0,1.0
+P2+P9,corrected,shared in both arms,Chong2018,0,0,0,
+P2+P9,corrected,shared in both arms,Newey2019,16,12,0,0.75
+P2+P9,corrected,shared in both arms,Stopfer2022,0,0,0,
+P2+P9,corrected,union,pooled,250,193,0,0.772
+P2+P9,corrected,union,within study,32,25,0,0.78125
+P2+P9,corrected,union,across studies,218,168,0,0.7706422018348624
+P2+P9,corrected,union,support matched,74,54,0,0.7297297297297297
+P2+P9,corrected,union,same study and support,32,25,0,0.78125
+P2+P9,corrected,union,both unchanged,42,37,0,0.8809523809523809
+P2+P9,corrected,union,both changed,32,17,0,0.53125
+P2+P9,corrected,union,same Newey organoid,4,3,0,0.75
+P2+P9,corrected,union,Bathini2026,0,0,0,
+P2+P9,corrected,union,Bernhardt2025,16,15,0,0.9375
+P2+P9,corrected,union,Chong2018,0,0,0,
+P2+P9,corrected,union,Newey2019,16,10,0,0.625
+P2+P9,corrected,union,Stopfer2022,0,0,0,
+P2+P9,corrected,unseen all mapped genes and IL sequences,pooled,250,120,0,0.48
+P2+P9,corrected,unseen all mapped genes and IL sequences,within study,32,18,0,0.5625
+P2+P9,corrected,unseen all mapped genes and IL sequences,across studies,218,102,0,0.46788990825688076
+P2+P9,corrected,unseen all mapped genes and IL sequences,support matched,74,44,0,0.5945945945945946
+P2+P9,corrected,unseen all mapped genes and IL sequences,same study and support,32,18,0,0.5625
+P2+P9,corrected,unseen all mapped genes and IL sequences,both unchanged,42,36,0,0.8571428571428571
+P2+P9,corrected,unseen all mapped genes and IL sequences,both changed,32,8,0,0.25
+P2+P9,corrected,unseen all mapped genes and IL sequences,same Newey organoid,4,3,0,0.75
+P2+P9,corrected,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+P2+P9,corrected,unseen all mapped genes and IL sequences,Bernhardt2025,16,10,0,0.625
+P2+P9,corrected,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+P2+P9,corrected,unseen all mapped genes and IL sequences,Newey2019,16,8,0,0.5
+P2+P9,corrected,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+P2+P9,corrected,unseen sequences,pooled,250,161,0,0.644
+P2+P9,corrected,unseen sequences,within study,32,19,0,0.59375
+P2+P9,corrected,unseen sequences,across studies,218,142,0,0.6513761467889908
+P2+P9,corrected,unseen sequences,support matched,74,44,0,0.5945945945945946
+P2+P9,corrected,unseen sequences,same study and support,32,19,0,0.59375
+P2+P9,corrected,unseen sequences,both unchanged,42,33,0,0.7857142857142857
+P2+P9,corrected,unseen sequences,both changed,32,11,0,0.34375
+P2+P9,corrected,unseen sequences,same Newey organoid,4,3,0,0.75
+P2+P9,corrected,unseen sequences,Bathini2026,0,0,0,
+P2+P9,corrected,unseen sequences,Bernhardt2025,16,9,0,0.5625
+P2+P9,corrected,unseen sequences,Chong2018,0,0,0,
+P2+P9,corrected,unseen sequences,Newey2019,16,10,0,0.625
+P2+P9,corrected,unseen sequences,Stopfer2022,0,0,0,
+P2+P9,corrected,unseen source genes,pooled,250,108,0,0.432
+P2+P9,corrected,unseen source genes,within study,32,16,0,0.5
+P2+P9,corrected,unseen source genes,across studies,218,92,0,0.42201834862385323
+P2+P9,corrected,unseen source genes,support matched,74,38,0,0.5135135135135135
+P2+P9,corrected,unseen source genes,same study and support,32,16,0,0.5
+P2+P9,corrected,unseen source genes,both unchanged,42,30,0,0.7142857142857143
+P2+P9,corrected,unseen source genes,both changed,32,8,0,0.25
+P2+P9,corrected,unseen source genes,same Newey organoid,4,3,0,0.75
+P2+P9,corrected,unseen source genes,Bathini2026,0,0,0,
+P2+P9,corrected,unseen source genes,Bernhardt2025,16,8,0,0.5
+P2+P9,corrected,unseen source genes,Chong2018,0,0,0,
+P2+P9,corrected,unseen source genes,Newey2019,16,8,0,0.5
+P2+P9,corrected,unseen source genes,Stopfer2022,0,0,0,
+P2+P9,fixed C=0.1,shared in both arms,pooled,250,164,0,0.656
+P2+P9,fixed C=0.1,shared in both arms,within study,32,29,0,0.90625
+P2+P9,fixed C=0.1,shared in both arms,across studies,218,135,0,0.6192660550458715
+P2+P9,fixed C=0.1,shared in both arms,support matched,74,56,0,0.7567567567567568
+P2+P9,fixed C=0.1,shared in both arms,same study and support,32,29,0,0.90625
+P2+P9,fixed C=0.1,shared in both arms,both unchanged,42,39,0,0.9285714285714286
+P2+P9,fixed C=0.1,shared in both arms,both changed,32,17,0,0.53125
+P2+P9,fixed C=0.1,shared in both arms,same Newey organoid,4,4,0,1.0
+P2+P9,fixed C=0.1,shared in both arms,Bathini2026,0,0,0,
+P2+P9,fixed C=0.1,shared in both arms,Bernhardt2025,16,16,0,1.0
+P2+P9,fixed C=0.1,shared in both arms,Chong2018,0,0,0,
+P2+P9,fixed C=0.1,shared in both arms,Newey2019,16,13,0,0.8125
+P2+P9,fixed C=0.1,shared in both arms,Stopfer2022,0,0,0,
+P2+P9,fixed C=0.1,union,pooled,250,145,0,0.58
+P2+P9,fixed C=0.1,union,within study,32,27,0,0.84375
+P2+P9,fixed C=0.1,union,across studies,218,118,0,0.5412844036697247
+P2+P9,fixed C=0.1,union,support matched,74,47,0,0.6351351351351351
+P2+P9,fixed C=0.1,union,same study and support,32,27,0,0.84375
+P2+P9,fixed C=0.1,union,both unchanged,42,32,0,0.7619047619047619
+P2+P9,fixed C=0.1,union,both changed,32,15,0,0.46875
+P2+P9,fixed C=0.1,union,same Newey organoid,4,4,0,1.0
+P2+P9,fixed C=0.1,union,Bathini2026,0,0,0,
+P2+P9,fixed C=0.1,union,Bernhardt2025,16,16,0,1.0
+P2+P9,fixed C=0.1,union,Chong2018,0,0,0,
+P2+P9,fixed C=0.1,union,Newey2019,16,11,0,0.6875
+P2+P9,fixed C=0.1,union,Stopfer2022,0,0,0,
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,pooled,250,87,0,0.348
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,within study,32,18,0,0.5625
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,across studies,218,69,0,0.3165137614678899
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,support matched,74,34,0,0.4594594594594595
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,same study and support,32,18,0,0.5625
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,both unchanged,42,25,0,0.5952380952380952
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,both changed,32,9,0,0.28125
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,same Newey organoid,4,3,0,0.75
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,Bernhardt2025,16,10,0,0.625
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,Newey2019,16,8,0,0.5
+P2+P9,fixed C=0.1,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+P2+P9,fixed C=0.1,unseen sequences,pooled,250,123,0,0.492
+P2+P9,fixed C=0.1,unseen sequences,within study,32,20,0,0.625
+P2+P9,fixed C=0.1,unseen sequences,across studies,218,103,0,0.4724770642201835
+P2+P9,fixed C=0.1,unseen sequences,support matched,74,35,0,0.47297297297297297
+P2+P9,fixed C=0.1,unseen sequences,same study and support,32,20,0,0.625
+P2+P9,fixed C=0.1,unseen sequences,both unchanged,42,23,0,0.5476190476190477
+P2+P9,fixed C=0.1,unseen sequences,both changed,32,12,0,0.375
+P2+P9,fixed C=0.1,unseen sequences,same Newey organoid,4,3,0,0.75
+P2+P9,fixed C=0.1,unseen sequences,Bathini2026,0,0,0,
+P2+P9,fixed C=0.1,unseen sequences,Bernhardt2025,16,10,0,0.625
+P2+P9,fixed C=0.1,unseen sequences,Chong2018,0,0,0,
+P2+P9,fixed C=0.1,unseen sequences,Newey2019,16,10,0,0.625
+P2+P9,fixed C=0.1,unseen sequences,Stopfer2022,0,0,0,
+P2+P9,fixed C=0.1,unseen source genes,pooled,250,69,0,0.276
+P2+P9,fixed C=0.1,unseen source genes,within study,32,16,0,0.5
+P2+P9,fixed C=0.1,unseen source genes,across studies,218,53,0,0.24311926605504589
+P2+P9,fixed C=0.1,unseen source genes,support matched,74,30,0,0.40540540540540543
+P2+P9,fixed C=0.1,unseen source genes,same study and support,32,16,0,0.5
+P2+P9,fixed C=0.1,unseen source genes,both unchanged,42,21,0,0.5
+P2+P9,fixed C=0.1,unseen source genes,both changed,32,9,0,0.28125
+P2+P9,fixed C=0.1,unseen source genes,same Newey organoid,4,3,0,0.75
+P2+P9,fixed C=0.1,unseen source genes,Bathini2026,0,0,0,
+P2+P9,fixed C=0.1,unseen source genes,Bernhardt2025,16,8,0,0.5
+P2+P9,fixed C=0.1,unseen source genes,Chong2018,0,0,0,
+P2+P9,fixed C=0.1,unseen source genes,Newey2019,16,8,0,0.5
+P2+P9,fixed C=0.1,unseen source genes,Stopfer2022,0,0,0,
+P2+P9,historical,shared in both arms,pooled,250,224,0,0.896
+P2+P9,historical,shared in both arms,within study,32,29,0,0.90625
+P2+P9,historical,shared in both arms,across studies,218,195,0,0.8944954128440367
+P2+P9,historical,shared in both arms,support matched,74,69,0,0.9324324324324325
+P2+P9,historical,shared in both arms,same study and support,32,29,0,0.90625
+P2+P9,historical,shared in both arms,both unchanged,42,40,0,0.9523809523809523
+P2+P9,historical,shared in both arms,both changed,32,29,0,0.90625
+P2+P9,historical,shared in both arms,same Newey organoid,4,4,0,1.0
+P2+P9,historical,shared in both arms,Bathini2026,0,0,0,
+P2+P9,historical,shared in both arms,Bernhardt2025,16,16,0,1.0
+P2+P9,historical,shared in both arms,Chong2018,0,0,0,
+P2+P9,historical,shared in both arms,Newey2019,16,13,0,0.8125
+P2+P9,historical,shared in both arms,Stopfer2022,0,0,0,
+P2+P9,historical,union,pooled,250,140,0,0.56
+P2+P9,historical,union,within study,32,29,0,0.90625
+P2+P9,historical,union,across studies,218,111,0,0.5091743119266054
+P2+P9,historical,union,support matched,74,55,0,0.7432432432432432
+P2+P9,historical,union,same study and support,32,29,0,0.90625
+P2+P9,historical,union,both unchanged,42,38,0,0.9047619047619048
+P2+P9,historical,union,both changed,32,17,0,0.53125
+P2+P9,historical,union,same Newey organoid,4,4,0,1.0
+P2+P9,historical,union,Bathini2026,0,0,0,
+P2+P9,historical,union,Bernhardt2025,16,16,0,1.0
+P2+P9,historical,union,Chong2018,0,0,0,
+P2+P9,historical,union,Newey2019,16,13,0,0.8125
+P2+P9,historical,union,Stopfer2022,0,0,0,
+P2+P9,historical,unseen all mapped genes and IL sequences,pooled,250,97,0,0.388
+P2+P9,historical,unseen all mapped genes and IL sequences,within study,32,19,0,0.59375
+P2+P9,historical,unseen all mapped genes and IL sequences,across studies,218,78,0,0.3577981651376147
+P2+P9,historical,unseen all mapped genes and IL sequences,support matched,74,38,0,0.5135135135135135
+P2+P9,historical,unseen all mapped genes and IL sequences,same study and support,32,19,0,0.59375
+P2+P9,historical,unseen all mapped genes and IL sequences,both unchanged,42,27,0,0.6428571428571429
+P2+P9,historical,unseen all mapped genes and IL sequences,both changed,32,11,0,0.34375
+P2+P9,historical,unseen all mapped genes and IL sequences,same Newey organoid,4,3,0,0.75
+P2+P9,historical,unseen all mapped genes and IL sequences,Bathini2026,0,0,0,
+P2+P9,historical,unseen all mapped genes and IL sequences,Bernhardt2025,16,10,0,0.625
+P2+P9,historical,unseen all mapped genes and IL sequences,Chong2018,0,0,0,
+P2+P9,historical,unseen all mapped genes and IL sequences,Newey2019,16,9,0,0.5625
+P2+P9,historical,unseen all mapped genes and IL sequences,Stopfer2022,0,0,0,
+P2+P9,historical,unseen sequences,pooled,250,126,0,0.504
+P2+P9,historical,unseen sequences,within study,32,21,0,0.65625
+P2+P9,historical,unseen sequences,across studies,218,105,0,0.481651376146789
+P2+P9,historical,unseen sequences,support matched,74,42,0,0.5675675675675675
+P2+P9,historical,unseen sequences,same study and support,32,21,0,0.65625
+P2+P9,historical,unseen sequences,both unchanged,42,29,0,0.6904761904761905
+P2+P9,historical,unseen sequences,both changed,32,13,0,0.40625
+P2+P9,historical,unseen sequences,same Newey organoid,4,4,0,1.0
+P2+P9,historical,unseen sequences,Bathini2026,0,0,0,
+P2+P9,historical,unseen sequences,Bernhardt2025,16,10,0,0.625
+P2+P9,historical,unseen sequences,Chong2018,0,0,0,
+P2+P9,historical,unseen sequences,Newey2019,16,11,0,0.6875
+P2+P9,historical,unseen sequences,Stopfer2022,0,0,0,
+P2+P9,historical,unseen source genes,pooled,250,83,0,0.332
+P2+P9,historical,unseen source genes,within study,32,18,0,0.5625
+P2+P9,historical,unseen source genes,across studies,218,65,0,0.2981651376146789
+P2+P9,historical,unseen source genes,support matched,74,37,0,0.5
+P2+P9,historical,unseen source genes,same study and support,32,18,0,0.5625
+P2+P9,historical,unseen source genes,both unchanged,42,24,0,0.5714285714285714
+P2+P9,historical,unseen source genes,both changed,32,13,0,0.40625
+P2+P9,historical,unseen source genes,same Newey organoid,4,3,0,0.75
+P2+P9,historical,unseen source genes,Bathini2026,0,0,0,
+P2+P9,historical,unseen source genes,Bernhardt2025,16,9,0,0.5625
+P2+P9,historical,unseen source genes,Chong2018,0,0,0,
+P2+P9,historical,unseen source genes,Newey2019,16,9,0,0.5625
+P2+P9,historical,unseen source genes,Stopfer2022,0,0,0,
+Parent gene,corrected,union,pooled,250,177,0,0.708
+Parent gene,corrected,union,within study,32,15,0,0.46875
+Parent gene,corrected,union,across studies,218,162,0,0.7431192660550459
+Parent gene,corrected,union,support matched,74,54,0,0.7297297297297297
+Parent gene,corrected,union,same study and support,32,15,0,0.46875
+Parent gene,corrected,union,both unchanged,42,39,0,0.9285714285714286
+Parent gene,corrected,union,both changed,32,15,0,0.46875
+Parent gene,corrected,union,same Newey organoid,4,0,0,0.0
+Parent gene,corrected,union,Bathini2026,0,0,0,
+Parent gene,corrected,union,Bernhardt2025,16,13,0,0.8125
+Parent gene,corrected,union,Chong2018,0,0,0,
+Parent gene,corrected,union,Newey2019,16,2,0,0.125
+Parent gene,corrected,union,Stopfer2022,0,0,0,
+Parent gene,fixed C=0.1,union,pooled,250,173,0,0.692
+Parent gene,fixed C=0.1,union,within study,32,18,0,0.5625
+Parent gene,fixed C=0.1,union,across studies,218,155,0,0.7110091743119266
+Parent gene,fixed C=0.1,union,support matched,74,55,0,0.7432432432432432
+Parent gene,fixed C=0.1,union,same study and support,32,18,0,0.5625
+Parent gene,fixed C=0.1,union,both unchanged,42,40,0,0.9523809523809523
+Parent gene,fixed C=0.1,union,both changed,32,15,0,0.46875
+Parent gene,fixed C=0.1,union,same Newey organoid,4,0,0,0.0
+Parent gene,fixed C=0.1,union,Bathini2026,0,0,0,
+Parent gene,fixed C=0.1,union,Bernhardt2025,16,14,0,0.875
+Parent gene,fixed C=0.1,union,Chong2018,0,0,0,
+Parent gene,fixed C=0.1,union,Newey2019,16,4,0,0.25
+Parent gene,fixed C=0.1,union,Stopfer2022,0,0,0,
+Parent gene,historical,union,pooled,250,194,0,0.776
+Parent gene,historical,union,within study,32,15,0,0.46875
+Parent gene,historical,union,across studies,218,179,0,0.8211009174311926
+Parent gene,historical,union,support matched,74,52,0,0.7027027027027027
+Parent gene,historical,union,same study and support,32,15,0,0.46875
+Parent gene,historical,union,both unchanged,42,39,0,0.9285714285714286
+Parent gene,historical,union,both changed,32,13,0,0.40625
+Parent gene,historical,union,same Newey organoid,4,0,0,0.0
+Parent gene,historical,union,Bathini2026,0,0,0,
+Parent gene,historical,union,Bernhardt2025,16,13,0,0.8125
+Parent gene,historical,union,Chong2018,0,0,0,
+Parent gene,historical,union,Newey2019,16,2,0,0.125
+Parent gene,historical,union,Stopfer2022,0,0,0,
+Support indicator,unfitted,shared in both arms,pooled,250,0,250,0.5
+Support indicator,unfitted,shared in both arms,within study,32,0,32,0.5
+Support indicator,unfitted,shared in both arms,across studies,218,0,218,0.5
+Support indicator,unfitted,shared in both arms,support matched,74,0,74,0.5
+Support indicator,unfitted,shared in both arms,same study and support,32,0,32,0.5
+Support indicator,unfitted,shared in both arms,both unchanged,42,0,42,0.5
+Support indicator,unfitted,shared in both arms,both changed,32,0,32,0.5
+Support indicator,unfitted,shared in both arms,same Newey organoid,4,0,4,0.5
+Support indicator,unfitted,shared in both arms,Bathini2026,0,0,0,
+Support indicator,unfitted,shared in both arms,Bernhardt2025,16,0,16,0.5
+Support indicator,unfitted,shared in both arms,Chong2018,0,0,0,
+Support indicator,unfitted,shared in both arms,Newey2019,16,0,16,0.5
+Support indicator,unfitted,shared in both arms,Stopfer2022,0,0,0,
+Support indicator,unfitted,union,pooled,250,168,74,0.82
+Support indicator,unfitted,union,within study,32,0,32,0.5
+Support indicator,unfitted,union,across studies,218,168,42,0.8669724770642202
+Support indicator,unfitted,union,support matched,74,0,74,0.5
+Support indicator,unfitted,union,same study and support,32,0,32,0.5
+Support indicator,unfitted,union,both unchanged,42,0,42,0.5
+Support indicator,unfitted,union,both changed,32,0,32,0.5
+Support indicator,unfitted,union,same Newey organoid,4,0,4,0.5
+Support indicator,unfitted,union,Bathini2026,0,0,0,
+Support indicator,unfitted,union,Bernhardt2025,16,0,16,0.5
+Support indicator,unfitted,union,Chong2018,0,0,0,
+Support indicator,unfitted,union,Newey2019,16,0,16,0.5
+Support indicator,unfitted,union,Stopfer2022,0,0,0,
+all-length yield depth and fractions,corrected,union,pooled,250,86,0,0.344
+all-length yield depth and fractions,corrected,union,within study,32,14,0,0.4375
+all-length yield depth and fractions,corrected,union,across studies,218,72,0,0.3302752293577982
+all-length yield depth and fractions,corrected,union,support matched,74,18,0,0.24324324324324326
+all-length yield depth and fractions,corrected,union,same study and support,32,14,0,0.4375
+all-length yield depth and fractions,corrected,union,both unchanged,42,0,0,0.0
+all-length yield depth and fractions,corrected,union,both changed,32,18,0,0.5625
+all-length yield depth and fractions,corrected,union,same Newey organoid,4,4,0,1.0
+all-length yield depth and fractions,corrected,union,Bathini2026,0,0,0,
+all-length yield depth and fractions,corrected,union,Bernhardt2025,16,0,0,0.0
+all-length yield depth and fractions,corrected,union,Chong2018,0,0,0,
+all-length yield depth and fractions,corrected,union,Newey2019,16,14,0,0.875
+all-length yield depth and fractions,corrected,union,Stopfer2022,0,0,0,
+all-length yield depth and fractions,fixed C=0.1,union,pooled,250,72,0,0.288
+all-length yield depth and fractions,fixed C=0.1,union,within study,32,13,0,0.40625
+all-length yield depth and fractions,fixed C=0.1,union,across studies,218,59,0,0.2706422018348624
+all-length yield depth and fractions,fixed C=0.1,union,support matched,74,17,0,0.22972972972972974
+all-length yield depth and fractions,fixed C=0.1,union,same study and support,32,13,0,0.40625
+all-length yield depth and fractions,fixed C=0.1,union,both unchanged,42,0,0,0.0
+all-length yield depth and fractions,fixed C=0.1,union,both changed,32,17,0,0.53125
+all-length yield depth and fractions,fixed C=0.1,union,same Newey organoid,4,4,0,1.0
+all-length yield depth and fractions,fixed C=0.1,union,Bathini2026,0,0,0,
+all-length yield depth and fractions,fixed C=0.1,union,Bernhardt2025,16,0,0,0.0
+all-length yield depth and fractions,fixed C=0.1,union,Chong2018,0,0,0,
+all-length yield depth and fractions,fixed C=0.1,union,Newey2019,16,13,0,0.8125
+all-length yield depth and fractions,fixed C=0.1,union,Stopfer2022,0,0,0,
+all-length yield depth and fractions,historical,union,pooled,250,73,0,0.292
+all-length yield depth and fractions,historical,union,within study,32,13,0,0.40625
+all-length yield depth and fractions,historical,union,across studies,218,60,0,0.27522935779816515
+all-length yield depth and fractions,historical,union,support matched,74,17,0,0.22972972972972974
+all-length yield depth and fractions,historical,union,same study and support,32,13,0,0.40625
+all-length yield depth and fractions,historical,union,both unchanged,42,0,0,0.0
+all-length yield depth and fractions,historical,union,both changed,32,17,0,0.53125
+all-length yield depth and fractions,historical,union,same Newey organoid,4,4,0,1.0
+all-length yield depth and fractions,historical,union,Bathini2026,0,0,0,
+all-length yield depth and fractions,historical,union,Bernhardt2025,16,0,0,0.0
+all-length yield depth and fractions,historical,union,Chong2018,0,0,0,
+all-length yield depth and fractions,historical,union,Newey2019,16,13,0,0.8125
+all-length yield depth and fractions,historical,union,Stopfer2022,0,0,0,

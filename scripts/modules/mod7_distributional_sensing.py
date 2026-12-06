@@ -107,43 +107,46 @@ class _IsometricLogReg:
         return self.clf.predict(Z @ self.v_proj if self.v_proj is not None else Z)
 
 
-def fit_nested_grouped_logreg(X: np.ndarray, y: np.ndarray, groups: np.ndarray, c_grid=C_GRID):
-    """Select L2 penalty C via inner leave-one-group-out log-loss, then refit on all training data."""
+def _training_basis(X):
     mu = X.mean(axis=0, keepdims=True)
     sd = X.std(axis=0, keepdims=True)
     keep = (sd > 1e-12).ravel()
     if not keep.any():
+        # An all-constant training design has only an intercept.
         keep = np.ones(X.shape[1], dtype=bool)
         sd = np.ones_like(sd)
-    Z_full = (X[:, keep] - mu[:, keep]) / sd[:, keep]
-    v_proj = None
-    if Z_full.shape[1] > 250:
-        u_mat, s_vals, vt_mat = np.linalg.svd(Z_full, full_matrices=False)
-        Z_work = u_mat * s_vals[None, :]
-        v_proj = vt_mat.T
-    else:
-        Z_work = Z_full
+    Z = (X[:, keep] - mu[:, keep]) / sd[:, keep]
+    projection = None
+    if Z.shape[1] > 250:
+        u, s, vt = np.linalg.svd(Z, full_matrices=False)
+        Z = u * s
+        projection = vt.T
+    return Z, mu, sd, keep, projection
 
-    uniq_g = sorted(np.unique(groups))
-    valid_g = [g for g in uniq_g if len(np.unique(y[groups != g])) >= 2]
-    best_c = 1.0
-    if len(valid_g) >= 2:
-        losses_by_c = []
-        for c in c_grid:
-            fold_losses = []
-            for g in valid_g:
-                itr = groups != g
-                ite = groups == g
-                clf = LogisticRegression(C=c, max_iter=2000, solver="liblinear", random_state=SEED)
-                clf.fit(Z_work[itr], y[itr])
-                probs = np.clip(clf.predict_proba(Z_work[ite])[:, 1], 1e-7, 1.0 - 1e-7)
-                fold_losses.append(float(-np.mean(y[ite] * np.log(probs) + (1 - y[ite]) * np.log(1 - probs))))
-            losses_by_c.append(float(np.mean(fold_losses)))
-        best_c = c_grid[int(np.argmin(np.round(losses_by_c, 10)))]
 
-    clf_final = LogisticRegression(C=best_c, max_iter=2000, solver="liblinear", random_state=SEED)
-    clf_final.fit(Z_work, y)
-    return _IsometricLogReg(clf_final, v_proj), mu, sd, keep, best_c
+def fit_nested_grouped_logreg(X: np.ndarray, y: np.ndarray, groups: np.ndarray, c_grid=C_GRID):
+    """Tune with equal lineage weights and fit all transformations on training rows."""
+    valid = [g for g in np.unique(groups) if len(np.unique(y[groups != g])) >= 2]
+    best_c = c_grid[0] if len(c_grid) == 1 else 1.0
+    if len(valid) >= 2 and len(c_grid) > 1:
+        losses = np.zeros((len(valid), len(c_grid)))
+        for i, g in enumerate(valid):
+            train = groups != g
+            Z, mu, sd, keep, projection = _training_basis(X[train])
+            Zval = (X[~train][:, keep] - mu[:, keep]) / sd[:, keep]
+            if projection is not None:
+                Zval = Zval @ projection
+            for j, c in enumerate(c_grid):
+                model = LogisticRegression(C=c, max_iter=2000, solver="liblinear", random_state=SEED)
+                model.fit(Z, y[train])
+                p = np.clip(model.predict_proba(Zval)[:, 1], 1e-7, 1 - 1e-7)
+                losses[i, j] = -np.mean(np.where(y[~train], np.log(p), np.log1p(-p)))
+        best_c = c_grid[np.argmin(np.round(losses.mean(axis=0), 10))]
+    Z, mu, sd, keep, projection = _training_basis(X)
+    model = LogisticRegression(C=best_c, max_iter=2000, solver="liblinear", random_state=SEED)
+    model.fit(Z, y)
+    return _IsometricLogReg(model, projection), mu, sd, keep, best_c
+
 
 
 def run_exp7a(cfg: PathResolver, out_dir: Path) -> dict:
@@ -399,6 +402,7 @@ def eval_newey_single_and_paired(samps: pd.DataFrame, rungs: dict[str, np.ndarra
 
     for rname, X in rungs.items():
         y_true_all, y_pred_all, y_score_all = [], [], []
+        single_by_org = {}
         for held in org_list:
             tr = groups != held
             te = groups == held
@@ -406,7 +410,9 @@ def eval_newey_single_and_paired(samps: pd.DataFrame, rungs: dict[str, np.ndarra
             Xte = (X[te][:, keep] - mu[:, keep]) / sd[:, keep]
             y_true_all.extend(y[te])
             y_pred_all.extend(clf.predict(Xte))
-            y_score_all.extend(clf.decision_function(Xte))
+            held_scores = clf.decision_function(Xte)
+            y_score_all.extend(held_scores)
+            single_by_org[held] = roc_auc_score(y[te], held_scores)
         ba_single = float(balanced_accuracy_score(y_true_all, y_pred_all))
         auc_single = float(roc_auc_score(y_true_all, y_score_all))
         mean_c, worst_c = _paired_concordance_nested(X, y, groups)
@@ -416,6 +422,8 @@ def eval_newey_single_and_paired(samps: pd.DataFrame, rungs: dict[str, np.ndarra
                 "cohort_task": "Newey_CRC_PDO_IFNg_vs_MEKi",
                 "representation": rname,
                 "single_sample_loo_bal_acc": ba_single,
+                "single_within_org_concordance": float(np.mean(list(single_by_org.values()))),
+                **{f"single_concordance_{o}": v for o, v in single_by_org.items()},
                 "single_sample_loo_auroc": auc_single,
                 "paired_shift_loo_concordance": mean_c,
                 "paired_shift_worst_org": worst_c,
@@ -424,6 +432,7 @@ def eval_newey_single_and_paired(samps: pd.DataFrame, rungs: dict[str, np.ndarra
 
     X180 = rungs["R2_PosAA180"]
     y_true_all, y_pred_all, y_score_all, concs_rbf = [], [], [], []
+    single_by_org = {}
     for held in org_list:
         tr = groups != held
         te = groups == held
@@ -437,7 +446,9 @@ def eval_newey_single_and_paired(samps: pd.DataFrame, rungs: dict[str, np.ndarra
         clf = LogisticRegression(C=1.0, max_iter=2000, random_state=SEED).fit(Ktr, y[tr])
         y_true_all.extend(y[te])
         y_pred_all.extend(clf.predict(Kte))
-        y_score_all.extend(clf.decision_function(Kte))
+        held_scores = clf.decision_function(Kte)
+        y_score_all.extend(held_scores)
+        single_by_org[held] = roc_auc_score(y[te], held_scores)
 
         tr_orgs = [o for o in org_list if o != held]
         d_tr = np.vstack(
@@ -461,6 +472,8 @@ def eval_newey_single_and_paired(samps: pd.DataFrame, rungs: dict[str, np.ndarra
         {
             "cohort_task": "Newey_CRC_PDO_IFNg_vs_MEKi",
             "representation": "R3_Nonlinear_RBF_PosAA180",
+            "single_within_org_concordance": float(np.mean(list(single_by_org.values()))),
+            **{f"single_concordance_{o}": v for o, v in single_by_org.items()},
             "single_sample_loo_bal_acc": float(balanced_accuracy_score(y_true_all, y_pred_all)),
             "single_sample_loo_auroc": float(roc_auc_score(y_true_all, y_score_all)),
             "paired_shift_loo_concordance": float(np.mean(concs_rbf)),
@@ -596,6 +609,8 @@ def eval_velz_ladder(cfg: PathResolver) -> list[dict]:
             "subgroup_k4_bal_acc": float(balanced_accuracy_score(y_sub_true, y_sub_pred)),
         }
     )
+    for row in rows:
+        row.update(cv_design="4-fold stratified by methylation subgroup", n_train_per_fold=21, n_test_per_fold=7)
     return rows
 
 
@@ -603,6 +618,14 @@ def build_paired_shift_catalog(cfg: PathResolver) -> list[dict]:
     entries = []
 
     def make_entry(study, lineage, contrast_id, drug_class, bio_state, time_h, df_ref, df_trt):
+        # All-length ion yield, detection depth and detected-sequence fractions at 8, 9, 10 and ≥11 residues.
+        def arm_summary(frame):
+            w = frame.loc[frame["intensity"] > 0].groupby("peptide")["intensity"].sum()
+            lengths = w.index.str.len()
+            return np.array([np.log2(w.sum()), np.log2(len(w)),
+                             *(np.mean(lengths == n) for n in (8, 9, 10)), np.mean(lengths >= 11)])
+
+        length_shift = arm_summary(df_trt) - arm_summary(df_ref)
         r9 = df_ref[df_ref["peptide"].map(lambda s: len(str(s)) == 9 and set(str(s)) <= set(AMINO_ACIDS))].copy()
         t9 = df_trt[df_trt["peptide"].map(lambda s: len(str(s)) == 9 and set(str(s)) <= set(AMINO_ACIDS))].copy()
         if "locus" not in r9.columns:
@@ -658,6 +681,7 @@ def build_paired_shift_catalog(cfg: PathResolver) -> list[dict]:
             "q0": q0,
             "q1": q1,
             "dq": dq,
+            "all_length_delta": length_shift,
             "nuis_delta": np.array(
                 [
                     np.log2(w1.sum() / w0.sum()),
@@ -748,7 +772,7 @@ def build_paired_shift_catalog(cfg: PathResolver) -> list[dict]:
         df_t = peps[peps["sample_id"].isin(t_ids) & (peps["intensity"] > 0)].groupby("peptide", as_index=False).agg(intensity=("intensity", "mean"), gene=("gene", "first"))
         df_r["locus"] = df_r["peptide"].map(lambda s, _l=lin: donor_pep_to_loc.get((_l, s), ""))
         df_t["locus"] = df_t["peptide"].map(lambda s, _l=lin: donor_pep_to_loc.get((_l, s), ""))
-        ent = make_entry(study, lin, f"{study}_{lin}_{trt}", trt, bstate, 48.0, df_r, df_t)
+        ent = make_entry(study, lin, f"{study}_{lin}_{trt}", trt, bstate, 24.0 if trt == "IFNG" else 18.0, df_r, df_t)
         if ent is not None:
             ent["cell_subline"] = lin
             ent["is_drug_exposed"] = 0
@@ -886,6 +910,19 @@ def run_exp7c(cfg: PathResolver, entries: list[dict], out_dir: Path) -> dict:
         perm_ge = sum(1 for s_idx in all_subsets if sum(stats.rankdata(scores_te)[list(s_idx)]) >= obs_rank_sum - 1e-12)
         exact_test_p = float(perm_ge / len(all_subsets))
 
+        exposed = np.flatnonzero(drug_mask)
+        times = np.array([e["time_h"] for e in test_sk])
+        matched_pairs = [exposed[times[exposed] == t] for t in sorted(set(times[exposed]))]
+        assert len(exposed)==4 and all(sorted(y_te[p])==[0,1] for p in matched_pairs)
+        def rank_tail(assignments):
+            # Rank sums implement the same AUROC statistic used on all eight.
+            ranks = stats.rankdata(scores_te[exposed])
+            rank_map = dict(zip(exposed, ranks))
+            observed = sum(rank_map[i] for i in exposed if y_te[i])
+            return np.mean([sum(rank_map[i] for i in ids) >= observed-1e-12 for ids in assignments])
+        exact_exposed = rank_tail(list(itertools.combinations(exposed, 2)))
+        exact_time = rank_tail(list(itertools.product(*matched_pairs)))
+
         challenge_rows.append(
             {
                 "training_design": "Bernhardt_MaMel63a+UKEMel105b_to_SKMel28_ZeroHLAOverlap",
@@ -895,6 +932,8 @@ def run_exp7c(cfg: PathResolver, entries: list[dict], out_dir: Path) -> dict:
                 "n_test_skmel28": len(test_sk),
                 "auroc_all_skmel28_8runs": auc_all_sk,
                 "exact_combinatorial_p_2of8": exact_test_p,
+                "exact_p_exposed_2of4": exact_exposed,
+                "exact_p_swap_within_time": exact_time,
                 "concordance_treated_wt_vs_dr": wt_vs_dr_conc,
                 "mean_score_wt_drug": float(np.mean(wt_scores)),
                 "mean_score_dr_drug": float(np.mean(dr_scores)),

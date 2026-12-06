@@ -1,0 +1,17 @@
+Cohort_Table	Tier	Rows	Explicit_NA_Int	Zero_NonPos	Empty_Unmapped_Gene	MultiGene_Semicolon	NonCanonical_AA	Outside_8_14mer	Complete_Pct
+Stopfer CDK4/6i melanoma	Core	52338	0	0	0	0	0	270	100.0
+Newey CRC PDO (2017 baseline, 2018 treated)	Core	512594	0	0	691	36313	0	4481	99.9
+Newey CRC PDO (2023 synthesis)	Core	72512	8971	0	0	0	0	964	87.6
+Velz medulloblastoma (N=28)	Core	62944	0	1888	0	0	0	0	100.0
+Bathini MHC1-TIP PDO	Core	33941	0	0	0	0	0	0	100.0
+Bathini MHC1-TIP A375	Core	11164	0	0	0	0	0	0	100.0
+Chong ovarian (UWB1.289)	Core	31821	0	0	0	0	0	0	100.0
+Shapiro HAP1 11-KO atlas	Core	264731	0	0	0	0	0	0	100.0
+Abelin MONTE LUAD (HLA-I)	Core	64584	0	0	0	0	0	0	100.0
+Abelin MONTE LUAD (HLA-II strict)	Core (Neg Ctrl)	24595	0	0	0	0	0	15897	100.0
+Stopfer 2022 MEKi melanoma	Core	319406	0	0	18	0	0	1781	100.0
+Bernhardt 2025 pulsed-SILAC	Core	85411	0	5979	129	0	0	200	99.8
+Aranha 2026 HAP1 APPM-KO x IFNg	External	160757	0	0	22	344	0	0	100.0
+Carre 2025 ECN90 beta-cell (rep freq)	External	784	0	0	0	141	0	0	100.0
+Carre 2025 ECN90 beta-cell (intensity)	External	432	0	0	0	0	0	0	100.0
+Carre 2025 primary human islets	External	385	0	0	0	121	15	15	100.0

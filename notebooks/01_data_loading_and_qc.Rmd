@@ -152,7 +152,7 @@ schema_dict = pd.DataFrame([
 
 cohort_specs = [
     ("Stopfer CDK4/6i melanoma", "Core", "stopfer/peptides_long.tsv", "\t", "peptide", "signal", "sample_id"),
-    ("Newey CRC PDO (2018 replicates)", "Core", "newey2019_replicates/peptides_long.tsv.gz", "\t", "peptide", "intensity", "sample_id"),
+    ("Newey CRC PDO (2017 baseline, 2018 treated)", "Core", "newey2019_replicates/peptides_long.tsv.gz", "\t", "peptide", "intensity", "sample_id"),
     ("Newey CRC PDO (2023 synthesis)", "Core", "newey2023/peptides_long.tsv.gz", "\t", "peptide", "intensity", "sample_id"),
     ("Velz medulloblastoma (N=28)", "Core", "velz2025/peptides_long.tsv.gz", "\t", "peptide", "intensity", "sample_id"),
     ("Bathini MHC1-TIP PDO", "Core", "visibility_mhc1tip_gene_unique/pdo/peptides.tsv.gz", "\t", "peptide", "intensity", "sample_id"),
@@ -181,6 +181,10 @@ for cname, tier, rel, sep, pcol, icol, scol in cohort_specs:
     peps = df[pcol].astype(str).str.strip().str.upper()
     len_s = peps.str.len()
     n_units = int(df[scol].nunique()) if scol in df.columns else 1
+    if cname.startswith("Carre 2025 ECN90"):
+        n_units = 2  # Basal and IFN-alpha arms in the wide-format assay.
+    elif cname == "Carre 2025 primary human islets":
+        n_units = 2  # Islet22 and islet27 are donors, each with duplicate technical runs.
     inv_rows.append({
         "Cohort_Table": cname,
         "Tier": tier,
@@ -537,7 +541,8 @@ step01_qc_rules = {
     "external_staged_rows": int(ext_obs),
     "total_staged_rows": int(total_obs),
     "excluded_qc_samples": ["mhc1tip_peptide_A375_control_2"],
-    "newey_primary_era": 2018,
+    "newey_untreated_era": 2017,
+    "newey_treated_era": 2018,
     "bernhardt_table4_polarity_flipped": True,
     "skmel28_shared_4digit_hlas": int(len(set(b_tr_al) & set(b_sk_al))),
     "velz_exact_matched_n": int(velz_align["Exact_ID_Match"].iloc[0]),

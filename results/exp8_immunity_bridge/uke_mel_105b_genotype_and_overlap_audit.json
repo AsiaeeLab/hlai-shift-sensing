@@ -10,7 +10,7 @@
     "HLA-A*03:01": 6325,
     "HLA-B*35:01": 940,
     "HLA-C*04:01": 532,
-    "NaN": 59,
+    "Unassigned": 59,
     "HLA-A*02:01": 30
   },
   "table8_B3501_unique_9mers": 400,

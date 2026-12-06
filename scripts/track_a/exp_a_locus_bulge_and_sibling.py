@@ -49,7 +49,7 @@ import pandas as pd
 from scipy import stats
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "code"))
 sys.path.insert(0, str(REPO / "code" / "salvage"))
 
@@ -63,11 +63,9 @@ AA_IDX = {a: i for i, a in enumerate(AA_LIST)}
 LOCI = ("A", "B", "C")
 LOC_IDX = {"A": 0, "B": 1, "C": 2}
 
-OUT_DIR = REPO / "results" / "swarm_exp" / "exp_a_locus_bulge"
-SWARM_DATA = Path("/data4/datasets/imm-presentation-state/swarm_data")
-EXT_BRIDGE_35 = Path(
-    "/data4/datasets/imm-presentation-state/processed_external_bridge/paired_35_contrasts_9mer_weights.tsv.gz"
-)
+OUT_DIR = Path(os.environ.get("SALVAGE_RESULTS", REPO / "code-deposit/results")) / "track_a"
+SWARM_DATA = Path(os.environ.get("SWARM_DATA", os.environ.get("DATA_DIR", REPO / "data/external/swarm_data")))
+EXT_BRIDGE_35 = REPO / "code-deposit/data/processed/paired_35_contrasts_9mer_weights.tsv.gz"
 MHC_CACHE = REPO / "data/processed/salvage_followup/benchmark35_and_external_mhcflurry_donor_alleles.tsv.gz"
 SKMEL5_NON9_CACHE = SWARM_DATA / "skmel5_non9mer_mhcflurry_calls.tsv.gz"
 

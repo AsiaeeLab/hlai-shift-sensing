@@ -1,0 +1,16 @@
+{
+  "chain_stages_verified": [
+    "step01",
+    "step02",
+    "step03",
+    "step04",
+    "step05"
+  ],
+  "n_figures_verified": 14,
+  "n_csv_tables_verified": 32,
+  "audit_passed": 49,
+  "audit_total": 49,
+  "lobo_retained_mech_auroc": 0.7245884855004879,
+  "lobo_high_persist_mech_auroc": 0.8716244673515043,
+  "lobo_durable_aff_auroc": 0.6351190458490326
+}

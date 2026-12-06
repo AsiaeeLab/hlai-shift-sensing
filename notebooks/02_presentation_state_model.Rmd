@@ -299,6 +299,8 @@ tiers_tbl = pd.DataFrame([
 
 # Save Stage-2 derived summary for Report 03 -> Report 05 chaining
 step02_summary = {
+    "all_eight_proteome_r2_min": float(min(elast_t.r_squared.min(), f7a_t.r_squared.min())),
+    "all_eight_proteome_r2_max": float(max(elast_t.r_squared.max(), f7a_t.r_squared.max())),
     "proteome_r2_min": float(elast_t["r_squared"].min()),
     "proteome_r2_max": float(elast_t["r_squared"].max()),
     "disattenuated_r2_min": float(disatt_t["r2_fully_disattenuated"].min()),

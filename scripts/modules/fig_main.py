@@ -79,11 +79,11 @@ def add_panel_label(ax: plt.Axes, label: str, x: float = -0.15, y: float = 1.05)
 def save_fig(fig: plt.Figure, stem: str, *, svg: bool = False, tight: bool = True) -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     kw = {"bbox_inches": "tight", "pad_inches": 0.04} if tight else {"bbox_inches": fig.bbox_inches}
-    fig.savefig(FIG_DIR / f"{stem}.pdf", **kw)
+    fig.savefig(FIG_DIR / f"{stem}.pdf", metadata={"CreationDate": None}, **kw)
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=300, **kw)
     if svg:
-        with plt.rc_context({"svg.fonttype": "none"}):
-            fig.savefig(FIG_DIR / f"{stem}.svg", **kw)
+        with plt.rc_context({"svg.fonttype": "none", "svg.hashsalt": "presentation-state"}):
+            fig.savefig(FIG_DIR / f"{stem}.svg", metadata={"Date": None}, **kw)
     plt.close(fig)
 
 
@@ -568,7 +568,7 @@ def draw_fig1_section(ax):
     )
     art.label(box_x + box_w / 2, 54.9, r"$q_i = \Phi\pi_i$", 2.18, INK, True)
     art.label(box_x + box_w / 2, 59.9, r"Paired $\Delta q_c$", 2.18, BLUE_INK, True)
-    art.label(box_x + box_w / 2, 66.4, "0.95 / 0.79", 2.05, TEAL, True)
+    art.label(box_x + box_w / 2, 66.4, "9-mer shift", 2.05, TEAL, True)
 
     # 4. Contrasting unpaired tumor biopsy on far right
     biopsy_admixture(art.at(109.2, 56.2, 0.70))
@@ -657,10 +657,15 @@ def make_graphical_abstract() -> None:
 
     paired_readout(art)
     art.line([(3.9, 105.7), (116.1, 105.7)], "#CFDADF", 0.22)
+    transfer = pd.read_csv(RES / "exp9_post_meeting/positional_ablation_and_subsets.csv")
+    auc = transfer[transfer.sequence_coding == "Isobaric_IL_Harmonized"].set_index("subset_key").loso_strict_auroc
+    pairs = pd.read_csv(RES / "remediation/decoder_pair_metrics.csv")
+    pairs = pairs[(pairs.model=="Full P1-P9") & (pairs.tuning=="corrected") & (pairs.restriction=="union")].set_index("comparison")
+    within_pairs, total_pairs = pairs.at["within study", "pairs"], pairs.at["pooled", "pairs"]
     for x, score, metric, detail, color in [
-        (20.5, "0.95 / 0.79", "PosAA180 AUROC", "LOLO / strict cross-study", BLUE_INK),
-        (60.0, "76.8%", "Within-locus motif", "Cross-study shift share", COPPER),
-        (99.5, "+4.86", "IFN-α β-cell bridge", "Frozen IFN-γ decoder", TEAL),
+        (20.5, f"{auc['Only_P2']:.3f}", "P2 alone", "Pooled LOSO AUROC", BLUE_INK),
+        (60.0, f"{auc['Conditional_HLA_ABC_Shares_2df']:.3f}", "HLA-A/B/C shares", "Pooled LOSO AUROC", COPPER),
+        (99.5, f"{within_pairs} / {total_pairs}", "Within-study pairs", "IFN versus MAPKi", TEAL),
     ]:
         art.label(x, 109.75, score, 4.35, color, True)
         art.label(x, 114.10, metric, 2.65, INK, True)
@@ -693,17 +698,18 @@ def make_fig1() -> None:
     ari_c96_rna = float(vari[(vari["first"] == "RNA") & (vari["second"] == "coarse96")]["score"].iloc[0])
 
     labels_b = [
-        "Cross-PDO (C96)",
-        "Paired PDO (C96)",
-        "Paired PDO (AA20)",
-        "RNA vs. Meth ARI",
-        "C96 vs. Meth ARI",
-        "C96 vs. RNA ARI",
+        "Single, threshold BA",
+        "Single, concordance",
+        "Paired, concordance",
+        "RNA vs. Meth (ARI)",
+        "Bulge-4c vs. Meth (ARI)",
+        "Bulge-4c vs. RNA (ARI)",
     ]
+    single = pd.read_csv(RES / "exp7_distributional_sensing/exp7b_newey_representation_ladder.tsv", sep="\t").set_index("representation").loc["R1_Coarse96"]
     vals_b = [
-        float(bench.iloc[0]["primary_metric"]),
-        float(bench.iloc[1]["primary_metric"]),
-        float(bench.iloc[1]["secondary_metric"]),
+        single.single_sample_loo_bal_acc,
+        single.single_within_org_concordance,
+        single.paired_shift_loo_concordance,
         ari_rna_meth,
         ari_c96_meth,
         ari_c96_rna,
@@ -711,14 +717,15 @@ def make_fig1() -> None:
     cols_b = [C_VERM, C_BLUE, C_SKY, C_GREEN, C_GOLD, C_VERM]
     y_pos = np.arange(len(labels_b))[::-1]
     ax_b.barh(y_pos, vals_b, height=0.60, color=cols_b, edgecolor="none", alpha=0.90)
+    ax_b.axhline(2.5, ls=":", lw=0.75, color=C_GRAY, alpha=0.8)
     ax_b.axvline(0.5, ls="--", lw=0.75, color=C_GRAY, alpha=0.7)
     ax_b.axvline(0.0, ls="-", lw=0.65, color="#111111")
     for yp, v in zip(y_pos, vals_b):
-        ax_b.text(v + 0.025, yp, f"{v:.2f}", va="center", fontsize=6.8, fontweight="bold" if v > 0.6 else "normal")
+        ax_b.text(v + 0.025, yp, f"{v:.2f}", va="center", fontsize=6.6, fontweight="bold" if v > 0.6 else "normal")
     ax_b.set_yticks(y_pos)
-    ax_b.set_yticklabels(labels_b, fontsize=6.7)
+    ax_b.set_yticklabels(labels_b, fontsize=6.0)
     ax_b.set_xlim(-0.02, 1.24)
-    ax_b.set_xlabel("Score / ARI", fontsize=7.6)
+    ax_b.set_xlabel("Bulge-4c (top) / ARI (bottom)", fontsize=6.6)
     ax_b.tick_params(axis="x", labelsize=6.8)
     despine(ax_b)
 
@@ -780,9 +787,11 @@ def make_fig1() -> None:
     ax_d.bar(x_idx - w / 2, r2_vals, width=w, color=C_VERM, label="Proteome $R^2$ (%)")
     ax_d.bar(x_idx + w / 2, dv_vals, width=w, color=C_BLUE, label="Sibling $>2\\times$ (%)")
     ax_d.axvline(5.5, ls=":", lw=0.8, color=C_GRAY)
+    ax_d.text(1.6, 67, "IFN-$\\gamma$ (6)", ha="center", va="bottom", fontsize=6.2, color="#334155", fontweight="bold")
+    ax_d.text(6.6, 36, "Other (2)", ha="center", va="bottom", fontsize=6.0, color="#475569")
     ax_d.set_xticks(x_idx)
     ax_d.set_xticklabels([r[0] for r in plot_rows], fontsize=6.5, rotation=38, ha="right")
-    ax_d.set_ylim(0, 88)
+    ax_d.set_ylim(0, 92)
     ax_d.set_ylabel("Percentage (%)", fontsize=7.6)
     ax_d.tick_params(axis="y", labelsize=6.8)
     ax_d.legend(frameon=False, loc="upper right", fontsize=6.5)
@@ -804,14 +813,15 @@ def make_fig_distributional() -> None:
     tr_db = tr[tr["sequence_coding"] == "Database_20AA"].set_index("representation")
     tr_il = tr[tr["sequence_coding"] == "Isobaric_IL_Harmonized"].set_index("representation")
 
+    positions = pd.read_csv(RES / "exp9_post_meeting/positional_ablation_and_subsets.csv")
+    positions = positions[positions.sequence_coding == "Isobaric_IL_Harmonized"].set_index("subset_key")
     items_a = [
-        ("P4–P7 pairs", tr_db.loc["R1_Coarse96", "lolo_auroc"], tr_db.loc["R1_Coarse96", "loso_strict_auroc"]),
-        ("P2, P9 anchors", tr_db.loc["R2c_Anchor40", "lolo_auroc"], tr_db.loc["R2c_Anchor40", "loso_strict_auroc"]),
-        ("Exact 9-mer", tr_il.loc["R4_Peptide_Identity", "lolo_auroc"], tr_il.loc["R4_Peptide_Identity", "loso_strict_auroc"]),
-        ("Parent gene", tr_db.loc["R5_SourceGene_Oracle", "lolo_auroc"], tr_db.loc["R5_SourceGene_Oracle", "loso_strict_auroc"]),
-        ("P1–P9 (20-AA)", tr_db.loc["R2_PosAA180", "lolo_auroc"], tr_db.loc["R2_PosAA180", "loso_strict_auroc"]),
-        ("P1–P9 (I=L)", tr_il.loc["R2_PosAA180", "lolo_auroc"], tr_il.loc["R2_PosAA180", "loso_strict_auroc"]),
+        (name, positions.at[key, "lolo_auroc"], positions.at[key, "loso_strict_auroc"])
+        for name, key in [("Full P1–P9", "Full_9mer_Motif_P1_to_P9"), ("P2+P9", "HLA_Anchors_P2_P9"),
+                          ("P2", "Only_P2"), ("A/B/C shares", "Conditional_HLA_ABC_Shares_2df")]
     ]
+    items_a.extend((label, tr_il.at[k,"lolo_auroc"], tr_il.at[k,"loso_strict_auroc"])
+                   for label,k in [("Exact 9-mer","R4_Peptide_Identity"),("Parent gene","R5_SourceGene_Oracle")])
     xa = np.arange(len(items_a))
     wb = 0.36
     lolo_v = [float(x[1]) for x in items_a]
@@ -833,37 +843,16 @@ def make_fig_distributional() -> None:
     # Panel B: Empirical Kitagawa-Oaxaca Locus Allocation vs Within-Locus Motif Decomposition (MHCflurry35 + Refits)
     ax_b = fig.add_subplot(gs[0, 1])
     add_panel_label(ax_b, "B")
-    ko = pd.read_csv(r8 / "kitagawa_oaxaca_locus_vs_motif_decomposition.csv")
-    ko_lolo = ko[(ko["regime"] == "MHCflurry35_Hard_500nM") & (ko["sequence_coding"] == "Isobaric_IL_Harmonized") & (ko["eval_split"] == "LOLO")].iloc[0]
-    ko_loso = ko[(ko["regime"] == "MHCflurry35_Hard_500nM") & (ko["sequence_coding"] == "Isobaric_IL_Harmonized") & (ko["eval_split"] == "LOSO")].iloc[0]
-    ko_cov = ko[(ko["regime"] == "MHCflurry35_Hard_500nM") & (ko["sequence_coding"] == "Refit_Assigned_Coverage_Only_1df")].iloc[0]
-    ko_abc = ko[(ko["regime"] == "MHCflurry35_Hard_500nM") & (ko["sequence_coding"] == "Refit_Conditional_ABC_Given_Assigned_2df")].iloc[0]
-
-    bars_b = [
-        ("Assigned cov.", float(ko_cov["auroc_projected_between_locus"]), float(ko_cov["auroc_projected_within_locus"])),
-        ("Cond. A/B/C", float(ko_abc["auroc_projected_between_locus"]), float(ko_abc["auroc_projected_within_locus"])),
-        ("Between-locus", float(ko_lolo["auroc_projected_between_locus"]), float(ko_loso["auroc_projected_between_locus"])),
-        ("Within-locus", float(ko_lolo["auroc_projected_within_locus"]), float(ko_loso["auroc_projected_within_locus"])),
-    ]
-    xb = np.arange(len(bars_b))
-    ax_b.bar(xb - wb / 2, [r[1] for r in bars_b], width=wb, color=C_BLUE, label="LOLO")
-    ax_b.bar(xb + wb / 2, [r[2] for r in bars_b], width=wb, color=C_GOLD, label="Strict LOSO")
-    ax_b.axhline(0.50, ls="--", lw=0.8, color=C_GRAY)
-    ax_b.text(
-        0.03,
-        0.97,
-        f"LOSO gap:\n{ko_loso['pct_linear_gap_from_within_locus']:.1f}% within\n{ko_loso['pct_linear_gap_from_between_locus']:.1f}% between",
-        transform=ax_b.transAxes,
-        va="top",
-        fontsize=7.0,
-        bbox=dict(boxstyle="round,pad=0.16", fc="#F8FAFC", ec="#CBD5E1", lw=0.6),
-    )
-    ax_b.set_xticks(xb)
-    ax_b.set_xticklabels([r[0] for r in bars_b], fontsize=7.4, rotation=24, ha="right")
-    ax_b.set_ylim(0.0, 1.32)
-    ax_b.set_yticks([0.0, 0.25, 0.50, 0.75, 1.00])
-    ax_b.set_ylabel("Component AUROC (35 contrasts)")
-    ax_b.legend(frameon=False, loc="upper right", fontsize=7.2)
+    gaps = pd.read_csv(RES / "remediation/decomposition_sensitivities.csv")
+    gaps = gaps[(gaps.tuning == "corrected") & (gaps.omitted_study == "none")].set_index(["strata","weighting"])
+    ordered = gaps.loc[[("locus","contrast"),("locus","study within class"),("allele","contrast"),("allele","study within class")]]
+    xb = np.arange(len(ordered))
+    ax_b.bar(xb-wb/2, ordered.within_group, width=wb, color=C_BLUE, label="Within")
+    ax_b.bar(xb+wb/2, ordered.between_group, width=wb, color=C_GOLD, label="Between")
+    ax_b.axhline(0, color=C_GRAY, lw=0.7)
+    ax_b.set_xticks(xb, ["Locus\npooled","Locus\nstudy-equal","Allele\npooled","Allele\nstudy-equal"], fontsize=7.1)
+    ax_b.set_ylabel("IFN minus MAPKi linear score gap")
+    ax_b.legend(frameon=False, loc="lower right", fontsize=7)
     despine(ax_b)
 
     # Panel C: Frozen External Experimental Bridge (Aranha 2026 PXD085470 HAP1 +/- IFNg & Carre 2025 PXD045265 ECN90 +/- IFNa)
@@ -895,7 +884,7 @@ def make_fig_distributional() -> None:
     ax_c.axhline(0.0, ls="--", lw=0.8, color=C_GRAY)
     ax_c.set_xticks(xc)
     ax_c.set_xticklabels([x[0] for x in ext_items], fontsize=7.4, rotation=24, ha="right")
-    ax_c.set_ylim(-1.8, 13.2)
+    ax_c.margins(y=0.22)
     ax_c.set_ylabel("Frozen 9-mer motif (I=L) shift")
     ax_c.legend(frameon=False, loc="upper left", fontsize=7.1)
     despine(ax_c)
@@ -923,19 +912,9 @@ def make_fig_distributional() -> None:
     ax_d.scatter([], [], s=32, marker="o", color="#333333", label="24 h")
     ax_d.scatter([], [], s=32, marker="^", color="#333333", label="72 h")
     ax_d.axhline(0.0, ls=":", lw=0.8, color=C_GRAY)
-    ax_d.text(
-        0.98,
-        0.97,
-        f"0 shared 4-digit HLAs\nMock-adj. DiD: +{did_il.loc[24, 'mock_adjusted_did']:.2f} (24h),\n+{did_il.loc[72, 'mock_adjusted_did']:.2f} (72h); Unseen-9mer AUROC 1.00",
-        transform=ax_d.transAxes,
-        ha="right",
-        va="top",
-        fontsize=7.2,
-        bbox=dict(boxstyle="round,pad=0.18", fc="#F8FAFC", ec="#CBD5E1", lw=0.6),
-    )
     ax_d.set_xticks(xd)
     ax_d.set_xticklabels([c[2] for c in order_cats], fontsize=7.6)
-    ax_d.set_ylim(-11.5, 19.5)
+    ax_d.margins(y=0.28)
     ax_d.set_ylabel("Full 9-mer motif (I=L) score")
     ax_d.legend(frameon=False, loc="lower left", fontsize=7.4)
     despine(ax_d)
@@ -1049,6 +1028,7 @@ def make_fig_anatomy_and_logos() -> None:
     ax_auc = fig.add_subplot(gs_top[0, 1], sharey=ax_grid)
     add_panel_label(ax_grid, "A", x=-0.34, y=1.04)
 
+    identity = pd.read_csv(RES / "remediation/skmel_identity.csv").set_index("feature").auroc
     rows_spec = [
         ("Full (P1–P9)", [1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
          float(ab_il.loc["Full_9mer_Motif_P1_to_P9", "lolo_auroc"]),
@@ -1085,11 +1065,11 @@ def make_fig_anatomy_and_logos() -> None:
         ("Seq-ID (exact 9-mer)", [0, 0, 0, 0, 0, 0, 0, 0, 0, 5],
          float(tr_il_idx.loc["R4_Peptide_Identity", "lolo_auroc"]),
          float(tr_il_idx.loc["R4_Peptide_Identity", "loso_strict_auroc"]),
-         0.333333),
+         identity.at["peptides"]),
         ("Gene-Share", [0, 0, 0, 0, 0, 0, 0, 0, 0, 6],
          float(tr_db_idx.loc["R5_SourceGene_Oracle", "lolo_auroc"]),
          float(tr_db_idx.loc["R5_SourceGene_Oracle", "loso_strict_auroc"]),
-         np.nan),
+         identity.at["genes"]),
     ]
 
     tile_palette = {
@@ -1186,7 +1166,8 @@ def make_fig_anatomy_and_logos() -> None:
     logo_il = logo_df[logo_df["sequence_coding"] == "Isobaric_IL_Harmonized"].copy()
 
     draw_pssm_heatmap(ax_hm1, logo_il, "mean_dq_ifng_pp", vmax=5.8, annotate_thresh=1.55, fmt="{:+.1f}", show_ylabels=True, cbar_label="IFN-$\\gamma$ $\\Delta q$ (pp)")
-    draw_pssm_heatmap(ax_hm2, logo_il, "frozen_beta_std", vmax=0.18, annotate_thresh=0.132, fmt="{:+.2f}", show_ylabels=False, cbar_label="Decoder $\\hat{\\beta}\\cdot\\mathrm{SD}$")
+    beta_magnitude = logo_il["frozen_beta_std"].abs()
+    draw_pssm_heatmap(ax_hm2, logo_il, "frozen_beta_std", vmax=beta_magnitude.max(), annotate_thresh=beta_magnitude.quantile(0.97), fmt="{:+.2f}", show_ylabels=False, cbar_label="Decoder $\\hat{\\beta}\\cdot\\mathrm{SD}$")
 
     chem_leg = [
         mpatches.Patch(fc=C_BLUE, label="Hydrophobic"),
@@ -1220,7 +1201,7 @@ def make_fig_anatomy_and_logos() -> None:
     only_loso = [float(ab_il.loc[f"Only_P{p}", "loso_strict_auroc"]) for p in pos_x]
     drop_sk = [float(ab_il.loc[f"Drop_P{p}", "skmel28_8run_auroc"]) for p in pos_x]
 
-    ax_c.axhline(0.788, ls=":", lw=0.9, color=C_GREEN, alpha=0.8)
+    ax_c.axhline(ab_il.at["Full_9mer_Motif_P1_to_P9", "loso_strict_auroc"], ls=":", lw=0.9, color=C_GREEN, alpha=0.8)
     ax_c.axhline(0.500, ls="--", lw=0.75, color=C_GRAY)
     ax_c.plot(pos_x, drop_loso, "-s", color=C_GREEN, lw=1.4, ms=4.2, label="Drop $P_k$ (LOSO)")
     ax_c.plot(pos_x, only_loso, "--o", color=C_BLUE, lw=1.2, ms=3.8, label="Only $P_k$ (LOSO)")
@@ -1248,16 +1229,6 @@ def make_fig_anatomy_and_logos() -> None:
     ax_d.bar(xd, vals_d, width=0.60, color=[x[2] for x in d_items], alpha=0.90)
     for xi, vv in enumerate(vals_d):
         ax_d.text(xi, vv + 0.018, f"{vv:.2f}", ha="center", fontsize=6.7, fontweight="bold" if xi in (0, 3) else "normal", color="#111111")
-    ax_d.annotate(
-        "−39.8% (95.5% share ≥1 supertype)",
-        xy=(3, vals_d[3] + 0.06),
-        xytext=(2.35, 0.72),
-        ha="center",
-        fontsize=6.7,
-        fontweight="bold",
-        color=C_BLUE,
-        arrowprops=dict(arrowstyle="->", lw=0.8, color=C_BLUE),
-    )
     ax_d.set_xticks(xd)
     ax_d.set_xticklabels([x[0] for x in d_items], fontsize=6.7)
     ax_d.set_ylim(0.0, 0.84)
@@ -1329,17 +1300,10 @@ def make_fig2() -> None:
     xg = np.linspace(pt["appm_core_prot_noIP"].min() - 0.3, pt["appm_core_prot_noIP"].max() + 0.3, 100)
     s1, i1 = np.polyfit(pt["appm_core_prot_noIP"], pt["log2_n_hlai_peptides"], 1)
     ax_c.plot(xg, s1 * xg + i1, ls="--", lw=1.1, color="#111111")
-    row_ap = tests[(tests["hypothesis"] == "APPM core protein vs log2(HLA-I breadth)") & (tests["workflow"] == "noIP")].iloc[0]
-    row_ft = tests[(tests["hypothesis"] == "APPM core protein vs log2(HLA-I breadth)") & (tests["workflow"] == "FT")].iloc[0]
-    ax_c.text(
-        0.04,
-        0.95,
-        f"noIP: $r = {row_ap['pearson_r']:.2f}$ ($P = {row_ap['pearson_p']:.3f}$)\nFT: $r = {row_ft['pearson_r']:.2f}$ ($P = {row_ft['pearson_p']:.3f}$)",
-        transform=ax_c.transAxes,
-        va="top",
-        fontsize=7.5,
-        bbox=dict(boxstyle="round,pad=0.20", fc="#F8FAFC", ec="#CBD5E1", lw=0.6),
-    )
+    depth = pd.read_csv(RES / "remediation/monte_depth.csv").set_index("adjustment")
+    ax_c.text(0.04, 0.95,
+              f"Unadjusted r = {depth.at['none','r']:.2f}\nTotal-signal adjusted r = {depth.at['total_signal','r']:.2f}",
+              transform=ax_c.transAxes, va="top", fontsize=7.1)
     ax_c.set_xlim(-3.1, 7.8)
     ax_c.set_ylim(12.22, 13.15)
     ax_c.set_xlabel("Tumor APPM core ($\log_2$ TMT, noIP)")
@@ -1393,8 +1357,10 @@ def make_fig3() -> None:
         hi = max(r["theta_lod_min_bound"], r["theta_survivor"])
         ax_a.plot([lo, hi], [ypos, ypos], lw=2.8, color=C_LIGHT if r["qualified_10gene"] else "#FDE68A", zorder=1)
         ax_a.scatter([r["theta_survivor"]], [ypos], s=46, color=C_BLUE if r["qualified_10gene"] else C_GRAY, zorder=3, label="Survivor-conditional θ" if yi == 0 else None)
-        ax_a.scatter([r["theta_lod_p01_bound"]], [ypos], s=40, marker="D", color=C_GOLD, zorder=4, label="1st-percentile floor scenario" if yi == 0 else None)
-        ax_a.scatter([r["theta_lod_min_bound"]], [ypos], s=42, marker="v", color=C_VERM, zorder=4, label="Run-minimum floor scenario" if yi == 0 else None)
+        ax_a.scatter([r["theta_lod_p01_bound"]], [ypos], s=40, marker="D", color=C_GOLD, zorder=4, label="Pooled 1st percentile" if yi == 0 else None)
+        ax_a.scatter([r["theta_lod_min_bound"]], [ypos], s=42, marker="v", color=C_VERM, zorder=4, label="Pooled minimum" if yi == 0 else None)
+        ax_a.scatter(r["theta_per_run_min"], ypos, s=35, facecolors="none", edgecolors=C_GREEN, marker="s",
+                     zorder=5, label="Per-run minima" if yi==0 else None)
     ax_a.axvline(0.0, ls="-", lw=0.8, color="#111111")
     ax_a.axvline(-0.5, ls="--", lw=0.8, color=C_VERM, alpha=0.7)
     ylabs = [f"{r['background']}{'' if r['qualified_10gene'] else ' (<10g)'}\n({100*r['pair_attrition_fraction']:.1f}% drop)" for _, r in e2f.iterrows()]
@@ -1452,14 +1418,14 @@ def make_fig3() -> None:
     mot = pd.read_csv(RES / "exp3_inflammatory_routing/proteolytic_motif_shifts_8_backgrounds.tsv", sep="\t")
     y8 = np.arange(len(mot))[::-1]
     h_bar = 0.36
-    ax_d.barh(y8 + h_bar / 2, mot["hydro_minus_nonhydro_dPep"], height=h_bar, color=C_BLUE, label="Hydrophobic C-term")
-    ax_d.barh(y8 - h_bar / 2, mot["core_pro_minus_nonpro_dPep"], height=h_bar, color=C_VERM, label="Core P4–P7 Proline")
+    ax_d.barh(y8 + h_bar / 2, mot["hydro_minus_nonhydro_dPep"], height=h_bar, color=C_BLUE, label="Hydrophobic minus other C-term")
+    ax_d.barh(y8 - h_bar / 2, mot["core_pro_minus_nonpro_dPep"], height=h_bar, color=C_VERM, label="P4–P7 Pro minus no Pro")
     ax_d.axvline(0.0, ls="-", lw=0.8, color="#111111")
     ax_d.set_yticks(y8)
     ax_d.set_yticklabels(mot["background"], fontsize=7.5)
     ax_d.set_xlim(-0.42, 1.24)
     ax_d.set_ylim(-0.6, 10.1)
-    ax_d.set_xlabel("Mean $\Delta\log_2$ shift under IFN-γ")
+    ax_d.set_xlabel("Between-motif difference in $\Delta\log_2$ intensity")
     ax_d.legend(frameon=False, loc="upper right", fontsize=7.3)
     despine(ax_d)
 
@@ -1511,24 +1477,18 @@ def make_fig4() -> None:
 
     ax_c = fig.add_subplot(gs[1, 0])
     add_panel_label(ax_c, "C")
-    tap_l = ldr_df[ldr_df["knockout"].isin(["TAP1", "TAP2", "ERAP1", "TAPBP"])].set_index("knockout").loc[["TAP1", "TAP2", "TAPBP", "ERAP1"]]
+    matched = pd.read_csv(RES / "exp8_immunity_bridge/hap1_span_same_gene.csv")
+    matched = matched[matched.scope == "genes_with_both"].copy()
+    matched["retention"] = 100 * matched.retained / matched.baseline
+    ko_order = ["TAP1_KO","TAP2_KO","TAPBP_KO","ERAP1_KO"]
     x4 = np.arange(4)
-    w = 0.34
-    ax_c.bar(x4 - w / 2, 100.0 * tap_l["ret_leader_1_35aa"], width=w, color=C_GREEN, label="N-terminal (≤35 AA)")
-    ax_c.bar(x4 + w / 2, 100.0 * tap_l["ret_internal_gt35aa"], width=w, color=C_GRAY, label="Internal (>35 AA)")
-    ax_c.annotate(
-        "Curated signal span:\n89.2% (TAP1), 83.3% (TAP2)\nvs. 18.9% mature chain",
-        xy=(1 - w / 2, 100.0 * tap_l.loc["TAP2", "ret_leader_1_35aa"]),
-        xytext=(0.45, 42),
-        fontsize=7.3,
-        arrowprops=dict(arrowstyle="->", lw=0.8, color="#111111"),
-        bbox=dict(boxstyle="round,pad=0.18", fc="#ECFDF5", ec=C_GREEN, lw=0.6),
-    )
-    ax_c.set_xticks(x4)
-    ax_c.set_xticklabels(["TAP1*", "TAP2*", "TAPBP", "ERAP1"], fontsize=7.6)
-    ax_c.set_ylim(0, 72)
-    ax_c.set_ylabel("Ligand retention (%)")
-    ax_c.legend(frameon=False, loc="upper right", fontsize=7.3)
+    for prefix, offset, color, label in [("1_", -0.17, C_GREEN, "Inside signal span"), ("3_", 0.17, C_GRAY, "Downstream")]:
+        data = matched[matched.category.str.startswith(prefix)].set_index("knockout").loc[ko_order]
+        ax_c.bar(x4+offset,data.retention,width=0.34,color=color,label=label)
+    ax_c.set_xticks(x4, ["TAP1*", "TAP2*", "TAPBP", "ERAP1"])
+    ax_c.set_ylim(0, 119)
+    ax_c.set_ylabel("Retention in 33 shared genes (%)")
+    ax_c.legend(frameon=False, fontsize=7, loc="upper right")
     despine(ax_c)
 
     ax_d = fig.add_subplot(gs[1, 1])
@@ -1556,7 +1516,7 @@ def make_fig4() -> None:
     ax_d.text(
         0.04,
         0.05,
-        f"49 Hallmarks: $r = 0.45$ ($P = 0.0010$)\nTAP2 EMT: $+4.24 \\to +{t2_emt['topology_matched_mean_pair_u']:.2f}$ matched",
+        f"TAP2 EMT, all survivors (n={int(t2_emt['n_surviving_pairs'])}): {t2_emt['all_survivors_mean_pair_u']:+.2f}\nTopology matched (n={int(t2_emt['topology_matched_n'])}): {t2_emt['topology_matched_mean_pair_u']:+.2f}",
         transform=ax_d.transAxes,
         va="bottom",
         fontsize=7.3,
@@ -1619,7 +1579,7 @@ def make_fig5() -> None:
     ]:
         ax_b.plot(ks, 100.0 * p_hp[mkey].values, marker=mk, lw=1.5, ms=4.5, color=col, label=mlab)
     ax_b.set_xlabel("Selected baseline portfolio size ($K$)")
-    ax_b.set_ylabel("Sustained high display (%)")
+    ax_b.set_ylabel("High post-IFN display (%)")
     ax_b.set_ylim(0, 105)
     ax_b.legend(frameon=False, loc="lower right", fontsize=7.1)
     despine(ax_b)
@@ -1647,7 +1607,7 @@ def make_fig5() -> None:
     ax_d = fig.add_subplot(gs[1, 1])
     add_panel_label(ax_d, "D")
     mean_ev = ev.groupby(["endpoint", "method"])["auroc"].mean().unstack(0)
-    ends = [("retained", "Retention"), ("high_persist", "High-\noccupancy"), ("durable", "Fold-change\ndurability")]
+    ends = [("retained", "Retention"), ("high_persist", "High post-IFN\nabundance"), ("durable", "Fold-change\ndurability")]
     xd = np.arange(len(ends))
     wd = 0.19
     for mi, (mkey, mlab, col) in enumerate(methods_show):

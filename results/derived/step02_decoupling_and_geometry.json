@@ -1,0 +1,11 @@
+{
+  "proteome_r2_min": 0.011154409169296,
+  "proteome_r2_max": 0.1560184938990989,
+  "disattenuated_r2_min": 0.0124684106857708,
+  "disattenuated_r2_max": 0.1776848409379864,
+  "velz_hlai_angiogenesis_r": 0.7874948463558255,
+  "coarse96_linear_rank": 67,
+  "coarse96_affine_dim": 66,
+  "all_eight_proteome_r2_min": 0.003516950723839,
+  "all_eight_proteome_r2_max": 0.1560184938990989
+}

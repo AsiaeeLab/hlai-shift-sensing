@@ -66,6 +66,7 @@ def export_summary_tables(cfg: PathResolver) -> list[str]:
     exp8_dir = cfg.results("exp8_immunity_bridge")
     if exp8_dir.exists():
         for fname in [
+            "hap1_span_same_gene.csv",
             "contrast_roster_35.csv",
             "folds_lolo_16lineages.csv",
             "folds_loso_strict_5studies.csv",
@@ -98,6 +99,7 @@ def export_summary_tables(cfg: PathResolver) -> list[str]:
             "positional_ablation_and_subsets.csv",
             "pssm_shift_and_decoder_logo_matrices.csv",
             "pssm_within_locus_ifng_shifts.csv",
+            "disjoint_genotype_overlap.csv",
             "baseline_supertype_convergence_jsd.csv",
             "hla_abc_affinity_diagnostics.csv",
             "hla_abc_share_shifts_35contrasts.csv",
@@ -124,6 +126,13 @@ def main() -> None:
         results_dir=args.results_dir,
         fig_dir=args.fig_dir,
     )
+    bundled = SCRIPT_DIR.parent / "results" / "remediation"
+    controls = cfg.results("remediation")
+    if controls.resolve() != bundled.resolve():
+        controls.mkdir(exist_ok=True, parents=True)
+        for name in ("decoder_pair_metrics.csv", "decomposition_sensitivities.csv", "monte_depth.csv", "skmel_identity.csv"):
+            if not (controls / name).exists():
+                shutil.copy2(bundled / name, controls / name)
     main_manifest = fig_main.run(cfg.results_dir, cfg.fig_dir)
     supp_pdfs = fig_supp.run(cfg.results_dir, cfg.fig_dir)
     tables = export_summary_tables(cfg)

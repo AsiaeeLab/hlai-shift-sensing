@@ -1,0 +1,10 @@
+{
+  "pos180_lolo_auroc": 0.8440000000000001,
+  "pos180_il_loso_auroc": 0.48,
+  "kitagawa_loso_within_pct": 14.21830478767492,
+  "kitagawa_loso_between_pct": 85.78169521232509,
+  "skmel28_pos180_auroc": 1.0,
+  "monte_within_gene_noip_ub_beta": 0.05645856987149712,
+  "monte_within_allele_erap1_r": -0.7451729821360368,
+  "monte_erap1_exact_10fact_p": 0.0023255621693121695
+}
